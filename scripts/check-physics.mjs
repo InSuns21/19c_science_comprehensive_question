@@ -310,3 +310,54 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  closeTo(Math.sqrt(vy+.01**2),.0136277029,1e-10);
  console.log('PASS: expanded episode 4 calibration, spherical excess, variance, likelihood, linearization, network adjustment and covariance.');
 }
+
+
+// Episode 2 third revision: independent calibration, identification and model tests.
+{
+ const arc=Math.PI/648000;
+ close(15.75*Math.sin(Math.PI/3),13.6399,.001);
+ const times=[[0,0,12],[40,.8,420],[80,1.6,828],[120,.8,436],[160,0,44]];
+ const drift=(436-420)/80,c=1.6*1.5e11/(828-12-80*drift);
+ close(drift,.2,1e-12);close(c,3e8,1);
+ for(const [k,x,y] of times)close(12+k*drift+1.5e11*x/c,y,1e-10);
+ const wheelSpeed=2*8000*720*(65-13.1)/2;
+ close(wheelSpeed,2.98944e8,1);
+ for(const [z,i] of [[0,1],[.25,.5],[.5,0],[.75,.5],[1,1]])close(Math.abs(1-2*z),i,1e-12);
+ // Boundary conditions for the mechanical standing-wave model.
+ for(const t of [.1,.5,2.3]){
+  close(Math.cos(-t)-Math.cos(t),0,1e-12);
+  close(-Math.sin(-t)-Math.sin(t),0,1e-12);
+ }
+ close(9+4+2*Math.sqrt(9*4),25,1e-12);close(9+4-2*Math.sqrt(9*4),1,1e-12);
+ close((22-4)/(4*Math.sqrt(9*4)),.75,1e-12);
+ const beta=1.5*Math.PI;
+ close((Math.sin(beta)/beta)**2,.04503,.00001);
+ const d=(82-18)/2,e=(74-26)/2;
+ close(Math.hypot(d,e),40,1e-12);close(Math.atan2(e,d)/2*180/Math.PI,18.43495,.00001);
+ assert.ok(1/Math.sqrt(2)-(1/.75)/Math.sqrt(2)<0);
+ const ratio=(2.38-(-1.82))/(2.99-(-2.61));
+ close(ratio,.75,1e-12);close(2.08/2.82,.73759,.00001);close(2.12/2.78,.76259,.00001);
+ const slope=(3.74e-9-1.97e-9)/(2000-1000),eps=slope/.2;
+ close(eps,8.85e-12,1e-20);close(1.97e-9-slope*1000,.2e-9,1e-18);
+ close(slope*500+.2e-9,1.085e-9,1e-18);
+ close(Math.sqrt(1.77/1.97),.94788,.0001);
+ const fields=[[.01260,.0100],[.00620,.0200],[.00315,.0400]].map(([V,t])=>V*t/.1);
+ close(fields.reduce((a,b)=>a+b)/3,.001253333333,1e-12);
+ const mu=1.255e-6,I=.1,R=.25,B=r=>mu*I/(2*Math.PI)*(r<=R?r/R**2:1/r);
+ close(B(.125),3.994789071606573e-8,1e-16);close(B(.25),7.989578143213146e-8,1e-16);close(B(.5),B(.125),1e-16);
+ const slopeLC=(2.61**2-1.49**2)/6e-12;
+ close(slopeLC/(Math.PI*3e8)**2,.862e-6,5e-10);
+ close(1.49**2/slopeLC-2e-12,.901e-12,5e-16);
+ close(Math.sqrt((1.49**2+2.61**2)/2),2.125,.001);
+ close(Math.sin(Math.PI/10)/(Math.PI/10),.984,.001);
+ close(2/Math.PI,.637,.001);
+ const lambda=6e-7,arm=11,alpha=1.2e-5;
+ close(2*.15e-6/lambda,.5,1e-12);
+ close(2*arm*alpha*.001/lambda,.44,1e-12);
+ close(.02*lambda/(2*arm*alpha),4.54545e-5,1e-10);
+ close(2.9952e8*Math.sqrt(.02*lambda/(2*arm)),6995,15);
+ close((.482+1.31)/2,.896,1e-12);
+ close(1.2e-6/1.6e-19,7.5e12,1);
+ close((1.2e-6/1.6e-19)/(10e-6/(6.624e-34*7e14)),.34776,1e-5);
+ console.log('PASS: episode 2 independent observation and inference, optical calibration, field distribution and model falsification.');
+}

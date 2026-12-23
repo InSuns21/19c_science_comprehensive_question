@@ -152,3 +152,53 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(core,1.12e4,50);close((1-q)*4400+q*core,rho,1e-9);
  console.log('PASS: episode 3 meridian arc, pendulum, lunar orbit, torsion calibration, G, Earth density, deflection, isostasy, seismic velocities and core model.');
 }
+
+
+// Episode 4: baseline calibration, network geometry, least-squares and validation.
+{
+ const S=100*10*(1+1.2e-5*10),L=Math.sqrt(S*S-2**2),arcsec=Math.PI/648000;
+ close(S,1000.120,1e-9);close(L,1000.118,1e-6);
+ close(L-Math.sqrt(1000**2-2**2),.120,1e-6);
+ const point=(a,b)=>{const u=Math.tan(a),v=Math.tan(b),x=L*v/(u+v);return [x,u*x];};
+ const error=(a,b)=>{const p=point(a,b),q=point(a+arcsec,b);return Math.hypot(p[0]-q[0],p[1]-q[1]);};
+ const P=point(Math.PI/4,Math.PI/4),Q=point(89*Math.PI/180,89*Math.PI/180);
+ close(P[0],500.059,1e-6);close(P[1],500.059,1e-6);close(Math.hypot(...P),707.19,.005);
+ close(Q[1],28648.36,.01);close(error(Math.PI/4,Math.PI/4),.00343,3e-6);
+ close(error(89*Math.PI/180,89*Math.PI/180),3.98,.005);
+ const R=111200/(Math.PI/180),excess=(L*P[1]/2)/(R**2)/arcsec;
+ close(excess,.00127,2e-6);close(2+1-1,2,1e-12);
+ close(2+1-1-3*(2/3),0,1e-12);
+ const obs=[1000.10,1000.14,1000.13];
+ close(obs.reduce((a,b)=>a+b)/3,1000.123333333,1e-8);
+ close((obs[0]+obs[1]+4*obs[2])/6,1000.126666667,1e-8);
+ const a=-1/3,b=-1/3,c=-4/3;
+ close(a+b+c,-2,1e-12);
+ const weightedCost=(a,b,c)=>a*a+b*b+c*c/4;
+ assert.ok(weightedCost(a,b,c)<weightedCost(-2/3,-2/3,-2/3));
+ const baseline=1000.13,angles=[8.25,20.62,26.4],factors=[baseline,baseline,1250];
+ const rhs=angles.map((a,i)=>a*arcsec*factors[i]);
+ for(const [i,v] of [.04,.10,.16].entries())close(rhs[i],v,.0001);
+ const A=[[-1,1],[1,1],[1,2]],l=[.04,.10,.16],normal=A[0].map((_,i)=>A[0].map((_,j)=>A.reduce((s,row)=>s+row[i]*row[j],0)));
+ assert.deepEqual(normal,[[3,2],[2,6]]);
+ const y=A[0].map((_,i)=>A.reduce((s,row,j)=>s+row[i]*l[j],0));
+ close(y[0],.22,1e-12);close(y[1],.46,1e-12);
+ const p=(6*y[0]-2*y[1])/14,q=(3*y[1]-2*y[0])/14;
+ close(p,.028571428571,1e-12);close(q,.067142857143,1e-12);
+ close(3*p+2*q,.22,1e-12);close(2*p+6*q,.46,1e-12);
+ let qi=0,pi=0;
+ for(let k=1;k<=12;k++){
+  const prev=qi;pi=(.22-2*qi)/3;qi=(.46-2*pi)/6;
+  close(qi-q,(2/9)*(prev-q),1e-12);
+  if(k===4){close(pi,.029062643,1e-9);close(qi,.066979119,1e-9);close(3*pi+2*qi-.22,.0011461667,1e-9);}
+ }
+ close(pi,p,1e-8);close(qi,q,1e-8);
+ const res=A.map((row,i)=>row[0]*p+row[1]*q-l[i]);
+ close(res.reduce((s,v)=>s+v*v,0),2.857142857e-5,1e-12);
+ for(let i=0;i<2;i++)close(A.reduce((s,row,j)=>s+row[i]*res[j],0),0,1e-12);
+ assert.ok(Math.abs(q-.07)<.01);
+ close(.02*Math.sqrt(6/14),.01309,.00001);close(.02*Math.sqrt(3/14),.00926,.00001);
+ const len=R*Math.PI/180/1000;
+ close(len*Math.cos(35*Math.PI/180),91.09,.005);
+ close(len*.5,55.60,.001);close(Math.cos(35*Math.PI/180)/.5,1.6383,.00001);
+ console.log('PASS: episode 4 baseline, intersection geometry, closure, weighted least squares, normal equations, iterative convergence, projection and independent validation.');
+}

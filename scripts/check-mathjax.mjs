@@ -122,6 +122,8 @@ try {
           const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);
           const missing=[];
           const outside=[];
+          const overlaps=[];
+          const unoutlined=[];
           for(const svg of figures){
             const vb=svg.viewBox.baseVal;
             for(const el of svg.querySelectorAll('[marker-start],[marker-end]')){
@@ -130,7 +132,14 @@ try {
                 if(ref&&!svg.querySelector('#'+ref))missing.push(ref);
               }
             }
-            for(const t of svg.querySelectorAll('text')){
+            const labels=[...svg.querySelectorAll('text')];
+            for(let i=0;i<labels.length;i++){
+              const t=labels[i]; const css=getComputedStyle(t);
+              if(css.stroke==='none'||!css.paintOrder.startsWith('stroke'))unoutlined.push(t.textContent);
+              const a=t.getBBox();
+              for(let j=i+1;j<labels.length;j++){const b=labels[j].getBBox();const w=Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x),h=Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y);if(w>2&&h>3&&w*h>0.15*Math.min(a.width*a.height,b.width*b.height))overlaps.push(svg.getAttribute('aria-label')+': '+t.textContent+' / '+labels[j].textContent);}
+            }
+            for(const t of labels){
               const b=t.getBBox();
               if(b.x<vb.x-2||b.y<vb.y-2||b.x+b.width>vb.x+vb.width+2||b.y+b.height>vb.y+vb.height+2)outside.push(svg.closest('article').id+': '+t.textContent);
             }
@@ -138,15 +147,15 @@ try {
           return {problem:articles.map(a=>a.querySelectorAll('.problem .optics-figure').length),
             solution:articles.map(a=>a.querySelectorAll('.solution .optics-figure').length),
             visible:figures.every(svg=>svg.getBoundingClientRect().width>0&&svg.getBoundingClientRect().height>0),
-            missing,outside,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
+            missing,outside,overlaps,unoutlined,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
         });
-        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==18||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length)
+        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==18||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
           throw new Error('Optics diagram regression: '+JSON.stringify(diagrams));
         await page.setViewportSize({width:390,height:844});
         const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));
         await page.setViewportSize({width:1280,height:900});
-        console.log('PASS: 17 problem diagrams and 18 solution diagrams; labels, marker references, unique IDs and open-answer mobile width');
+        console.log('PASS: 17 problem diagrams and 18 solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
       const items=await page.evaluate(inspect);
       const observed={page:0};

@@ -232,3 +232,39 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(Math.sqrt(9e16),3e8,1e-7);
  console.log('PASS: expanded episode 2 parallax, diffraction, polarization, electrostatic/magnetic calibration, displacement current and Maxwell plane-wave consistency.');
 }
+
+
+// Episode 3 depth revision: curvature, pendulum dynamics, lunar parallax,
+// shell theorem, torsion, density, elastic constitutive relation, refraction.
+{
+ const Re=110600/(Math.PI/180),Rp=111700/(Math.PI/180),ratio=(Re/Rp)**(1/3);
+ close(1-ratio,.003293437,1e-9);
+ const a=Rp*ratio,b=a*ratio;
+ close(b*b/a,Re,1e-6);close(a*a/b,Rp,1e-6);
+ close((200.7/202.2)**2,.9852182374,1e-9);
+ const R=111200/(Math.PI/180),baseline=8e6,delta=1.209*Math.PI/180;
+ const mid=baseline/(2*Math.tan(delta/2)),offset=Math.sqrt(R**2-(baseline/2)**2),lunar=mid+offset;
+ close(lunar,3.84e8,1e5);close(offset,4.96e6,1e4);
+ close(4*Math.PI**2*3.84e8/(27.3*86400)**2,.002725,1e-6);
+ // Dimensionless shell potential with G=M=a=1; check inside/outside and continuity.
+ const phi=r=>-((r+1)-Math.abs(r-1))/(2*r);
+ for(const r of [.01,.2,.9,1])close(phi(r),-1,1e-12);
+ for(const r of [1,1.1,2,10])close(phi(r),-1/r,1e-12);
+ close((phi(2.00001)-phi(1.99999))/.00002,.25,1e-8);
+ close(.9*2e-6/.0101,1.782178e-4,1e-10);
+ close(.9*4e-6/.0200,1.8e-4,1e-12);
+ close(540/200*1000,2700,1e-12);
+ close(1000*3/3*1e9,1e12,1e-5);
+ const rho=2700,vp=12000/2,vs=12000/3.43,mu=rho*vs**2,K=rho*vp**2-4*mu/3;
+ close(Math.sqrt((K+4*mu/3)/rho),vp,1e-9);
+ close(Math.sqrt(mu/rho),vs,1e-9);
+ const v1=6,v2=8,i=Math.asin(v1/v2),h=6.6*v1/(2*Math.cos(i));
+ close(h,29.94,.03);
+ close(i*180/Math.PI,48.59,.02);
+ for(const x of [180,240,300]){
+  const direct=x/v1,refract=2*h/(v1*Math.cos(i))+(x-2*h*Math.tan(i))/v2;
+  close(refract,x/v2+6.6,1e-12);assert.ok(refract<direct);
+ }
+ close(6.6/(1/v1-1/v2),158.4,1e-10);
+ console.log('PASS: expanded episode 3 curvature, lunar geometry, shell theorem, torsion calibration, rock density and seismic refraction.');
+}

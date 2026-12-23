@@ -36,3 +36,17 @@ const W=-R*dT, Q=cp*dT;
 close(Q+W,cv*dT,1e-10);
 close(cv*dT-W,Q,1e-10);
 console.log('PASS: standing-wave phase convention and first-law work sign.');
+
+ // Verify the small-step adiabatic formulas against the exact Poisson relation.
+ for(const gamma of [7/5,5/3]){
+   const eps=-1e-5;
+   close((1+eps)**(-gamma)-1,-gamma*eps,2e-10+5e-11);
+   close((1+eps)**(1-gamma)-1,-(gamma-1)*eps,1e-10);
+   // Divide compression into small steps. First-order pressure changes converge.
+   let pressure=1;
+   const steps=10000, dv=-0.5/steps;
+   for(let i=0;i<steps;i++)pressure*=1-gamma*dv/(1+i*dv);
+   close(pressure,2**gamma,0.001);
+   assert.ok(2**gamma>2);
+ }
+ console.log('PASS: adiabatic increments, convergence to Poisson law, comparison with isothermal compression.');

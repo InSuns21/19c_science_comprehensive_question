@@ -27,3 +27,8 @@
 .episode-optics .optics-figure svg{overflow:hidden}
 
 @media(max-width:600px){.episode-optics .solution .optics-long-formula{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;margin:.35em 0;text-align:center}.episode-optics .solution .optics-long-formula mjx-container{display:inline-block!important;max-width:none!important;overflow:visible!important}.episode-optics .solution p{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden}}
+
+/* Diagram labels remain readable over strokes and filled regions. Labels are painted last. */
+figure svg text{stroke:#fff;stroke-width:3px;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill;pointer-events:none}
+figure svg text.opt-math{stroke-width:2.6px}
+figure svg text.diagram-unit{font-style:normal}

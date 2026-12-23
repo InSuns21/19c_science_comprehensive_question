@@ -8,7 +8,7 @@ const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html'];
-const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,4,6,5,5,4,4,6,5,6,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[5,3,5,4,5,4,6,5,4,5,3,5,4,5,4,4],figures:Array(16).fill(1)}};
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,4,6,5,5,4,4,6,5,6,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,5,6,5,7,6,5,6,4,6,5,6,5,5],figures:Array(16).fill(1)}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -99,7 +99,7 @@ try {
         return counts;
       },{html});
       // MathJax only validates authored TeX. Check plain prose in revised episodes as well.
-      if(name==='episode-02.html'||name==='episode-03.html'){
+      if(name!=='index.html'){
         const bare=await page.evaluate(()=>{
           const bad=[];
           for(const a of document.querySelectorAll('article')){
@@ -115,7 +115,7 @@ try {
         if(bare.length)throw new Error('Bare math symbol outside MathJax: '+bare.join('; '));
         console.log('PASS: '+name+' prose math symbol coverage (Greek, subscripts, lowercase tokens)');
       }
-      if(name==='episode-02.html'||name==='episode-03.html'){
+      if(name!=='index.html'){
         const diagrams=await page.evaluate(()=>{
           const articles=[...document.querySelectorAll('article')];
           const figures=[...document.querySelectorAll('figure.optics-figure svg')];
@@ -150,7 +150,7 @@ try {
             missing,outside,overlaps,unoutlined,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
         });
         if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==(name==='episode-02.html'?18:16)||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
-          throw new Error('Optics diagram regression: '+JSON.stringify(diagrams));
+          throw new Error('Diagram regression: '+JSON.stringify(diagrams));
         await page.setViewportSize({width:390,height:844});
         const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));

@@ -1,9 +1,11 @@
 # 19世紀科学総合問題
 
-高校数学・物理・化学から大学初年級への橋渡しをするオリジナル記述式総合問題11題（A〜K）。実験データは教育用再構成と史実を区別する。
+高校数学・物理・化学から大学初年級への橋渡しをするオリジナル記述式総合問題シリーズ。実験データは教育用再構成と史実を区別する。
 
 - `AGENTS.md`: 次の総合問題にも適用する作問・検証指針（これまでの指摘を体系化）
-- `index.html`: 問題・解答・解説・参考文献
+- `index.html`: 第1話 空気中に残された謎（A〜K）
+- `episode-02.html`: 第2話 光の正体を知りたい（A〜H）
+- `PLAN.md`: 第2〜4話の制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）
 - `scripts/check-mathjax.mjs`: PlaywrightでMathJaxの実描画と数式件数を検証

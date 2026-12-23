@@ -202,3 +202,33 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(len*.5,55.60,.001);close(Math.cos(35*Math.PI/180)/.5,1.6383,.00001);
  console.log('PASS: episode 4 baseline, intersection geometry, closure, weighted least squares, normal equations, iterative convergence, projection and independent validation.');
 }
+
+
+// Episode 2 depth revision: scale, wave hypotheses, calibrated electric/magnetic constants,
+// charge conservation, plane-wave solutions and elastic medium.
+{
+ const delta=15.75*Math.PI/648000, mars=6e6/delta, ratio=1.881**(2/3), au=mars/(ratio-1);
+ close(mars,7.86e10,1e8);close(ratio,1.524,.001);close(au,1.50e11,5e8);
+ close(1/15.75,.0635,.0001);
+ const lambda=6e-7, slit=1e-4, screen=2;
+ close(2*screen*lambda/slit,.024,1e-12);
+ for(const [theta,expected] of [[0,1],[30,.75],[60,.25],[90,0]])close(Math.cos(theta*Math.PI/180)**2,expected,1e-12);
+ close(Math.cos(Math.PI/4)**4,.25,1e-12);
+ const Q=.177e-6*1,C=Q/100,epsilon=C*.001/.2;
+ close(C,1.77e-9,1e-15);close(epsilon,8.85e-12,1e-18);
+ const B=2.51e-4/(2*.1),mu=B*.5/(1000*.5),L=1000*B*.001/.5;
+ close(B,.001255,1e-12);close(mu,1.255e-6,1e-12);close(L,.00251,1e-12);
+ close(100*.001*B/.01,.01255,1e-12);
+ const current=.177e-6,derivative=current/(epsilon*.2);
+ close(epsilon*.2*derivative,current,1e-18);
+ const speed=1/Math.sqrt(epsilon*mu),omega=2*Math.PI*1e8,k=omega/speed,E0=2,B0=E0/speed;
+ close(speed,3.000588923e8,1e3);
+ for(const phase of [.2,1,2]){
+  close(k*E0*Math.cos(phase),omega*B0*Math.cos(phase),1e-12);
+  close(k*B0*Math.cos(phase),mu*epsilon*omega*E0*Math.cos(phase),1e-12);
+ }
+ const f=1/(2*Math.PI*Math.sqrt(1e-6*2.53e-12));
+ close(f/2,1/(2*Math.PI*Math.sqrt(1e-6*4*2.53e-12)),1e-7);
+ close(Math.sqrt(9e16),3e8,1e-7);
+ console.log('PASS: expanded episode 2 parallax, diffraction, polarization, electrostatic/magnetic calibration, displacement current and Maxwell plane-wave consistency.');
+}

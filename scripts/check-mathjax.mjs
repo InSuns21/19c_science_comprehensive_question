@@ -7,8 +7,8 @@ const require = createRequire(import.meta.url);
 const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
-const pages = ['index.html', 'episode-02.html'];
-const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[3,4,4,3,3,4,4,3],figures:[1,1,1,1,1,1,1,1]}};
+const pages = ['index.html', 'episode-02.html', 'episode-03.html'];
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[3,4,4,3,3,4,4,3],figures:[1,1,1,1,1,1,1,1]}, 'episode-03.html': {counts:[3,3,3,4,3,3,4,4],figures:[1,1,1,1,1,1,1,1]}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {

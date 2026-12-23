@@ -6,3 +6,5 @@
 
 /* Each question has its own block and hanging number. */
 .problem .bridge{border-left:3px solid var(--line);padding:4px 12px;color:var(--muted);margin:0 0 1.2em}.problem .subquestion{display:grid;grid-template-columns:2em minmax(0,1fr);gap:.35em;align-items:start;margin:1em 0;line-height:1.9}.qnum{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.solution .step{margin-top:1.65em}.solution p{margin:.65em 0 1em}
+
+.problem-figure{max-width:600px;margin:18px auto;padding:12px}.problem-figure svg{max-height:none}.diagram-box{fill:#f1f7fa;stroke:#145a78;stroke-width:1.5}.diagram-blue{stroke:#145a78;stroke-width:2.8;fill:none}.diagram-ochre{stroke:#865a17;stroke-width:2.8;fill:none}.problem-figure figcaption{margin-top:5px}@media(max-width:480px){.problem-figure{padding:6px}.problem-figure svg text{font-size:15px}}

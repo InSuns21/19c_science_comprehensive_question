@@ -69,9 +69,11 @@ try {
         const articles=[...document.querySelectorAll('article')];
         return {counts:articles.map(a=>a.querySelectorAll('.problem .subquestion').length),
           closed:articles.every(a=>!a.querySelector('details.solution').open),
+          figures:articles.map(a=>a.querySelectorAll('.problem figure svg[role="img"][aria-label]').length),
+          visibleFigures:[...document.querySelectorAll('.problem figure svg')].every(s=>s.getBoundingClientRect().width>0 && s.getBoundingClientRect().height>0),
           blocks:[...document.querySelectorAll('.subquestion')].every(q=>getComputedStyle(q).display==='grid' && q.querySelector('.qnum'))};
       });
-      if(JSON.stringify(verifyUi.counts)!==JSON.stringify(expected)||!verifyUi.closed||!verifyUi.blocks)
+      if(JSON.stringify(verifyUi.counts)!==JSON.stringify(expected)||!verifyUi.closed||!verifyUi.blocks||JSON.stringify(verifyUi.figures)!==JSON.stringify([1,1,1,1,1,1,3,1])||!verifyUi.visibleFigures)
         throw new Error('Question layout / initial closed state: '+JSON.stringify(verifyUi));
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
       if(!await page.locator('details.solution').evaluateAll(ds=>ds.every(d=>d.open)))throw new Error('Open all failed');
@@ -82,7 +84,7 @@ try {
       if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
       await page.setViewportSize({width:1280,height:900});
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
-      console.log('PASS: 31 separately numbered subquestions, closed initial answers, open/close controls, mobile width');
+      console.log('PASS: 31 subquestions, 10 visible problem diagrams, closed initial answers, open/close controls, mobile width');
       const result=await page.evaluate(({html})=>{
         const doc=new DOMParser().parseFromString(html,'text/html');
         doc.querySelectorAll('script,noscript,style,textarea,pre,code').forEach(el=>el.remove());

@@ -268,3 +268,45 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(6.6/(1/v1-1/v2),158.4,1e-10);
  console.log('PASS: expanded episode 3 curvature, lunar geometry, shell theorem, torsion calibration, rock density and seismic refraction.');
 }
+
+
+// Episode 4 depth revision: instrument calibration, spherical excess,
+// error models, linearization, network adjustment, covariance propagation.
+{
+ const closeTo=(a,b,tol=1e-10)=>close(a,b,tol);
+ const alpha=(10.0012-10)/(10*10);
+ closeTo(alpha,1.2e-5,1e-12);closeTo(10*(1+20*alpha),10.0024,1e-10);
+ closeTo(1.650-.850+2.100-.900,2);
+ const b1=12*3600+8,b2=192*3600+2-180*3600,p1=57*3600+8,p2=237*3600+2-180*3600;
+ closeTo((b1-b2)/2,3);closeTo((p1+p2-b1-b2)/2,45*3600);
+ const arc=Math.PI/648000,R=111200/(Math.PI/180);
+ closeTo(.005/1000/arc,1.031324,.000001);
+ closeTo(5e9/R**2/arc,25.406234,.000001);
+ closeTo((3*Math.PI/2-Math.PI)*R**2,Math.PI*R**2/2,1);
+ const errors1=[-.02,.02,0,.02,-.02],errors2=errors1.map(x=>x/2);
+ const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+ const variance=a=>a.reduce((s,v)=>s+(v-mean(a))**2,0)/(a.length-1);
+ closeTo(mean(errors1),0);closeTo(Math.sqrt(variance(errors1)),.02);
+ closeTo(Math.sqrt(variance(errors2)),.01);
+ closeTo(.02/Math.sqrt(4),.01);
+ const obs=[1000.1,1000.14,1000.13],sigma=[.02,.02,.01];
+ const weights=sigma.map(s=>1/s**2),best=obs.reduce((s,v,i)=>s+v*weights[i],0)/weights.reduce((s,v)=>s+v,0);
+ const negativeLogL=x=>obs.reduce((s,v,i)=>s+(v-x)**2/(2*sigma[i]**2),0);
+ assert.ok(negativeLogL(best)<negativeLogL(mean(obs)));
+ for(const dx of [-.02,-.001,.001,.02])assert.ok(negativeLogL(best)<negativeLogL(best+dx));
+ const u=500,v=-250,p=.03,q=.07,approx=(-v*p+u*q)/(u*u+v*v);
+ closeTo(approx,.000136,1e-12);
+ closeTo((Math.atan2(v+q,u+p)-Math.atan2(v,u))/arc,approx/arc,.001);
+ const B=(300.03-.02)/3,C=(600.06-.01)/3;
+ closeTo(2*B-C,-.01);closeTo(-B+2*C,300.03);
+ const residual=[B-100.02,C-B-100.03,C-200];
+ closeTo(residual[0],-1/60,1e-10);closeTo(residual[1],-1/60,1e-10);closeTo(residual[2],1/60,1e-10);
+ const coeffP=[-8,4,2].map(x=>x/14),coeffQ=[5,1,4].map(x=>x/14),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+ const vx=dot(coeffP,coeffP)*.02**2,vy=dot(coeffQ,coeffQ)*.02**2,cov=dot(coeffP,coeffQ)*.02**2;
+ closeTo(vx,6/14*.02**2);closeTo(vy,3/14*.02**2);closeTo(cov,-2/14*.02**2);
+ closeTo(cov/Math.sqrt(vx*vy),-2/Math.sqrt(18));
+ closeTo(dot(coeffP,[.04,.10,.16]),.028571428571,1e-12);
+ closeTo(dot(coeffQ,[.04,.10,.16]),.067142857143,1e-12);
+ closeTo(Math.sqrt(vy+.01**2),.0136277029,1e-10);
+ console.log('PASS: expanded episode 4 calibration, spherical excess, variance, likelihood, linearization, network adjustment and covariance.');
+}

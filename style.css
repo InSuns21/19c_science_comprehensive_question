@@ -20,3 +20,8 @@
 .optics-figure figcaption{font-size:.86rem;line-height:1.6;margin-top:8px}
 .solution-figure.optics-figure{background:#fbfdfe}
 @media(max-width:480px){.optics-figure{padding:5px;margin:16px auto}.optics-figure svg text{font-size:13px}.optics-figure svg text.opt-math{font-size:15px}}
+
+/* Keep long inline TeX scrollable within its paragraph, not the entire page. */
+.episode-optics .problem,.episode-optics .solution,.episode-optics .subquestion>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.episode-optics mjx-container[jax="CHTML"]:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.episode-optics .optics-figure svg{overflow:hidden}

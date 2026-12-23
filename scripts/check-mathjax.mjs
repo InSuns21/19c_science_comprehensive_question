@@ -115,6 +115,39 @@ try {
         if(bare.length)throw new Error('Bare math symbol outside MathJax: '+bare.join('; '));
         console.log('PASS: episode 2 prose math symbol coverage (Greek, subscripts, lowercase tokens)');
       }
+      if(name==='episode-02.html'){
+        const diagrams=await page.evaluate(()=>{
+          const articles=[...document.querySelectorAll('article')];
+          const figures=[...document.querySelectorAll('figure.optics-figure svg')];
+          const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);
+          const missing=[];
+          const outside=[];
+          for(const svg of figures){
+            const vb=svg.viewBox.baseVal;
+            for(const el of svg.querySelectorAll('[marker-start],[marker-end]')){
+              for(const attr of ['marker-start','marker-end']){
+                const ref=el.getAttribute(attr)?.match(/^url\(#(.+)\)$/)?.[1];
+                if(ref&&!svg.querySelector('#'+ref))missing.push(ref);
+              }
+            }
+            for(const t of svg.querySelectorAll('text')){
+              const b=t.getBBox();
+              if(b.x<vb.x-2||b.y<vb.y-2||b.x+b.width>vb.x+vb.width+2||b.y+b.height>vb.y+vb.height+2)outside.push(svg.closest('article').id+': '+t.textContent);
+            }
+          }
+          return {problem:articles.map(a=>a.querySelectorAll('.problem .optics-figure').length),
+            solution:articles.map(a=>a.querySelectorAll('.solution .optics-figure').length),
+            visible:figures.every(svg=>svg.getBoundingClientRect().width>0&&svg.getBoundingClientRect().height>0),
+            missing,outside,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
+        });
+        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==18||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length)
+          throw new Error('Optics diagram regression: '+JSON.stringify(diagrams));
+        await page.setViewportSize({width:390,height:844});
+        const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
+        if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));
+        await page.setViewportSize({width:1280,height:900});
+        console.log('PASS: 17 problem diagrams and 18 solution diagrams; labels, marker references, unique IDs and open-answer mobile width');
+      }
       const items=await page.evaluate(inspect);
       const observed={page:0};
       for(const item of items){

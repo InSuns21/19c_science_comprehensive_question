@@ -13,6 +13,14 @@ close((mix-n)/(o-n)*100,3.75,.01);
 close((mix-n)/(x-n)*100,1.256,.002);
 close(.79*(mix-n)/(x-n)*100,.992,.002);
 close(28*x/n,39.9,.05);
+// J: historical hypotheses, rounded atomic-weight trends and density prediction.
+close(14*3,42,1e-12);close((42-39.9)/39.9*100,5.26,.01);
+close(1+2/5,1.4,1e-12);close(1+2/6,4/3,1e-12);
+const historical=[[19,35.5,55],[16,32,52.3],[14,31,51.4],[12,28.3,48.1]];
+const increments=historical.map(([a,b,c])=>[b-a,c-b]);
+for(const [a,b] of increments){assert.ok(a>=16&&a<=17.01);assert.ok(b>=19.5&&b<=20.5);}
+close(4+16,40-20,1e-12);close(x*20/39.9,.894,.0005);
+console.log('PASS: historical nitrogen hypothesis, periodic weight trends and predicted gas density.');
 const baseline=5.000*710+1.000, dist=baseline*Math.sin(75*Math.PI/180)/Math.sin(30*Math.PI/180);
 close(baseline,3551,1e-9);close(dist,6860,.01);
 const surveyedDistance=Number(dist.toPrecision(4));

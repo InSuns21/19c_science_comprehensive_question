@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
 const close=(actual,expected,tol)=>assert.ok(Math.abs(actual-expected)<=tol,actual+' != '+expected);
+// C: composition, mercury barometer, buoyancy and comparison vessel.
+const oxygenFraction=(100.0-79.0)/100.0, residualFraction=1-oxygenFraction;
+const airMolarMass=(residualFraction*28+oxygenFraction*32)/1000;
+const ambientPressure=13600*9.80*.760, airDensity=ambientPressure*airMolarMass/(8.314*293);
+const outerVolume=1.10e-3, buoyancy=airDensity*outerVolume*9.80;
+const buoyancyMassChange=airDensity*outerVolume*(1-293/294)*1e6;
+close(oxygenFraction,.21,1e-12);close(residualFraction,.79,1e-12);
+close(ambientPressure,101300,10);close(airMolarMass,.02884,1e-12);close(airDensity,1.20,.002);
+close(buoyancy,.0129,.0001);close(buoyancyMassChange,4.49,.02);
+for(const airRho of [1.0,1.2,1.4])close((.151-airRho*outerVolume)*9.8-(.150-airRho*outerVolume)*9.8,.001*9.8,1e-12);
+console.log('PASS: air composition, mercury barometer, ideal-gas density, buoyancy and cancellation.');
 const empty=150.0000, volumeL=(1150.000-empty)/1.000/1000;
 const density=m=>(m-empty)/volumeL;
 const n=density(151.2505),mix=density(151.2572),o=density(151.4290),x=density(151.7840);
@@ -7,13 +18,14 @@ close(volumeL,1,.00001);close(n,1.2505,1e-9);close(mix,1.2572,1e-9);
 close(o,1.4290,1e-9);close(x,1.7840,1e-9);
 close((1-273/274)*100,.365,.001);
 close((mix-n)*volumeL*1000,6.7,1e-6);
+close(buoyancyMassChange/((mix-n)*volumeL*1000),.67,.005);
 console.log('PASS: water volume calibration, gas weighing and temperature sensitivity.');
 close((mix-n)/n*100,.536,.001);
 close((mix-n)/(o-n)*100,3.75,.01);
 close((mix-n)/(x-n)*100,1.256,.002);
-close(.79*(mix-n)/(x-n)*100,.992,.002);
+close(residualFraction*(mix-n)/(x-n)*100,.992,.002);
 close(28*x/n,39.9,.05);
-// J: historical hypotheses, rounded atomic-weight trends and density prediction.
+// K: historical hypotheses, rounded atomic-weight trends and density prediction.
 close(14*3,42,1e-12);close((42-39.9)/39.9*100,5.26,.01);
 close(1+2/5,1.4,1e-12);close(1+2/6,4/3,1e-12);
 const historical=[[19,35.5,55],[16,32,52.3],[14,31,51.4],[12,28.3,48.1]];

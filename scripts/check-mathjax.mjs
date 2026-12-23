@@ -187,6 +187,7 @@ try {
           return findings;
         });
         console.log('LINE-LABEL AUDIT '+name+' '+JSON.stringify(lineCandidates));
+        if(lineCandidates.length)throw new Error('Stroke-label crossing candidates: '+JSON.stringify(lineCandidates));
         await page.setViewportSize({width:390,height:844});
         const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));

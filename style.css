@@ -3,3 +3,6 @@
 .step{font-size:1rem;font-weight:700;margin:1.3em 0 .45em;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:.3em}.solution p{line-height:1.85}.problem p{margin:.45em 0 .75em}
 
 .table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0}th,td{border:1px solid var(--line);padding:8px 12px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{background:#f1f7fa}caption{text-align:left;font-size:.9rem;color:var(--muted)}.tile h3{margin:8px 0 0}.problem p{line-height:1.9}#sources li{margin:.5em 0} @media print{.solution{break-before:auto}.tile{border:none;padding:4px}}
+
+/* Each question has its own block and hanging number. */
+.problem .bridge{border-left:3px solid var(--line);padding:4px 12px;color:var(--muted);margin:0 0 1.2em}.problem .subquestion{display:grid;grid-template-columns:2em minmax(0,1fr);gap:.35em;align-items:start;margin:1em 0;line-height:1.9}.qnum{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.solution .step{margin-top:1.65em}.solution p{margin:.65em 0 1em}

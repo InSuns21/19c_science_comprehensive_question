@@ -143,7 +143,7 @@ try {
         if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==18||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length)
           throw new Error('Optics diagram regression: '+JSON.stringify(diagrams));
         await page.setViewportSize({width:390,height:844});
-        const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
+        const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: 17 problem diagrams and 18 solution diagrams; labels, marker references, unique IDs and open-answer mobile width');

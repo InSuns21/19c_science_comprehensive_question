@@ -415,3 +415,38 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((5490-(1-q)*4600)/q,1.01e4,100);
  console.log('PASS: Earth independent model checks, oscillation, calibration, density sensitivity and travel-time geometry.');
 }
+
+
+// Episode 4: independent calibration, model tests, coordinate sensitivity and precision.
+{
+ const R=6371000,L=1000.118,arc=Math.PI/648000;
+ close((.804-.8)/(10-50),-.0001,1e-12);
+ close(L*R/(R+500),1000.039519107,1e-5);
+ close(9/(90*3600)*45*3600,4.5,1e-12);
+ const northShift=a=>L/2*(Math.tan(a*Math.PI/180+arc)-Math.tan(a*Math.PI/180));
+ close(northShift(45),.00485,1e-5);close(northShift(89),7.96,.01);
+ const area=R*R*arc;close(area,1.968e8,5e4);close(Math.sqrt(2*area)/1000,19.8,.1);
+ close((1000.118-1000.018)/1000.018,1e-4,1e-8);
+ close(Math.sqrt(.02**2/4+.01**2),.0141421356237,1e-12);
+ const sq=x=>2*x*x+(x-3)**2,abs=x=>2*Math.abs(x)+Math.abs(x-3);
+ for(const x of [-1,0,.5,1,2,3,4]){assert.ok(sq(x)>=sq(1));assert.ok(abs(x)>=abs(0));}
+ close((.02**2+.02**2+16*.01**2)/36,1/15000,1e-12);
+ close((.02**2+.02**2+.01**2)/9,.0001,1e-12);
+ const u=500,v=-250,p=.03,q=.07;
+ close(Math.atan((u*q-v*p)/(u*u+v*v+u*p+v*q)),Math.atan2(v+q,u+p)-Math.atan2(v,u),1e-12);
+ const wp=(3*.10-.5*.22)/6.5,wq=(2.25*.22-.5*.10)/6.5;
+ close(wp,.0292307692308,1e-12);close(wq,.0684615384615,1e-12);
+ close(2.25*wp+.5*wq,.10,1e-12);close(.5*wp+3*wq,.22,1e-12);
+ const A=[[-1,1,0],[0,-1,1],[-1,0,1]];
+ for(const row of A)close(row.reduce((a,b)=>a+b,0),0,1e-12);
+ const err=k=>(.94/14)*(2/9)**k;
+ assert.ok(err(5)>1e-5&&err(6)<=1e-5);
+ const S=[[6,-2],[-2,3]].map(row=>row.map(x=>x*.02**2/14));
+ for(const [vec,eig] of [[[2,-1],.0002],[[1,2],.0004*2/14]]){
+  const av=S.map(row=>row.reduce((sum,x,i)=>sum+x*vec[i],0));
+  av.forEach((x,i)=>close(x,eig*vec[i],1e-12));
+ }
+ close(Math.cos(35*Math.PI/180)/Math.cos(Math.PI/3),1.63830408858,1e-11);
+ close((.1-.94/14)/Math.sqrt(.02**2*3/14+.01**2),2.411,.005);
+ console.log('PASS: survey independent model checks, exact direction difference, weighted network, datum, convergence, principal variances and projection.');
+}

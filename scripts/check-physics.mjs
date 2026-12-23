@@ -383,3 +383,35 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(6-.482/.414,4.835748792,1e-9);
  console.log('PASS: episode 2 figure geometry, analytic curve positions and plotted observation consistency.');
 }
+
+
+// Episode 3: independent model checks and plotted Earth geometry.
+{
+ const R=111200/(Math.PI/180),Re=110600/(Math.PI/180),Rp=111700/(Math.PI/180),k=(Re/Rp)**(1/3);
+ close(R/1.002,6.358e6,1000);close(k*Rp,6.379e6,1000);close(k*k*Rp,6.358e6,1000);
+ // Numerical quadrature of the pendulum energy integral after sin(theta/2)=sin(theta0/2)sin(u).
+ const periodRatio=theta=>{const z=Math.sin(theta/2)**2,n=4000;let sum=0;for(let j=0;j<n;j++){const u=(j+.5)*Math.PI/(2*n);sum+=1/Math.sqrt(1-z*Math.sin(u)**2);}return sum/n;};
+ close(periodRatio(1*Math.PI/180),1.000019,1e-6);
+ close(periodRatio(20*Math.PI/180),202.2/200.7,.0004);
+ close((2*Math.PI/86164)**2*R*.5,.01695,2e-5);
+ close(1/8000+.01/1.209,.00840,1e-5);
+ const normalizedG=r=>r<=1?r:1/r**2;
+ close(normalizedG(0),0,1e-12);close(normalizedG(1),1,1e-12);
+ close(normalizedG(2),.25,1e-12);
+ close(2*Math.PI*Math.sqrt(1.134/1.8e-4),498.7,.1);
+ const d=.23,l=.9;
+ close(d**3/((2*l)**2+d**2)**1.5,.00202,1e-5);
+ close((540-340)/1,200,1e-12);
+ close(9.8*(3*Math.PI/648000)*20000**2/6.68e-11,8.53e14,1e12);
+ close(2700*3/(3200-2700),16.2,1e-12);
+ close(2700*3/(3400-2700),11.5714,.0001);
+ close(Math.sqrt((54+4*32/3)*1e9/2700)/1000,5.98,.01);
+ close(Math.sqrt(32e9/2700)/1000,3.44,.01);
+ close((24-12)/(4.1-2.1),6,1e-12);close(2.1-12/6,.1,1e-12);
+ const i=Math.asin(.75),h=6.6*6/(2*Math.cos(i));
+ close(2*h*Math.tan(i),67.9,.2);
+ const q=Math.cos(57*Math.PI/180)**3;
+ close((5490-(1-q)*4200)/q,1.22e4,100);
+ close((5490-(1-q)*4600)/q,1.01e4,100);
+ console.log('PASS: Earth independent model checks, oscillation, calibration, density sensitivity and travel-time geometry.');
+}

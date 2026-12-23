@@ -8,7 +8,7 @@ const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html'];
-const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[5,3,4,4,4,4,4,3,3,4,4,4,5,5,5,4,3],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[3,5,5,3,4,5,3,5,4,4,3,3,5,4,5,4],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[5,3,5,4,5,4,6,5,4,5,3,5,4,5,4,4],figures:Array(16).fill(1)}};
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[3,5,5,3,4,5,3,5,4,4,3,3,5,4,5,4],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[5,3,5,4,5,4,6,5,4,5,3,5,4,5,4,4],figures:Array(16).fill(1)}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -98,6 +98,23 @@ try {
         counts.page=count(doc.body.textContent);
         return counts;
       },{html});
+      // MathJax only validates authored TeX. Check plain prose in revised episodes as well.
+      if(name==='episode-02.html'){
+        const bare=await page.evaluate(()=>{
+          const bad=[];
+          for(const a of document.querySelectorAll('article')){
+            const clone=a.cloneNode(true);
+            clone.querySelectorAll('mjx-container,svg,script,h2,h3,h4,.qnum').forEach(x=>x.remove());
+            const txt=clone.textContent;
+            for(const m of txt.matchAll(/[\u0370-\u03ff\u1f00-\u1fff\u2080-\u209f\u0302]|\b[a-z]\b/g)){
+              bad.push(a.id+': '+txt.slice(Math.max(0,m.index-12),m.index+13));
+            }
+          }
+          return bad;
+        });
+        if(bare.length)throw new Error('Bare math symbol outside MathJax: '+bare.join('; '));
+        console.log('PASS: episode 2 prose math symbol coverage (Greek, subscripts, lowercase tokens)');
+      }
       const items=await page.evaluate(inspect);
       const observed={page:0};
       for(const item of items){

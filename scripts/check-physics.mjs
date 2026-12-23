@@ -88,3 +88,35 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
    assert.ok(2**gamma>2);
  }
  console.log('PASS: adiabatic increments, convergence to Poisson law, comparison with isothermal compression.');
+
+
+// Episode 2: independent measurement routes and optical models.
+{
+ const cA=1.50e11/500;
+ for(const [distance,time] of [[.5,250],[1.5,750]])close(distance*1.5e11/time,cA,1e-6);
+ close(4000/.1,40000,1e-10);
+ const D=4000/Math.cos(Math.PI/3), N=720, fWheel=13;
+ const c=4*D*N*fWheel;
+ close(D,8000,1e-9);close(c,2.9952e8,.01);close((cA-c)/cA,.0016,1e-12);
+ close(2*fWheel,26,1e-10);close(.1/13+10/D,.0089423,1e-7);
+ const lambda=.000300*.004/2;
+ close(lambda,6e-7,1e-15);close(c/lambda,4.992e14,1e4);
+ const n=Math.sin(Math.PI/4)/Math.sin(32*Math.PI/180);
+ close(n,1.3344,.001);close(1/n,.7494,.001);
+ const omega=2*Math.PI*500, K=4*10*5*omega;
+ const ca=K/.00210,cw=K/.00280;
+ close(ca,2.99e8,5e5);close(cw,2.24e8,5e5);close(cw/ca,.75,1e-12);close(cw/ca,1/n,.002);
+ const epsilon=1.77e-9*.001/.200,mu=.00251*.5/(1000**2*.001);
+ close(epsilon,8.85e-12,1e-20);close(mu,1.255e-6,1e-15);
+ close(1/Math.sqrt(epsilon*mu),3e8,2e5);
+ const f=1/(2*Math.PI*Math.sqrt(1e-6*2.53e-12));
+ close(f,1e8,1e5);close(3*f,3e8,3e5);
+ const u=3e4,arm=11,x=u*u/(c*c);
+ const parallel=2*arm/c/(1-x),perp=2*arm/c/Math.sqrt(1-x);
+ const fringe=2*arm*x/lambda;
+ close(fringe,.368,.001);close(2*c*(parallel-perp)/lambda,fringe,1e-6);
+ assert.ok(fringe>.020);
+ const e=1.6e-19,h=e*(1.31-.482)/2e14,W=h*6e14-e*.482;
+ close(h,6.624e-34,1e-45);close(W,3.20e-19,4e-22);close(W/h,4.83e14,1e12);
+ console.log('PASS: episode 2 astronomical and terrestrial light speed, interference, refraction, rotating mirror, electromagnetic wave, ether test and photoelectric data.');
+}

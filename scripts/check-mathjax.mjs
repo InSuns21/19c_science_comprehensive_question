@@ -7,7 +7,8 @@ const require = createRequire(import.meta.url);
 const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
-const pages = ['index.html'];
+const pages = ['index.html', 'episode-02.html'];
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[3,4,4,3,3,4,4,3],figures:[1,1,1,1,1,1,1,1]}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -64,7 +65,7 @@ try {
       await page.goto(origin+'/'+name,{waitUntil:'load',timeout:60000});
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      const expected=[4,4,5,5,4,3,4,4,4,5,5];
+      const expected=specs[name].counts;
       const verifyUi=await page.evaluate(()=>{
         const articles=[...document.querySelectorAll('article')];
         return {counts:articles.map(a=>a.querySelectorAll('.problem .subquestion').length),
@@ -73,7 +74,7 @@ try {
           visibleFigures:[...document.querySelectorAll('.problem figure svg')].every(s=>s.getBoundingClientRect().width>0 && s.getBoundingClientRect().height>0),
           blocks:[...document.querySelectorAll('.subquestion')].every(q=>getComputedStyle(q).display==='grid' && q.querySelector('.qnum'))};
       });
-      if(JSON.stringify(verifyUi.counts)!==JSON.stringify(expected)||!verifyUi.closed||!verifyUi.blocks||JSON.stringify(verifyUi.figures)!==JSON.stringify([1,1,3,2,2,2,1,1,3,1,1])||!verifyUi.visibleFigures)
+      if(JSON.stringify(verifyUi.counts)!==JSON.stringify(expected)||!verifyUi.closed||!verifyUi.blocks||JSON.stringify(verifyUi.figures)!==JSON.stringify(specs[name].figures)||!verifyUi.visibleFigures)
         throw new Error('Question layout / initial closed state: '+JSON.stringify(verifyUi));
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
       if(!await page.locator('details.solution').evaluateAll(ds=>ds.every(d=>d.open)))throw new Error('Open all failed');
@@ -84,7 +85,7 @@ try {
       if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
       await page.setViewportSize({width:1280,height:900});
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
-      console.log('PASS: 47 subquestions, 18 visible problem diagrams, closed initial answers, open/close controls, mobile width');
+      console.log('PASS: '+name+': '+expected.reduce((a,b)=>a+b,0)+' subquestions, '+specs[name].figures.reduce((a,b)=>a+b,0)+' visible problem diagrams, closed initial answers, open/close controls, mobile width');
       const result=await page.evaluate(({html})=>{
         const doc=new DOMParser().parseFromString(html,'text/html');
         doc.querySelectorAll('script,noscript,style,textarea,pre,code').forEach(el=>el.remove());

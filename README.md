@@ -6,7 +6,7 @@
 - `index.html`: 第1話 空気中に残された謎（A〜K）
 - `episode-02.html`: 第2話 光の正体を知りたい（A〜Q・68小問、改訂版）
 - `episode-03.html`: 第3話 地球を測りたい（A〜P・65小問、改訂版）
-- `episode-04.html`: 第4話 地図をもっと正確に描きたい（A〜H）
+- `episode-04.html`: 第4話 地図をもっと正確に描きたい（A〜P・71小問、改訂版）
 - `PLAN.md`: 第2〜4話の制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）

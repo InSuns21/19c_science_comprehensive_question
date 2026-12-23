@@ -344,7 +344,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const fields=[[.01260,.0100],[.00620,.0200],[.00315,.0400]].map(([V,t])=>V*t/.1);
  close(fields.reduce((a,b)=>a+b)/3,.001253333333,1e-12);
  const mu=1.255e-6,I=.1,R=.25,B=r=>mu*I/(2*Math.PI)*(r<=R?r/R**2:1/r);
- close(B(.125),3.99472e-8,1e-12);close(B(.25),7.98944e-8,1e-12);close(B(.5),B(.125),1e-16);
+ close(B(.125),3.994789071606573e-8,1e-16);close(B(.25),7.989578143213146e-8,1e-16);close(B(.5),B(.125),1e-16);
  const slopeLC=(2.61**2-1.49**2)/6e-12;
  close(slopeLC/(Math.PI*3e8)**2,.862e-6,5e-10);
  close(1.49**2/slopeLC-2e-12,.901e-12,5e-16);

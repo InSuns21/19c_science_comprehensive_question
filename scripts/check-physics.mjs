@@ -361,3 +361,25 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((1.2e-6/1.6e-19)/(10e-6/(6.624e-34*7e14)),.34776,1e-5);
  console.log('PASS: episode 2 independent observation and inference, optical calibration, field distribution and model falsification.');
 }
+
+
+// Episode 2 diagram geometry and plotted observations.
+{
+ const radians=x=>x*Math.PI/180;
+ close(Math.hypot(60,60*Math.tan(radians(60))),120,1e-10);
+ close(Math.atan2(60*Math.tan(radians(60)),60),radians(60),1e-10);
+ // Exact optical path difference, rationalized to avoid subtraction cancellation.
+ const d=.0003,L=2,x=.04,r1=Math.hypot(L,x-d/2),r2=Math.hypot(L,x+d/2);
+ close(r2-r1,2*d*x/(r1+r2),1e-15);
+ close(2*d*x/(r1+r2),d*x/L,2e-9);
+ for(const [angle,intensity] of [[0,82],[45,74],[90,18],[135,26]])close(50+32*Math.cos(radians(2*angle))+24*Math.sin(radians(2*angle)),intensity,1e-10);
+ const diffract=x=>x===0?1:(Math.sin(Math.PI*x/12)/(Math.PI*x/12))**2;
+ for(const x of [-24,-12,12,24])close(diffract(x),0,1e-25);
+ close(diffract(18),.045031637,1e-9);
+ close(.2+.00177*500,1.085,1e-12);
+ close(.2+.00177*2000,3.74,1e-12);
+ close(.7653333333333*5+.6894333333333,4.5161,1e-10);
+ close(.414*(7-6)+.482,.896,1e-12);
+ close(6-.482/.414,4.835748792,1e-9);
+ console.log('PASS: episode 2 figure geometry, analytic curve positions and plotted observation consistency.');
+}

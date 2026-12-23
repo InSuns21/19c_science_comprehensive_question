@@ -8,3 +8,15 @@
 .problem .bridge{border-left:3px solid var(--line);padding:4px 12px;color:var(--muted);margin:0 0 1.2em}.problem .subquestion{display:grid;grid-template-columns:2em minmax(0,1fr);gap:.35em;align-items:start;margin:1em 0;line-height:1.9}.qnum{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.solution .step{margin-top:1.65em}.solution p{margin:.65em 0 1em}
 
 .problem-figure{max-width:600px;margin:18px auto;padding:12px}.problem-figure svg{max-height:none}.diagram-box{fill:#f1f7fa;stroke:#145a78;stroke-width:1.5}.diagram-blue{stroke:#145a78;stroke-width:2.8;fill:none}.diagram-ochre{stroke:#865a17;stroke-width:2.8;fill:none}.problem-figure figcaption{margin-top:5px}@media(max-width:480px){.problem-figure{padding:6px}.problem-figure svg text{font-size:15px}}
+
+/* Episode 2 original vector diagrams. Keep mathematical labels distinct from prose. */
+.optics-figure{max-width:720px;margin:20px auto;padding:10px 12px;background:white;border:1px solid var(--line);border-radius:8px}
+.optics-figure svg{width:100%;height:auto;max-height:none;overflow:visible}
+.optics-figure svg text{font-size:13px;font-family:var(--font-base)}
+.optics-figure svg text.opt-math{font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:15px;font-style:italic}
+.optics-figure svg .opt-opaque{fill:#536472;stroke:#182734;stroke-width:1}
+.optics-figure svg .opt-opaque-line{stroke:#536472;stroke-width:5;stroke-linecap:round;fill:none}
+.optics-figure svg .opt-surface{stroke:#145a78;stroke-width:1.5;stroke-dasharray:5 3;fill:#dbeef5;fill-opacity:.45}
+.optics-figure figcaption{font-size:.86rem;line-height:1.6;margin-top:8px}
+.solution-figure.optics-figure{background:#fbfdfe}
+@media(max-width:480px){.optics-figure{padding:5px;margin:16px auto}.optics-figure svg text{font-size:13px}.optics-figure svg text.opt-math{font-size:15px}}

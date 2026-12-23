@@ -25,3 +25,5 @@
 .episode-optics .problem,.episode-optics .solution,.episode-optics .subquestion>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .episode-optics mjx-container[jax="CHTML"]:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 .episode-optics .optics-figure svg{overflow:hidden}
+
+@media(max-width:600px){.episode-optics .solution .optics-long-formula{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;margin:.35em 0;text-align:center}.episode-optics .solution .optics-long-formula mjx-container{display:inline-block!important;max-width:none!important;overflow:visible!important}.episode-optics .solution p{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden}}

@@ -151,6 +151,43 @@ try {
         });
         if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==(name==='episode-02.html'?18:16)||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
           throw new Error('Diagram regression: '+JSON.stringify(diagrams));
+
+        // White halos are the last resort: diagnose long stroke segments passing through
+        // the central part of a text bounding box, separately from text/text collisions.
+        // Sample actual SVG geometry in the rendered coordinate system. This is an
+        // intentionally approximate diagnostic (not a glyph or raster intersection test).
+        const lineCandidates=await page.evaluate(()=>{
+          const findings=[];
+          for(const svg of document.querySelectorAll('figure.optics-figure svg')){
+            const strokes=[...svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect')].filter(el=>{
+              const s=getComputedStyle(el);
+              return !el.closest('defs,marker,clipPath,mask')&&!el.classList.contains('gridline')&&s.stroke!=='none'&&parseFloat(s.strokeWidth)>0&&typeof el.getTotalLength==='function';
+            });
+            for(const label of svg.querySelectorAll('text')){
+              const box=label.getBBox(), matrix=label.getScreenCTM()?.inverse();
+              if(!matrix||box.width<4||box.height<4)continue;
+              const inner={left:box.x+Math.min(2,box.width*.1),right:box.x+box.width-Math.min(2,box.width*.1),top:box.y+box.height*.22,bottom:box.y+box.height*.78};
+              for(const shape of strokes){
+                const length=shape.getTotalLength(), transform=shape.getScreenCTM();
+                if(!length||!transform)continue;
+                const m=matrix.multiply(transform);
+                let run=0,max=0,prev=null;
+                const count=Math.max(1,Math.ceil(length/1.5));
+                for(let i=0;i<=count;i++){
+                  const pt=shape.getPointAtLength(length*i/count).matrixTransform(m);
+                  if(pt.x>=inner.left&&pt.x<=inner.right&&pt.y>=inner.top&&pt.y<=inner.bottom){
+                    run+=prev?Math.hypot(pt.x-prev.x,pt.y-prev.y):0;
+                    max=Math.max(max,run);prev=pt;
+                  }else{run=0;prev=null;}
+                }
+                if(max>=Math.min(8,box.height*.55))findings.push({figure:svg.getAttribute('aria-label').split('　')[0],label:label.textContent,xy:[label.getAttribute('x'),label.getAttribute('y')],shape:shape.tagName,geometry:(shape.getAttribute('d')||[shape.getAttribute('x'),shape.getAttribute('y'),shape.getAttribute('cx'),shape.getAttribute('cy')].join(',')).slice(0,100),cls:shape.getAttribute('class'),length:Math.round(max*10)/10});
+              }
+            }
+          }
+          return findings;
+        });
+        console.log('LINE-LABEL AUDIT '+name+' '+JSON.stringify(lineCandidates));
+        if(lineCandidates.length)throw new Error('Stroke-label crossing candidates: '+JSON.stringify(lineCandidates));
         await page.setViewportSize({width:390,height:844});
         const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));

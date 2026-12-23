@@ -64,7 +64,7 @@ try {
       await page.goto(origin+'/'+name,{waitUntil:'load',timeout:60000});
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      const expected=[3,4,5,4,3,4,4,4,5];
+      const expected=[4,4,5,4,3,4,4,4,5];
       const verifyUi=await page.evaluate(()=>{
         const articles=[...document.querySelectorAll('article')];
         return {counts:articles.map(a=>a.querySelectorAll('.problem .subquestion').length),
@@ -84,7 +84,7 @@ try {
       if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
       await page.setViewportSize({width:1280,height:900});
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
-      console.log('PASS: 36 subquestions, 14 visible problem diagrams, closed initial answers, open/close controls, mobile width');
+      console.log('PASS: 37 subquestions, 14 visible problem diagrams, closed initial answers, open/close controls, mobile width');
       const result=await page.evaluate(({html})=>{
         const doc=new DOMParser().parseFromString(html,'text/html');
         doc.querySelectorAll('script,noscript,style,textarea,pre,code').forEach(el=>el.remove());

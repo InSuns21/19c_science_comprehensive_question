@@ -120,3 +120,35 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(h,6.624e-34,1e-45);close(W,3.20e-19,4e-22);close(W/h,4.83e14,1e12);
  console.log('PASS: episode 2 astronomical and terrestrial light speed, interference, refraction, rotating mirror, electromagnetic wave, ether test and photoelectric data.');
 }
+
+
+// Episode 3: Earth size, gravity, independent laboratory G, and interior models.
+{
+ const R=111200/(Math.PI/180), volume=4*Math.PI*R**3/3;
+ close(R,6.371e6,400);close(2*Math.PI*R,4.003e7,10000);close(volume,1.083e21,1e18);
+ const g=4*Math.PI**2/2.007**2;
+ close(g,9.80,.002);close((2*Math.PI/86164)**2*R,.0339,.0001);
+ const gm=9.8*R**2,moon=4*Math.PI**2*3.84e8**3/(27.3*86400)**2;
+ close(gm,3.98e14,3e11);close(moon,4.02e14,3e11);close(moon*81/82,3.97e14,3e11);
+ for(const scale of [.1,2,10])close((gm*scale)/scale,gm,1);
+ const l=.9,m=.7,I=2*m*l*l,k=4*Math.PI**2*I/500**2;
+ close(k,1.79e-4,1e-7);
+ const theta=.0024/(2*l),force=k*theta/(2*l),G=force*.23**2/(m*150);
+ close(theta,.00133333,1e-8);close(force,1.33e-7,4e-10);close(G,6.68e-11,4e-14);
+ const M=gm/G,rho=M/volume;
+ close(M,5.95e24,4e21);close(rho,5490,5);
+ const ah=G*2.7e15/(20000**2),deflection=Math.atan(ah/9.8)*180/Math.PI*3600;
+ close(ah,4.51e-4,1e-6);close(deflection,9.5,.02);assert.ok(deflection>3);
+ const h=3,root=2700*h/(3300-2700);
+ close(root,13.5,1e-12);close(30+h+root,46.5,1e-12);
+ close(2700*h-(3300-2700)*root,0,1e-12);close(2700*30/(30+h),2455,1);
+ const vp=120000/20,vs=120000/34.3,mu=2700*vs**2,K=2700*vp**2-4*mu/3;
+ close(vp,6000,1e-9);close(vs,3500,2);close(mu,3.30e10,6e7);close(K,5.31e10,3e7);
+ close(Math.sqrt((K+4*mu/3)/2700),vp,1e-9);
+ const r=R*Math.cos(57*Math.PI/180),q=(r/R)**3;
+ close(r,3.47e6,3000);close(q,.162,.001);
+ close(Math.asin(.75*Math.sin(40*Math.PI/180))*180/Math.PI,28.8,.1);
+ const core=(rho-(1-q)*4400)/q;
+ close(core,1.12e4,50);close((1-q)*4400+q*core,rho,1e-9);
+ console.log('PASS: episode 3 meridian arc, pendulum, lunar orbit, torsion calibration, G, Earth density, deflection, isostasy, seismic velocities and core model.');
+}

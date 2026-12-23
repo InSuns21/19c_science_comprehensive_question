@@ -20,3 +20,19 @@ close(1+2/3,5/3,1e-12);close(1+2/5,7/5,1e-12);
 close(Math.sqrt(5/3*P/rX),cX,.1);
 close(Math.sqrt(7/5*P/rN),cN,.2);
 console.log('PASS: densities, mixing fractions, wavelengths, sound speeds, independent heat-capacity ratios, isothermal speeds and compression temperature.');
+
+// Standing wave: verify the textbook phase convention, fixed wall and half-wave spacing.
+for (const x of [0,0.125,0.25,0.5,0.8,1.0]) {
+  for (const t of [0,0.07,0.25,0.75]) {
+    const A=2, lambda=0.5,T=1;
+    const y1=A*Math.sin(2*Math.PI*(t/T+x/lambda));
+    const y2=-A*Math.sin(2*Math.PI*(t/T-x/lambda));
+    close(y1+y2,2*A*Math.sin(2*Math.PI*x/lambda)*Math.cos(2*Math.PI*t/T),1e-12);
+  }
+}
+// High-school sign convention: work done on the gas, DeltaU = Q + W.
+const R=8.314, cv=1.5*R, cp=cv+R, dT=10;
+const W=-R*dT, Q=cp*dT;
+close(Q+W,cv*dT,1e-10);
+close(cv*dT-W,Q,1e-10);
+console.log('PASS: standing-wave phase convention and first-law work sign.');

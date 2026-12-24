@@ -66,6 +66,8 @@ try {
     page.on('pageerror',onError);
     try {
       await page.goto(origin+'/'+name,{waitUntil:'load',timeout:60000});
+      const bodyFont=await page.locator('body').evaluate(el=>getComputedStyle(el).fontFamily);
+      if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
       const expected=specs[name].counts;

@@ -58,6 +58,14 @@ try {
   console.log('PASS detector regression: invalid alignment, unknown macro, valid boxed formula');
   for (const name of pages) {
     const html=await readFile(resolve(root,name),'utf8');
+    if(name==='episode-03.html'){
+      const f=html.match(/<article id="F">[\s\S]*?<\/article>/)?.[0]??'';
+      const h=html.match(/<article id="H">[\s\S]*?<\/article>/)?.[0]??'';
+      for(const [id,part,terms] of [['F',f,['万有引力の位置エネルギーから重力ポテンシャルへ','無限遠を基準','単位質量当たりの位置エネルギー','方向の成分','帯の質量']],['H',h,['力のモーメントと回転の運動','角加速度','慣性モーメント','単位は','線のねじれと振動']]]){
+        const before=part.split('class="subquestion"')[0];
+        if(!terms.every(term=>before.includes(term)))throw Error(id+': introductory scaffold missing before questions');
+      }
+    }
     if(/<span>THEME [A-Q] \/|<span>[A-Q] \/ 総合研究<\/span>|　オリジナル<\/div>|所要時間は未計測/.test(html)) throw Error(name+': redundant production/navigation annotation');
     if(!html.includes('参考文献')||!html.includes('教材用')) throw Error(name+': source or data provenance missing');
     if(name==='index.html'&&!html.includes('水素・塩素の混合気体は危険')) throw Error(name+': safety notice missing');

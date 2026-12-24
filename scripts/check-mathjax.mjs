@@ -58,6 +58,9 @@ try {
   console.log('PASS detector regression: invalid alignment, unknown macro, valid boxed formula');
   for (const name of pages) {
     const html=await readFile(resolve(root,name),'utf8');
+    if(/<span>THEME [A-Q] \/|<span>[A-Q] \/ 総合研究<\/span>|　オリジナル<\/div>|所要時間は未計測/.test(html)) throw Error(name+': redundant production/navigation annotation');
+    if(!html.includes('参考文献')||!html.includes('教材用')) throw Error(name+': source or data provenance missing');
+    if(name==='index.html'&&!html.includes('水素・塩素の混合気体は危険')) throw Error(name+': safety notice missing');
     const runtimeErrors=[];
     const onError=e=>runtimeErrors.push(e.message);
     page.on('pageerror',onError);

@@ -1,5 +1,6 @@
 import './check-plans.mjs';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const close=(actual,expected,tol)=>assert.ok(Math.abs(actual-expected)<=tol,actual+' != '+expected);
 // C: composition, mercury barometer, buoyancy and comparison vessel.
 const oxygenFraction=(100.0-79.0)/100.0, residualFraction=1-oxygenFraction;
@@ -552,4 +553,42 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(Math.asin(.154/(2*.543/Math.sqrt(8)))*180/Math.PI,23.65,.1);
  close(Math.exp(-2),.13533528,1e-8);
  console.log("episode-08 molecular estimates OK");
+}
+
+// Episode 5 teaching audit: independently check bounds and actual vector geometry.
+{
+ const g=9.80,html=readFileSync(new URL('../episode-05.html',import.meta.url),'utf8');
+ const svg=label=>html.match(new RegExp('<svg[^>]*aria-label="'+label+'[^"]*"[^>]*>([\\s\\S]*?)</svg>'))?.[1];
+ const pathList=label=>[...svg(label).matchAll(/<path d="([^"]+)" class="diagram-(blue|ochre)"\/>/g)].map(m=>m[1]);
+ const paths=pathList('図A-1');
+ const east=paths[0].match(/^M(\d+) (\d+)H(\d+)/).slice(1).map(Number);
+ const north=paths[1].match(/^M(\d+) (\d+)V(\d+)/).slice(1).map(Number);
+ const balance=paths[2].match(/^M(\d+) (\d+)L(\d+) (\d+)/).slice(1).map(Number);
+ close((east[2]-east[0])/3,(north[1]-north[2])/4,1e-12);
+ close(east[2]-east[0]+balance[2]-balance[0],0,1e-12);
+ close(north[2]-north[1]+balance[3]-balance[1],0,1e-12);
+ const tri=pathList('図A-2');
+ const h=tri[0].match(/^M(\d+) (\d+)H(\d+)/).slice(1).map(Number);
+ const v=tri[1].match(/^M(\d+) (\d+)V(\d+)/).slice(1).map(Number);
+ const diag=tri[2].match(/^M(\d+) (\d+)L(\d+) (\d+)/).slice(1).map(Number);
+ close((h[2]-h[0])/3,(v[1]-v[2])/4,1e-12);
+ close(Math.hypot(diag[2]-diag[0],diag[3]-diag[1])/5,(h[2]-h[0])/3,1e-12);
+ assert.deepEqual([h[2],h[1]],[v[0],v[1]]);assert.deepEqual([diag[0],diag[1]],[h[0],h[1]]);assert.deepEqual([diag[2],diag[3]],[v[0],v[2]]);
+ // Compare the actual fit-line endpoints with the plotted endpoint coordinates.
+ const d=svg('図D-2'),pts=[...d.matchAll(/<circle cx="([^"]+)" cy="([^"]+)"[^>]*class="point"\/>/g)].map(m=>m.slice(1,3).map(Number));
+ const fits=pathList('図D-2').map(p=>p.match(/^M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+)/).slice(1).map(Number));
+ assert.deepEqual(fits,[ [...pts[0],...pts[2]], [...pts[3],...pts[5]] ]);
+ // Midpoint integration of uniform annuli, independently of the closed form.
+ const R=.05,mp=.04,n=10000,dr=R/n;let I=0;
+ for(let i=0;i<n;i++){const r=(i+.5)*dr,dm=mp*((i+1)**2-i**2)/n**2;I+=r*r*dm;}
+ close(I,mp*R*R/2,1e-12);
+ const prediction=(.03*g-.006)/(.6+I/R**2);
+ close(prediction/2,.2322580645,1e-9);
+ const k0Max=.2*.01**2/2;close(k0Max,.00001,1e-15);
+ assert.ok(k0Max<(.4-.2*1.98**2/2)/100);
+ close(.05-.049,.001,1e-12);close((.05-.049)/.05,.02,1e-12);
+ const lower=.96/.98,upper=1.00/.94;assert.ok(lower<=1&&upper>=1);
+ close((.5/.49)**2-1,.04123281966,1e-8);
+ close((.5/.51)**2-1,-.03883121876,1e-8);
+ console.log('PASS: episode 5 audited SVG scale and fitted endpoints, annular quadrature, launch bound, pendulum loss and uncertainty bounds.');
 }

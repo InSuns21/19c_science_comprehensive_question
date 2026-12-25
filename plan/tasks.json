@@ -162,5 +162,66 @@
       "EP-HEAT-DIRECTION"
     ],
     "detail": "分子の大きさ・数、ブラウン運動、ペラン、原子・分子の画像化。11大問、120〜180分。"
+  },
+  {
+    "id": "DESIGN-CALCULUS",
+    "kind": "design",
+    "title": "微積分・解析学編の独立設計と出典・類似性監査",
+    "asset": "docs/CALCULUS-DESIGN.md",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "一次史料・数学史・標準教材から独立した設問依存図を作成し、着想元との類似性・出典・権利を監査する。"
+  },
+  {
+    "id": "EP-CALC-MEASURE",
+    "kind": "episode",
+    "title": "曲がった境界を持つ土地と容器を測るには",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "DESIGN-CALCULUS"
+    ],
+    "detail": "求積・体積・局所変化・微積分の基本定理・最適化を測量と物理量の累積から構成。"
+  },
+  {
+    "id": "EP-CALC-PREDICT",
+    "kind": "episode",
+    "title": "観測値から次の位置を予報できるか",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-CALC-MEASURE"
+    ],
+    "detail": "位置予報・経度・逆問題・微分方程式・座標変換・多変数最適化を誤差検証で結ぶ。"
+  },
+  {
+    "id": "EP-CALC-DIFFUSION",
+    "kind": "episode",
+    "title": "温度の測定から熱の伝わり方を推定する",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-CALC-PREDICT",
+      "EP-HEAT-ENERGY"
+    ],
+    "detail": "熱伝導の逆問題から収支・熱方程式・離散化・固有モード・フーリエ級数へ進む。"
+  },
+  {
+    "id": "EP-ANALYSIS-FOUNDATIONS",
+    "kind": "episode",
+    "title": "近似計算の答えを数学的に保証するには",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-CALC-DIFFUSION"
+    ],
+    "detail": "誤差保証・実数の完備性・極限・関数列・積分・滑らかさの反例から解析学を再構築。"
+  },
+  {
+    "id": "EP-CALC-MODERN",
+    "kind": "episode",
+    "title": "境界・確率・推定・計算グラフをつなぐ微積分（補講）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-ANALYSIS-FOUNDATIONS"
+    ],
+    "detail": "流束と境界、測度と確率、位置推定、順・逆方向自動微分を独立課題で扱う。"
   }
 ]

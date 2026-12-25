@@ -547,7 +547,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const D=1.72e-12/4;close(8.31*293/(6*Math.PI*1e-3*.5e-6*D),6.007988063e23,1e15);
  const mass=4*Math.PI/3*(.5e-6)**3*100;
  close(8.31*293*Math.log(250/92)/(mass*9.81*8e-6),5.9233678465e23,1e15);
- close(8.31*293*Math.log(92/34)/(mass*9.81*8e-6),5.907e23,2e21);
+ close(8.31*293*Math.log(92/34)/(mass*9.81*8e-6),5.898219125e23,1e15);
  close(965/(2*.3175/63.5)/1.6e-19,6.03125e23,1e15);
  close(8*.0281/(2330*(.543e-9)**3),6.026163312e23,1e15);
  close(Math.asin(.154/(2*.543/Math.sqrt(8)))*180/Math.PI,23.65,.1);
@@ -612,4 +612,19 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const measured=[710/180,730/180],predicted=750/180;
  assert.ok(measured[1]<predicted);close(720/180,4,1e-12);close((measured[1]-measured[0])/2,1/18,1e-12);
  console.log('PASS: episode 7 audited cycle SVG continuity, four invariants and predicted/measured COP interval.');
+}
+
+
+// Episode 8 audit: compare the actual SVG geometry with the numerical data.
+{
+ const html=readFileSync(new URL('../episode-08.html',import.meta.url),'utf8');
+ const svg=id=>html.match(new RegExp('<svg[^>]*aria-label="図'+id+'[^"]*"[^>]*>([\\s\\S]*?)</svg>'))[1];
+ const pts=id=>[...svg(id).matchAll(/<circle[^>]*cx="([\d.]+)" cy="([\d.]+)"[^>]*>/g)].map(m=>m.slice(1).map(Number));
+ assert.deepEqual(pts('E-1').map(([x,y])=>[(x-155)/70,(123-y)/70]),[[0,0],[1,0],[0,1],[2,1],[1,-1]]);
+ const gp=pts('G-2');assert.equal(gp.length,3);gp.forEach(([x,y],i)=>{const [t,msd]=[[1,1.72],[2,3.44],[4,6.88]][i];close((x-65)/80,t,1e-9);close((205-y)*1.72/40,msd,1e-9);});
+ const hp=pts('H-2');assert.equal(hp.length,3);hp.forEach(([x,y],i)=>{close((x-65)/20,i*8,1e-9);close(Math.exp(3+(205-y)/63),[250,92,34][i],.03);});
+ const ip=pts('I-2');assert.equal(ip.length,5);ip.forEach(([x],i)=>close(5+(x-189)/172,[5.021481692,6.007988063,5.910793486,6.03125,6.026163312][i],.00005));
+ const rings=[...svg('K-1').matchAll(/points="([^"]+)"/g)].map(m=>m[1].split(' ').slice(0,-1).map(p=>p.split(',').map(v=>Math.round(Number(v)*10)/10).join(',')));
+ assert.equal(rings.length,5);assert.equal(new Set(rings.flat()).size,22);rings.slice(1).forEach((r,i)=>assert.equal(r.filter(v=>rings[i].includes(v)).length,2));
+ console.log('PASS: episode 8 actual SVG coordinates, MSD, sedimentation log plot, five estimates and pentacene connectivity.');
 }

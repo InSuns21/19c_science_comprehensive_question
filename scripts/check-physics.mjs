@@ -532,3 +532,24 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.deepEqual(counts,[1,4,6,4,1]);close(Math.log(256/70),1.2967,.001);close(2**10,1024,1e-12);
  console.log('PASS: episode 7 heat transfer, measured work, Carnot integral, refrigerator, entropy and configuration counts.');
 }
+
+{
+ // Episode 8: independent numerical checks; synthetic data, not historical originals.
+ close(Math.sqrt(3*1e5/1.16),508.5476277,.001);
+ const f=.55*1.2/1000, ell=70e-9, d=6*Math.SQRT2*f*ell;
+ const c=1/(Math.SQRT2*Math.PI*d*d*ell);
+ close(d,3.920199995e-10,1e-18);
+ close(c*.0288/1.2,5.021481692e23,1e15);
+ close((9e-7/900)/.5,2e-9,1e-17);
+ close(1+Math.sqrt(2)+2+Math.sqrt(5),6.65028154,1e-7);
+ const steps=[-1,1];let ss=0;for(const x of steps)for(const y of steps)ss+=(x+y)**2/4;close(ss,2,1e-12);
+ const D=1.72e-12/4;close(8.31*293/(6*Math.PI*1e-3*.5e-6*D),6.007988063e23,1e15);
+ const mass=4*Math.PI/3*(.5e-6)**3*100;
+ close(8.31*293*Math.log(250/92)/(mass*9.81*8e-6),5.9233678465e23,1e15);
+ close(8.31*293*Math.log(92/34)/(mass*9.81*8e-6),5.907e23,2e21);
+ close(965/(2*.3175/63.5)/1.6e-19,6.03125e23,1e15);
+ close(8*.0281/(2330*(.543e-9)**3),6.026163312e23,1e15);
+ close(Math.asin(.154/(2*.543/Math.sqrt(8)))*180/Math.PI,23.65,.1);
+ close(Math.exp(-2),.13533528,1e-8);
+ console.log("episode-08 molecular estimates OK");
+}

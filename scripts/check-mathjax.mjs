@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { captureAuditScreenshots } from './audit-screenshots.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -226,6 +227,43 @@ try {
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
+      }
+      if(name==='episode-05.html'){
+        await page.setViewportSize({width:390,height:844});
+        const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
+        if(clipped.length)throw Error('Episode 5 clipped mobile math: '+JSON.stringify(clipped));
+        console.log('PASS: episode 5 all individual MathJax containers fit 390px mobile width');
+      }
+      await captureAuditScreenshots(page,context,name);
+      {
+        // Print preview uses the actual Chromium print media layout. Open and closed
+        // states are both tested because the stylesheet intends to print solutions.
+        await page.setViewportSize({width:794,height:1123});
+        const authoredSteps=await page.locator('details.solution h4.step').count();
+        if(!authoredSteps||(name==='episode-05.html'&&authoredSteps!==49))throw Error(name+' unexpected authored print steps '+authoredSteps);
+        for(const opened of [true,false]){
+          await page.locator('details.solution').evaluateAll((ds,v)=>ds.forEach(d=>d.open=v),opened);
+          await page.emulateMedia({media:'print'});
+          const printable=await page.evaluate(()=>{
+            const solutions=[...document.querySelectorAll('details.solution')];
+            const allSteps=solutions.flatMap(d=>[...d.querySelectorAll('h4.step')]);
+            return {sidebar:getComputedStyle(document.querySelector('.episode-sidebar')).display,
+              steps:allSteps.length,
+              hidden:allSteps.filter(e=>!e.checkVisibility({contentVisibilityAuto:true})||e.getBoundingClientRect().height===0).length,
+              collapsed:solutions.filter(d=>{const steps=[...d.querySelectorAll('h4.step')];return steps.some(e=>e.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom+1)}).length,
+              overflow:document.body.scrollWidth>innerWidth+1};
+          });
+          if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
+            throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
+          if(name==='episode-05.html'){
+            const pdf=await page.pdf({format:'A4',printBackground:true});
+            if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error('Episode 5 print output incomplete');
+            console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');
+          }else console.log('PASS: '+name+' print layout '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps');
+          await page.emulateMedia({media:'screen'});
+        }
+        await page.locator('details.solution').evaluateAll(ds=>ds.forEach(d=>d.open=true));
+        await page.setViewportSize({width:1280,height:900});
       }
       const items=await page.evaluate(inspect);
       const observed={page:0};

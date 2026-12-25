@@ -137,7 +137,7 @@
     "id": "EP-HEAT-ENERGY",
     "kind": "episode",
     "title": "熱について ― エネルギー保存則・熱素説",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-06.html",
     "dependencies": [
       "EP-MECHANICS"
     ],

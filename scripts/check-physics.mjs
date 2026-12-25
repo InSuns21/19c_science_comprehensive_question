@@ -451,3 +451,35 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((.1-.94/14)/Math.sqrt(.02**2*3/14+.01**2),2.411,.005);
  console.log('PASS: survey independent model checks, exact direction difference, weighted network, datum, convergence, principal variances and projection.');
 }
+
+// Episode 5: raw observations, independent calibration and predicted mechanics.
+{
+ const g=9.8, k=.1*g/.01;
+ close(Math.hypot(3,4),5,1e-12);
+ close(Math.atan2(4,3)*180/Math.PI,53.130102354,1e-8);
+ close(k,98,1e-10);close(k*.015,1.47,1e-12);close(k*.0004,.0392,1e-12);
+ const xs=[0,.050,.201,.449,.800],vs=xs.slice(1).map((x,i)=>(x-xs[i])/.5);
+ const as=vs.slice(1).map((v,i)=>(v-vs[i])/.5);
+ as.forEach((a,i)=>close(a,[.404,.388,.412][i],1e-12));close(2*xs[4]/4,.4,1e-12);
+ [.196,.784,1.764].forEach((s,i)=>close(2*s/(.2*(i+1))**2,g,1e-12));
+ close((1.46-.48)/(.15-.05),g,1e-12);close((1.05-.35)/(.15-.05),7,1e-12);
+ const rows=[[.02,.029,.116,.261],[.04,.059,.235,.530],[.06,.089,.355,.798]];
+ for(const [d,s1,s2,s3] of rows){close(s1,s2/4,.0005+1e-12);close(s3,s2*2.25,.002);close(2*s2,(g*d-.006)/.82,.002);}
+ const slope=g*(.06-.02)/(2*(.355-.116)),offset=.02*g-slope*2*.116;
+ close(slope,.820,.001);close(offset,.006,.001);
+ const I=.04*.05**2/2,meq=I/.05**2;
+ close(I,5e-5,1e-12);close(meq,.020,1e-12);
+ for(const [M,s] of [[.4,.460],[.8,.235],[1.2,.158],[.6,.232]]){const dm=M===.6?.03:.04;close(s,(g*dm-.006)/(2*(M+meq)),.001);}
+ const samples=[0,400,600,400,0],imp=samples.slice(1).reduce((sum,F,i)=>sum+(F+samples[i])*.00025/2,0);
+ close(imp,.350,1e-12);close(.1*(-1.5-2),-imp,1e-12);close(imp/.001,350,1e-10);
+ close(Math.sqrt(2*g*.05),.02/.0202,.001);close(Math.sqrt(2*g*.0125),.02/.0404,.001);
+ close(.2*Math.sqrt(2*g*.05),.4*Math.sqrt(2*g*.0125),1e-12);
+ for(const [u1,u2,v1,v2,loss] of [[1.5,0,.5,2,0],[1.5,0,1,1,.075],[1,-2,0,0,.3]]){
+  close(.2*u1+.1*u2,.2*v1+.1*v2,1e-12);
+  close((.2*(u1*u1-v1*v1)+.1*(u2*u2-v2*v2))/2,loss,1e-12);
+  if(v1===v2)close(.2*.1/(2*(.2+.1))*(u1-u2)**2,loss,1e-12);
+ }
+ const work=.4*2/2;close(work,.4,1e-12);close(Math.sqrt(2*work/.2),2,1e-12);close(work-.2*1.98**2/2,.00796,1e-12);
+ close(.98/.96,1.020833333,1e-9);assert.ok(.98-.02<=.96+.02);
+ console.log('PASS: mechanics static calibration, kinematics, Atwood model, holdout prediction, impulse, pendulum, collisions, energy and error intervals.');
+}

@@ -228,6 +228,38 @@ try {
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
       if(name==='episode-05.html'){
+        // TEMPORARY visual evidence for this audit; remove before final merge.
+        const emitJpeg=(tag,buf)=>{
+          const base64=buf.toString('base64');
+          for(let i=0;i<base64.length;i+=6000)console.log('AUDIT_JPEG '+tag+' '+(i/6000)+' '+base64.slice(i,i+6000));
+        };
+        for(const width of [1280,390]){
+          await page.setViewportSize({width,height:900});
+          const images=[];
+          for(const locator of await page.locator('figure.optics-figure').all()){
+            images.push((await locator.screenshot({type:'jpeg',quality:70,scale:'css'})).toString('base64'));
+          }
+          // Generate a contact sheet in a separate blank page, leaving the test page intact.
+          const sheet=await context.newPage();
+          const data=await sheet.evaluate(async({images,width})=>{
+            const cols=width===390?3:2,cellW=width===390?350:620,cellH=width===390?220:390;
+            const canvas=document.createElement('canvas');canvas.width=cols*cellW;canvas.height=Math.ceil(images.length/cols)*cellH;
+            const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+            for(let i=0;i<images.length;i++){
+              const img=new Image();img.src='data:image/jpeg;base64,'+images[i];await img.decode();
+              const x=(i%cols)*cellW,y=Math.floor(i/cols)*cellH;
+              const scale=Math.min((cellW-8)/img.width,(cellH-22)/img.height);
+              ctx.drawImage(img,x+(cellW-img.width*scale)/2,y+18,img.width*scale,img.height*scale);
+              ctx.fillStyle='black';ctx.font='13px sans-serif';ctx.fillText('Figure '+(i+1),x+6,y+13);
+            }
+            return canvas.toDataURL('image/jpeg',0.76).split(',')[1];
+          },{images,width});
+          await sheet.close();emitJpeg('diagrams-'+width,Buffer.from(data,'base64'));
+          await page.locator('#F').scrollIntoViewIfNeeded();
+          for(const [label,sel] of [['F-problem','#F .problem'],['F-solution','#F .solution']]){
+            emitJpeg(label+'-'+width,await page.locator(sel).screenshot({type:'jpeg',quality:70,scale:'css'}));
+          }
+        }
         // Print preview uses the actual Chromium print media layout. Open and closed
         // states are both tested because the stylesheet intends to print solutions.
         await page.setViewportSize({width:794,height:1123});

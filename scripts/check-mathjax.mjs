@@ -1,4 +1,5 @@
 import { chromium } from 'playwright';
+import { captureAuditScreenshots } from './audit-screenshots.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
@@ -232,38 +233,9 @@ try {
         const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
         if(clipped.length)throw Error('Episode 5 clipped mobile math: '+JSON.stringify(clipped));
         console.log('PASS: episode 5 all individual MathJax containers fit 390px mobile width');
-        // Temporary branch-only evidence capture; normal PR CI must not emit screenshot blobs.
-        const emitJpeg=(tag,buf)=>{
-          const base64=buf.toString('base64');
-          for(let i=0;i<base64.length;i+=6000)console.log('AUDIT_JPEG '+tag+' '+(i/6000)+' '+base64.slice(i,i+6000));
-        };
-        for(const width of [1280,390]){
-          await page.setViewportSize({width,height:900});
-          const images=[];
-          for(const locator of await page.locator('figure.optics-figure').all()){
-            images.push((await locator.screenshot({type:'jpeg',quality:70,scale:'css'})).toString('base64'));
-          }
-          // Generate a contact sheet in a separate blank page, leaving the test page intact.
-          const sheet=await context.newPage();
-          const data=await sheet.evaluate(async({images,width})=>{
-            const cols=width===390?3:2,cellW=width===390?350:620,cellH=width===390?220:390;
-            const canvas=document.createElement('canvas');canvas.width=cols*cellW;canvas.height=Math.ceil(images.length/cols)*cellH;
-            const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
-            for(let i=0;i<images.length;i++){
-              const img=new Image();img.src='data:image/jpeg;base64,'+images[i];await img.decode();
-              const x=(i%cols)*cellW,y=Math.floor(i/cols)*cellH;
-              const scale=Math.min((cellW-8)/img.width,(cellH-22)/img.height);
-              ctx.drawImage(img,x+(cellW-img.width*scale)/2,y+18,img.width*scale,img.height*scale);
-              ctx.fillStyle='black';ctx.font='13px sans-serif';ctx.fillText('Figure '+(i+1),x+6,y+13);
-            }
-            return canvas.toDataURL('image/jpeg',0.76).split(',')[1];
-          },{images,width});
-          await sheet.close();emitJpeg('diagrams-'+width,Buffer.from(data,'base64'));
-          await page.locator('#F').scrollIntoViewIfNeeded();
-          for(const [label,sel] of [['F-problem','#F .problem'],['F-solution','#F .solution'],['J-solution','#J .solution']]){
-            emitJpeg(label+'-'+width,await page.locator(sel).screenshot({type:'jpeg',quality:70,scale:'css'}));
-          }
-        }
+      }
+      await captureAuditScreenshots(page,context,name);
+      {
         // Print preview uses the actual Chromium print media layout. Open and closed
         // states are both tested because the stylesheet intends to print solutions.
         await page.setViewportSize({width:794,height:1123});
@@ -279,11 +251,13 @@ try {
               collapsed:solutions.filter(d=>{const steps=[...d.querySelectorAll('h4.step')];return steps.some(e=>e.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom+1)}).length,
               overflow:document.body.scrollWidth>innerWidth+1};
           });
-          if(printable.sidebar!=='none'||printable.steps!==49||printable.hidden||printable.collapsed||printable.overflow)
-            throw Error('Episode 5 print layout '+JSON.stringify({opened,...printable}));
-          const pdf=await page.pdf({format:'A4',printBackground:true});
-          if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error('Episode 5 print output incomplete');
-          console.log('PASS: episode 5 A4 print '+(opened?'open':'closed')+' answers, 49 visible steps, '+pdf.length+' PDF bytes');
+          if(printable.sidebar!=='none'||printable.steps!==expected.reduce((a,b)=>a+b,0)||printable.hidden||printable.collapsed||printable.overflow)
+            throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
+          if(name==='episode-05.html'){
+            const pdf=await page.pdf({format:'A4',printBackground:true});
+            if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error('Episode 5 print output incomplete');
+            console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');
+          }else console.log('PASS: '+name+' print layout '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps');
           await page.emulateMedia({media:'screen'});
         }
         await page.locator('details.solution').evaluateAll(ds=>ds.forEach(d=>d.open=true));

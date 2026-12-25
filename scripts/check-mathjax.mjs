@@ -255,9 +255,9 @@ try {
           });
           if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
             throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
-          if(name==='episode-05.html'){
+          if(['episode-05.html','episode-07.html'].includes(name)){
             const pdf=await page.pdf({format:'A4',printBackground:true});
-            if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error('Episode 5 print output incomplete');
+            if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error(name+' print output incomplete');
             console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');
           }else console.log('PASS: '+name+' print layout '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps');
           await page.emulateMedia({media:'screen'});

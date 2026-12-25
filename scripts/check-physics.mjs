@@ -592,3 +592,24 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((.5/.51)**2-1,-.03883121876,1e-8);
  console.log('PASS: episode 5 audited SVG scale and fitted endpoints, annular quadrature, launch bound, pendulum loss and uncertainty bounds.');
 }
+
+
+// Episode 7 audit: validate the rendered cycle data, not just the analytic work.
+{
+ const html=readFileSync(new URL('../episode-07.html',import.meta.url),'utf8');
+ const svg=html.match(/<svg[^>]*aria-label="図D-1[^"]*"[^>]*>([\s\S]*?)<\/svg>/)[1];
+ const curves=[...svg.matchAll(/<path d="([^"]+)" class="diagram-(blue|ochre)"\/>/g)].map(m=>[...m[1].matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map(m=>[(+m[1]-65)/58,(265-+m[2])/220]));
+ assert.equal(curves.length,4);
+ const invariant=[1,2**(2/3),.5,1];
+ curves.forEach((curve,i)=>{
+   assert.ok(curve.length>=20);
+   const next=curves[(i+1)%4];
+   assert.deepEqual(curve.at(-1),next[0]);
+   for(const [v,p] of curve)close(i%2===0?p*v:p*v**(5/3),invariant[i],.0005);
+ });
+ close(curves[0][0][0],1,1e-8);close(curves[1][0][0],2,1e-8);
+ close(curves[2][0][0],2*2**1.5,.0001);close(curves[3][0][0],2**1.5,.0001);
+ const measured=[710/180,730/180],predicted=750/180;
+ assert.ok(measured[1]<predicted);close(720/180,4,1e-12);close((measured[1]-measured[0])/2,1/18,1e-12);
+ console.log('PASS: episode 7 audited cycle SVG continuity, four invariants and predicted/measured COP interval.');
+}

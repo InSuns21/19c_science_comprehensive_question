@@ -43,3 +43,19 @@ Fは万有引力・仕事・位置エネルギーから単位質量当たりの�
 - [滋賀県立大学 平成25年度前期 物理IV 冊子7–8頁：熱容量補正・測定誘導を照合](https://www.usp.ac.jp/user/usp/nyushi/mondai/H25_zen_rika.pdf)
 
 ジュール原論文p.64、Plate VII、p.82の画像を確認し、本人の読み取り主張・表IX・結論を区別。ランフォード原論文の比熱比較・反復発熱の記述を確認。滋賀県立大学の冊子7–8頁の実物図・データ・設問を照合し、一般的な熱容量補正と観測からの推論の難度を参考にした。大学入試の目的は電気加熱による水の比熱測定、本教材は水による独立の熱量単位を定めて仕事当量を測定し、競合理論を検討する構成。文章・図・数値・設問配列は自作（原論文から出典明示した観測値を除く）。依存 A→B→C→D/E→F/G→H/I→J/K。高校生の試解・別担当査読は未実施。
+
+
+## 第7話 熱について ― 熱の移動方向（2026-12-26）
+
+| 資料 | 確認箇所・参考点 |
+|---|---|
+| [Carnot, Reflections on the Motive Power of Heat（1824年原著、英訳 pp.54–67）：熱素と逆運転](https://www.gutenberg.org/cache/epub/78610/pg78610-images.html) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [A History of Thermodynamics: The Missing Manual (2020)：カルノーとクラウジウスの歴史](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516509/) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [OpenStax University Physics §4.5：可逆サイクル](https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [OpenStax §4.6：状態量と可逆経路](https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [OpenStax §4.7：微視的な状態数](https://openstax.org/books/university-physics-volume-2/pages/4-7-entropy-on-a-microscopic-scale) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [Boltzmann 1877年論文の英訳 (2015), §§I, V：配置数と確率](https://www.mdpi.com/1099-4300/17/4/1971) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [Stanford Encyclopedia of Philosophy, Boltzmann’s Work in Statistical Physics：組合せと時間反転](https://plato.stanford.edu/entries/statphys-Boltzmann/) | 標準的な熱力学・科学史の事実・定義を照合。文章、観測データ、図は自作。 |
+| [九州大学 令和5年度総合型選抜Ⅱ課題探求試験 物理学3B（PDF p.11）：熱機関の仕事・効率の誘導を照合](https://www.phys.kyushu-u.ac.jp/undergraduate/pdf/R05_SOGO.pdf) | 3Bの図と小問の仕事・温度・効率の段階を照合。矩形サイクル、数値、設問・図・配列は流用せず、二熱源の可逆機関と測定検証から独自に構成。 |
+
+設問依存：Aの保存則→Bの独立測定→Cの気体過程→Dの熱量比→E/Fの矛盾構成→Gの独立熱測定→H/Iの状態量→J/K/Lの配置模型。史料と現代の熱力学を区別し、教材用数値を実測と称しない。高校生本人の試解と別担当者による独立査読は未実施。

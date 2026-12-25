@@ -509,3 +509,26 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(400-150,250,1e-12);close(800-500,300,1e-12);
  console.log('PASS: heat independent unit, calibration, latent heat, extrapolation, friction, collision, Joule corrections, historical unit conversion and first-law balance.');
 }
+
+// Episode 7: independent heat balances, reversible-cycle geometry and statistical entropy.
+{
+ const T=(360+300)/2, hot=120*(360-T), cold=120*(T-300);
+ close(T,330,1e-12);close(hot,cold,1e-12);close(hot,3600,1e-12);
+ close(125*9.8*3,3675,1e-9);close(9600-5900-3675,25,1e-9);
+ close(3675/9600,.3828125,1e-12);
+ const nR=8, cv=1.5*nR, th=600, tc=300, gamma=5/3;
+ close(cv*50,600,1e-12);close((cv+nR)*50,1000,1e-12);
+ close(400/2**(gamma-1),251.9842,1e-3);
+ const v1=1,v2=2,v3=v2*(th/tc)**(1/(gamma-1)),v4=v3/2;
+ close(th*v2**(gamma-1),tc*v3**(gamma-1),1e-9);close(th*v1**(gamma-1),tc*v4**(gamma-1),1e-9);
+ const qh=nR*th*Math.log(v2/v1),qc=nR*tc*Math.log(v3/v4);
+ const integrate=(a,b,f)=>{let sum=0;for(let i=0;i<10000;i++)sum+=f(a+(b-a)*(i+.5)/10000)*(b-a)/10000;return sum};
+ const cycle=integrate(v1,v2,v=>nR*th/v)+integrate(v2,v3,v=>nR*th*v2**(gamma-1)/v**gamma)+integrate(v3,v4,v=>nR*tc/v)+integrate(v4,v1,v=>nR*th*v1**(gamma-1)/v**gamma);
+ close(cycle,qh-qc,1e-3);close((qh-qc)/qh,.5,1e-12);close(qh/th-qc/tc,0,1e-12);
+ close(600/.5-1000,600-400,1e-12);close((540+30+180)/180,25/6,1e-12);close(270/(300-270),9,1e-12);
+ close(120*(Math.log(330/360)+Math.log(330/300)),120*Math.log(330**2/(360*300)),1e-10);
+ close(120*Math.log(330**2/(360*300)),.99586,.001);close(nR*Math.log(2),5.54518,.00001);close(546/273-546/300,.18,1e-12);
+ const counts=[0,0,0,0,0];for(let i=0;i<16;i++)counts[i.toString(2).replace(/0/g,'').length]++;
+ assert.deepEqual(counts,[1,4,6,4,1]);close(Math.log(256/70),1.2967,.001);close(2**10,1024,1e-12);
+ console.log('PASS: episode 7 heat transfer, measured work, Carnot integral, refrigerator, entropy and configuration counts.');
+}

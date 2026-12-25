@@ -9,6 +9,7 @@
 - `episode-03.html`: 第3話 地球を測りたい（A〜P・81小問、研究型改訂版）
 - `episode-04.html`: 第4話 地図をもっと正確に描きたい（A〜P・87小問、研究型改訂版）
 - `episode-05.html`: 第5話 F=maについて（A〜K・49小問）
+- `episode-06.html`: 第6話 熱について ― エネルギー保存則・熱素説（A〜K・53小問）
 - `PLAN.md`: 制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）

@@ -26,3 +26,20 @@ Fは万有引力・仕事・位置エネルギーから単位質量当たりの�
 
 設問依存: A（静的比較）→ B（力・重さの校正）→ C/D（運動学・独立な重力加速度）→ E（比例と残差）→ F（幾何・軸抵抗の独立校正と未使用の試行の予測）→ G（時間積分）→ H/I（衝突の二種類の保存量）→ J/K（仕事・内部エネルギーへの接続と定義の限界）。
 全ての問題文・数値・図を自作し、史実の実測値として扱わない。歴史資料の写真・図版・翻訳本文は転載しない。高校生本人による試解と別担当の独立レビューは未実施。著者自身による出典比較では一般的な実験原理・法則を共有する以外の特徴的表現の借用は認められないが、独立レビューを実施したという意味ではない。
+
+
+## 第6話 熱について（2026-12-26）
+
+- [Lavoisier, Elements of Chemistry (1789年原著・英訳)：熱素・氷熱量計](https://www.gutenberg.org/files/30775/30775-h/30775-h.htm)
+- [Rumford, An Inquiry concerning the Source of the Heat Which is Excited by Friction (1798), pp.81–82, 92–93](https://www.jstor.org/stable/106970)
+- [Joule, On the Mechanical Equivalent of Heat (1850), p.64, Plate VII, p.82 Table IX](https://academicweb.nd.edu/~powers/ame.20231/joule1850.pdf)
+- [Heat, work and subtle fluids: a commentary on Joule (1850) (2015)：査読・有効数字](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360093/)
+- [American Physical Society：仕事当量の歴史](https://www.aps.org/apsnews/2015/06/joule-mechanical-equivalent-heat)
+- [Thomson, On an Absolute Thermometric Scale (1848)](https://web.lemoyne.edu/giunta/kelvin.html)
+- [A History of Thermodynamics: The Missing Manual (2020)：1848年の尺度と後の尺度](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516509/)
+- [Caneva, Helmholtz and the Conservation of Energy](https://mitpress.mit.edu/9780262363846/helmholtz-and-the-conservation-of-energy/)
+- [OpenStax University Physics §1.4：熱量測定](https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry)
+- [OpenStax §3.3：第一法則（仕事の符号は本文と逆）](https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics)
+- [滋賀県立大学 平成25年度前期 物理IV 冊子7–8頁：熱容量補正・測定誘導を照合](https://www.usp.ac.jp/user/usp/nyushi/mondai/H25_zen_rika.pdf)
+
+ジュール原論文p.64、Plate VII、p.82の画像を確認し、本人の読み取り主張・表IX・結論を区別。ランフォード原論文の比熱比較・反復発熱の記述を確認。滋賀県立大学の冊子7–8頁の実物図・データ・設問を照合し、一般的な熱容量補正と観測からの推論の難度を参考にした。大学入試の目的は電気加熱による水の比熱測定、本教材は水による独立の熱量単位を定めて仕事当量を測定し、競合理論を検討する構成。文章・図・数値・設問配列は自作（原論文から出典明示した観測値を除く）。依存 A→B→C→D/E→F/G→H/I→J/K。高校生の試解・別担当査読は未実施。

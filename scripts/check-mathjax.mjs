@@ -89,6 +89,19 @@ try {
       });
       if(JSON.stringify(verifyUi.counts)!==JSON.stringify(expected)||!verifyUi.closed||!verifyUi.blocks||JSON.stringify(verifyUi.figures)!==JSON.stringify(specs[name].figures)||!verifyUi.visibleFigures)
         throw new Error('Question layout / initial closed state: '+JSON.stringify(verifyUi));
+      const toc = page.locator('.question-toc a');
+      const nav = page.locator('.episode-sidebar');
+      const ids = await page.locator('article').evaluateAll(as=>as.map(a=>'#'+a.id));
+      const links = await toc.evaluateAll(as=>as.map(a=>a.getAttribute('href')));
+      if(JSON.stringify(ids)!==JSON.stringify(links)||await page.locator('.grid .tile').count())throw Error(name+': invalid question index');
+      const desktop = await nav.evaluate(el=>({sticky:getComputedStyle(el).position==='sticky',left:el.getBoundingClientRect().right<=document.querySelector('.episode-content').getBoundingClientRect().left}));
+      if(!desktop.sticky||!desktop.left)throw Error(name+': desktop sidebar not to the left');
+      await toc.last().click();
+      await page.waitForFunction(id=>location.hash===id&&Math.abs(document.querySelector(id).getBoundingClientRect().top)<=40,ids.at(-1));
+      const stickyTop = await nav.evaluate(el=>el.getBoundingClientRect().top);
+      if(stickyTop<0||stickyTop>32)throw Error(name+': sidebar did not stay visible');
+      await page.evaluate(()=>{history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'instant'});});
+      console.log('PASS: '+name+' question index links and sticky desktop navigation');
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
       if(!await page.locator('details.solution').evaluateAll(ds=>ds.every(d=>d.open)))throw new Error('Open all failed');
       await page.evaluate(()=>MathJax.typesetPromise());
@@ -96,6 +109,7 @@ try {
       if(!await page.locator('details.solution').evaluateAll(ds=>ds.every(d=>!d.open)))throw new Error('Close all failed');
       await page.setViewportSize({width:390,height:844});
       if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
+      if(!await nav.evaluate(el=>getComputedStyle(el).position==='static'&&el.getBoundingClientRect().bottom<=document.querySelector('.episode-content').getBoundingClientRect().top))throw Error(name+': narrow-screen navigation not in flow');
       await page.setViewportSize({width:1280,height:900});
       await page.getByRole('button',{name:'解答をすべて開く'}).click();
       console.log('PASS: '+name+': '+expected.reduce((a,b)=>a+b,0)+' subquestions, '+specs[name].figures.reduce((a,b)=>a+b,0)+' visible problem diagrams, closed initial answers, open/close controls, mobile width');

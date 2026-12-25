@@ -239,6 +239,8 @@ try {
         // Print preview uses the actual Chromium print media layout. Open and closed
         // states are both tested because the stylesheet intends to print solutions.
         await page.setViewportSize({width:794,height:1123});
+        const authoredSteps=await page.locator('details.solution h4.step').count();
+        if(!authoredSteps||(name==='episode-05.html'&&authoredSteps!==49))throw Error(name+' unexpected authored print steps '+authoredSteps);
         for(const opened of [true,false]){
           await page.locator('details.solution').evaluateAll((ds,v)=>ds.forEach(d=>d.open=v),opened);
           await page.emulateMedia({media:'print'});
@@ -251,7 +253,7 @@ try {
               collapsed:solutions.filter(d=>{const steps=[...d.querySelectorAll('h4.step')];return steps.some(e=>e.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom+1)}).length,
               overflow:document.body.scrollWidth>innerWidth+1};
           });
-          if(printable.sidebar!=='none'||printable.steps!==expected.reduce((a,b)=>a+b,0)||printable.hidden||printable.collapsed||printable.overflow)
+          if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
             throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
           if(name==='episode-05.html'){
             const pdf=await page.pdf({format:'A4',printBackground:true});

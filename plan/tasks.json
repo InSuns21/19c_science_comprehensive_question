@@ -127,7 +127,7 @@
     "id": "EP-MECHANICS",
     "kind": "episode",
     "title": "F=maについて",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-05.html",
     "dependencies": [
       "AUDIT-SVG-02-04"
     ],

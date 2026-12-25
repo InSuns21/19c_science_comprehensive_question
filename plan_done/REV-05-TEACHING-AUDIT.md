@@ -1,6 +1,7 @@
 # REV-05-TEACHING-AUDIT 第5話 高校生役・教員役の教材監査
 
-状態: 完了（PRマージで確定）
+状態: 完了（マージで確定）
+PR: #53（claim #52）
 担当: ChatGPT-20261226-050445
 着手: 2026-12-25T20:08:17.242Z
 成果物: `episode-05.html`、`docs/audits/REV-05-TEACHING-AUDIT.md`、必要な検算・表示検査

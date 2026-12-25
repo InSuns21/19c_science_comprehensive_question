@@ -483,3 +483,29 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(.98/.96,1.020833333,1e-9);assert.ok(.98-.02<=.96+.02);
  console.log('PASS: mechanics static calibration, kinematics, Atwood model, holdout prediction, impulse, pendulum, collisions, energy and error intervals.');
 }
+
+ 
+// Episode 6: independent thermal unit, raw observations and corrections.
+{
+ const t=x=>(x-12)/2;
+ close(t((52.02+52.06+52.04)/3),20.02,1e-10);
+ close(t(52.06)-t(52.02),.02,1e-10);
+ const w=(160*(60-36)-200*(36-20))/(36-20);
+ close(w,40,1e-12);close((100*80+240*20)/340,37.6470588235,1e-9);
+ close((100+w)*(27.5-20)/(200*(80-27.5)),.1,1e-12);
+ close(((100+w)*(40-25)-20*25)/20,80,1e-12);
+ const b=(127.45-100)/75;close(b,.366,1e-12);close(-100/b,-273.224043716,1e-9);
+ close((50+100/b)/(100/b),1.183,1e-12);
+ close(2500*(2.10+2.10+2.00),15500,1e-9);
+ const loss=.2*1.5**2/2-.3/2;close(loss,.075,1e-12);
+ close(loss/4.2/30,.000595238095238,1e-12);
+ const work=2*5*9.8*1.2;close(work,117.6,1e-12);
+ for(const [n,dt,j] of [[10,.61,4.38152],[20,1.22,4.38152],[30,1.815,4.41773]])close(n*work/(440*dt),j,1e-5);
+ close(6*2*200/(440*1.29),4.22833,1e-5);
+ close((20*work-48)/(440*(1.22+.03)),4.189090909,1e-9);
+ close(5/9/200,.002777777778,1e-12);close(5/9/(20*9.829),.002826,1e-6);
+ close(.0056/1.25,.00448,1e-12);
+ close(772.692*1.355818/(453.59237*5/9),4.15733,1e-5);
+ close(400-150,250,1e-12);close(800-500,300,1e-12);
+ console.log('PASS: heat independent unit, calibration, latent heat, extrapolation, friction, collision, Joule corrections, historical unit conversion and first-law balance.');
+}

@@ -1,4 +1,4 @@
-# AUDIT-TEXT-READABILITY 既存全話の教材本文・数式・図表の可読性監査
+# AUDIT-TEXT-READABILITY 既存全話の可読性・高校生役試解・教員役教材監査
 
 状態: 未着手
 

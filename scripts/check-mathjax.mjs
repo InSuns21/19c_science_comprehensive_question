@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import { captureAuditScreenshots } from './audit-screenshots.mjs';
+process.env.AUDIT_EPISODE='episode-06.html';process.env.AUDIT_SECTIONS='H,I,K';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';

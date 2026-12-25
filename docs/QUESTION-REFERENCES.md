@@ -59,3 +59,27 @@ Fは万有引力・仕事・位置エネルギーから単位質量当たりの�
 | [九州大学 令和5年度総合型選抜Ⅱ課題探求試験 物理学3B（PDF p.11）：熱機関の仕事・効率の誘導を照合](https://www.phys.kyushu-u.ac.jp/undergraduate/pdf/R05_SOGO.pdf) | 3Bの図と小問の仕事・温度・効率の段階を照合。矩形サイクル、数値、設問・図・配列は流用せず、二熱源の可逆機関と測定検証から独自に構成。 |
 
 設問依存：Aの保存則→Bの独立測定→Cの気体過程→Dの熱量比→E/Fの矛盾構成→Gの独立熱測定→H/Iの状態量→J/K/Lの配置模型。史料と現代の熱力学を区別し、教材用数値を実測と称しない。高校生本人の試解と別担当者による独立査読は未実施。
+
+
+## 第8話　分子は誰がみたか
+
+教材用の独自のデータ・図・問題構成。史実の実測値の再現とはしない。高校範囲の参照： [福岡歯科大学 令和7年度一般選抜A日程 理科・物理 第4問](https://d.fdcnet.ac.jp/files/uploads/A_rika_Q.pdf)（PDF 5ページ、画像と本文を確認）。気体分子運動論の範囲・立式の参考のみ、問題文・数値・図は転載しない。 [慶應義塾大学 理工学部 実験例](https://sci.keio.ac.jp/gp2010/practice/physics/detail00023.html) はブラウン運動の観察・定量化の参考。
+
+- [Avogadro (1811), Essay on the Manner of Determining the Relative Masses...（英訳）](https://web.lemoyne.edu/Giunta/ea/AVOGADROann.HTML) — A：等温等圧の等体積仮説。
+- [OpenStax, University Physics Vol. 2, Molecular Model of an Ideal Gas](https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas) — B：圧力と運動エネルギー。
+- [Physics Today, Joseph Loschmidt: Physicist and chemist](https://physicstoday.aip.org/features/joseph-loschmidt-physicist-and-chemist) — C：1865年の分子寸法推定の背景。
+- [Journal of Fluid Mechanics, Surfactants on troubled waters](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/surfactants-on-troubled-waters/78B55D525684E334C24E58FC54E05590) — D：Rayleigh・Pockelsの表面膜研究。
+- [Brown (1828), A brief account of microscopical observations...](https://en.wikisource.org/wiki/A_brief_account_of_microscopical_observations_made_on_the_particles_contained_in_the_pollen_of_plants) — E：花粉内粒子と無機物の観察。
+- [Einstein (1905), On the movement of small particles suspended in a stationary liquid（Cowper英訳）](https://www.ift.uam-csic.es/sites/default/files/Einstein1905.pdf) — G：熱運動と拡散。PDF本文取得、ページ画像取得は失敗。
+- [Perrin (1909/1910), Brownian Movement and Molecular Reality（Soddy英訳抜粋）](https://webserver.lemoyne.edu/~giunta/perrin.html) — E/H：顕微鏡観察と分子運動説。
+- [Metrologia, Avogadro project / silicon crystal](https://doi.org/10.1088/1681-7575/aa7820) — I：結晶密度と格子定数による個数測定。
+- [BIPM, The mole](https://www.bipm.org/en/si-base-units/mole) — I：現行SIの定義。
+- [National Academies, Elwin W. Müller](https://www.nationalacademies.org/read/10683/chapter/13) — J：FIMの発明と原子像。
+- [IBM, Scanning tunneling microscope](https://www.ibm.com/history/scanning-tunneling-microscope) — J：STMの歴史。
+- [Binnig, Quate & Gerber (1986), Atomic Force Microscope](https://doi.org/10.1103/PhysRevLett.56.930) — J：AFM原論文。
+- [Gross et al. (2009), The Chemical Structure of a Molecule Resolved by Atomic Force Microscopy](https://doi.org/10.1126/science.1176210) — K：ペンタセンの分子内構造。
+- [Nature Nanotechnology, A closer look at the atoms in a molecule (2009)](https://www.nature.com/articles/nnano.2009.283) — K：CO探針・力信号の解説。
+- [IBM, IBM Scientists First to Image the Anatomy of a Molecule (2009)](https://www.youtube.com/watch?v=jnLRl_74BZs) — K：研究者公開映像（外部参照のみ）。
+- [PubChem, Pentacene](https://pubchem.ncbi.nlm.nih.gov/compound/8671) — K：分子式・縮合環構造。
+
+2009年の実験像は転載許諾未確認のため原論文・公開映像へのリンクのみ。構造模式図は自作。依存：A→B→C、A→D、E→F→G/H、G/H→I、J→K（第1話・第7話を再利用）。人間による試解・実験再現・公開後の目視確認は未実施。

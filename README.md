@@ -11,6 +11,7 @@
 - `episode-05.html`: 第5話 F=maについて（A〜K・49小問）
 - `episode-06.html`: 第6話 熱について ― エネルギー保存則・熱素説（A〜K・53小問）
 - `episode-07.html`: 第7話 熱について ― 熱の移動方向（A〜L・58小問）
+- `episode-08.html`: 第8話「分子は誰がみたか」 — A〜K、分子の寸法・個数・ブラウン運動・原子分子像
 - `PLAN.md`: 制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）

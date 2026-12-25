@@ -30,10 +30,12 @@
 - 文科省高等学校学習指導要領解説 理科編理数編、p56（PDF 68頁目）: 水熱量計、熱容量・比熱・潜熱、ジュールの歴史的実験を確認。https://www.mext.go.jp/content/20230626-mxt_kyoikujinzai02-000033064_06.pdf
 - 滋賀県立大学平成25年度前期物理IV冊子7〜8頁（PDF9〜10頁目）: 熱容量補正、激しい撹拌の影響、時系列の複数データによる傾き推定を比較。https://www.usp.ac.jp/user/usp/nyushi/mondai/H25_zen_rika.pdf
 - Joule 1850原論文p64、81、82、実ページ画像: 目盛12.951/9.829/11.647区間、1/20読み、1/200°Fの主張、対照・補正、表IX水772.692（真空補正）、55〜60°F。https://www2.lawrence.edu/fast/STONEKIM/COURSES/Joule_1850.pdf
-- Royal Society原稿記録 https://makingscience.royalsociety.org/items/pt_37_3/paper-on-the-mechanical-equivalent-of-heat-by-james-p-prescott-joule ; 2015論評 https://pmc.ncbi.nlm.nih.gov/articles/PMC4360093/ ; Science Museum実物 https://collection.sciencemuseumgroup.org.uk/objects/co2526/mechanical-equivalent-of-heat-apparatus
-- Rumford 1798原著記録 https://www.si.edu/object/siris_sil_774186 ; 既存教材の歴史的装置・鉛・水銀は紙上でのみ扱う。出典から図や問題の転載なし。
+- 2015論評 https://pmc.ncbi.nlm.nih.gov/articles/PMC4360093/ ; Science Museum実物 https://collection.sciencemuseumgroup.org.uk/objects/co2526/mechanical-equivalent-of-heat-apparatus
+- Rumford 1798原著記録 https://www.jstor.org/stable/106970 ; 既存教材の歴史的装置・鉛・水銀は紙上でのみ扱う。出典から図や問題の転載なし。
 
 ## 実描画
 [CI 51843888214](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/51843888214) 成功。PC/390pxの22図とH/I/Kの問題・解説をスクリーンショット採取し、全図とH/I/Kのモバイル解説を目視。53印刷ステップが開閉両状態で可視、161数式にエラーなし。Aの液柱、Hの糸、I6の長式を修正後、個別MathJax幅検査を第6話へ拡張。最終headで再検証する。
 
 制約：人間による試解・別教員の評価、実験、実測時間、印刷PDF全ページ目視、公開サイト反映は未確認。問題限定試解はSVGの文字ラベルのみ、後段で実図を確認。外部フォントを遮断したCIでの描画である。
+
+修正後の[CI 51844142498](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/51844142498)成功。PC・390px全22図とH/I/Kの主要箇所の修正後画像を確認。第6話163数式、全8話2600数式の描画成功、390px個別数式幅検査成功、53解説印刷ステップが開閉両状態で可視。診断用の一時環境変数指定を除去し、通常CIで最終headを検証する。

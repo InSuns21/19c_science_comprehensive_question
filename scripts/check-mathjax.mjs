@@ -235,6 +235,10 @@ try {
         };
         for(const width of [1280,390]){
           await page.setViewportSize({width,height:900});
+          if(width===390){
+            const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.getAttribute('aria-label')||e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
+            console.log('AUDIT_MOBILE_MATH '+JSON.stringify(clipped));
+          }
           const images=[];
           for(const locator of await page.locator('figure.optics-figure').all()){
             images.push((await locator.screenshot({type:'jpeg',quality:70,scale:'css'})).toString('base64'));

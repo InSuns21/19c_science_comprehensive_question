@@ -1,6 +1,8 @@
 # DESIGN-CALCULUS 微積分・解析学編の独立設計と出典・類似性監査
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT-20261226-042428
+着手: 2026-12-26T04:46:42+09:00
 成果物: `docs/CALCULUS-DESIGN.md`
 依存: EP-MOLECULE
 

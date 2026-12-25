@@ -157,7 +157,7 @@
     "id": "EP-MOLECULE",
     "kind": "episode",
     "title": "分子は誰がみたか",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-08.html",
     "dependencies": [
       "EP-HEAT-DIRECTION"
     ],

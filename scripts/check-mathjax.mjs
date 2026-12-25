@@ -228,17 +228,17 @@ try {
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
       if(name==='episode-05.html'){
-        // TEMPORARY visual evidence for this audit; remove before final merge.
+        await page.setViewportSize({width:390,height:844});
+        const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
+        if(clipped.length)throw Error('Episode 5 clipped mobile math: '+JSON.stringify(clipped));
+        console.log('PASS: episode 5 all individual MathJax containers fit 390px mobile width');
+        // Temporary branch-only evidence capture; normal PR CI must not emit screenshot blobs.
         const emitJpeg=(tag,buf)=>{
           const base64=buf.toString('base64');
           for(let i=0;i<base64.length;i+=6000)console.log('AUDIT_JPEG '+tag+' '+(i/6000)+' '+base64.slice(i,i+6000));
         };
         for(const width of [1280,390]){
           await page.setViewportSize({width,height:900});
-          if(width===390){
-            const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.getAttribute('aria-label')||e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
-            console.log('AUDIT_MOBILE_MATH '+JSON.stringify(clipped));
-          }
           const images=[];
           for(const locator of await page.locator('figure.optics-figure').all()){
             images.push((await locator.screenshot({type:'jpeg',quality:70,scale:'css'})).toString('base64'));
@@ -260,7 +260,7 @@ try {
           },{images,width});
           await sheet.close();emitJpeg('diagrams-'+width,Buffer.from(data,'base64'));
           await page.locator('#F').scrollIntoViewIfNeeded();
-          for(const [label,sel] of [['F-problem','#F .problem'],['F-solution','#F .solution']]){
+          for(const [label,sel] of [['F-problem','#F .problem'],['F-solution','#F .solution'],['J-solution','#J .solution']]){
             emitJpeg(label+'-'+width,await page.locator(sel).screenshot({type:'jpeg',quality:70,scale:'css'}));
           }
         }

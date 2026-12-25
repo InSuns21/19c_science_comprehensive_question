@@ -7,8 +7,8 @@ const require = createRequire(import.meta.url);
 const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
-const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html'];
-const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,4,6,5,5,4,4,6,5,6,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,5,6,5,7,6,5,6,4,6,5,6,5,5],figures:Array(16).fill(1)}};
+const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html', 'episode-05.html'];
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,4,6,5,5,4,4,6,5,6,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,5,6,5,7,6,5,6,4,6,5,6,5,5],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:Array(11).fill(1)}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -182,7 +182,7 @@ try {
             visible:figures.every(svg=>svg.getBoundingClientRect().width>0&&svg.getBoundingClientRect().height>0),
             missing,outside,overlaps,unoutlined,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
         });
-        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==(name==='episode-02.html'?18:16)||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
+        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==(name==='episode-02.html'?18:name==='episode-05.html'?11:16)||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
           throw new Error('Diagram regression: '+JSON.stringify(diagrams));
 
         // White halos are the last resort: diagnose long stroke segments passing through

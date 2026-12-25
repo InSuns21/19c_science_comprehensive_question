@@ -8,7 +8,8 @@
 - `episode-02.html`: 第2話 光の正体を知りたい（A〜Q・103小問、研究型改訂版）
 - `episode-03.html`: 第3話 地球を測りたい（A〜P・81小問、研究型改訂版）
 - `episode-04.html`: 第4話 地図をもっと正確に描きたい（A〜P・87小問、研究型改訂版）
-- `PLAN.md`: 第2〜4話の制作計画
+- `episode-05.html`: 第5話 F=maについて（A〜K・49小問）
+- `PLAN.md`: 制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）
 - `scripts/check-mathjax.mjs`: PlaywrightでMathJaxの実描画と数式件数を検証

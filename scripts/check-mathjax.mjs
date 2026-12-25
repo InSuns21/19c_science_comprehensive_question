@@ -228,11 +228,11 @@ try {
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
-      if(name==='episode-05.html'){
+      if(['episode-05.html','episode-06.html'].includes(name)){
         await page.setViewportSize({width:390,height:844});
         const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
-        if(clipped.length)throw Error('Episode 5 clipped mobile math: '+JSON.stringify(clipped));
-        console.log('PASS: episode 5 all individual MathJax containers fit 390px mobile width');
+        if(clipped.length)throw Error(name+' clipped mobile math: '+JSON.stringify(clipped));
+        console.log('PASS: '+name+' all individual MathJax containers fit 390px mobile width');
       }
       await captureAuditScreenshots(page,context,name);
       {

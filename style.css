@@ -50,3 +50,21 @@ figure svg text.diagram-unit{font-style:normal}
   .episode-content{grid-column:2;grid-row:2}
 }
 @media print{.episode-layout{display:block}.episode-sidebar{display:none}}
+
+/* Reading rhythm: limit long prose lines without reducing the space for diagrams and tables. */
+.episode-content article{font-size:17px;line-height:1.85}
+.episode-content article .problem>p:not(.subquestion),
+.episode-content article .problem>div:not(.table-scroll),
+.episode-content article .solution>p{max-inline-size:45em;overflow-wrap:anywhere}
+.episode-content article .problem>h4{font-size:1rem;line-height:1.6;margin:1.6em 0 .55em}
+.episode-content article .problem p:not(.subquestion){margin:.5em 0 1em;line-height:1.85}
+.episode-content article .solution p{margin:.65em 0 1.1em;line-height:1.85}
+.episode-content article mjx-container[display="true"]{margin:.8em 0 1em!important}
+.episode-content article .table-scroll{max-inline-size:100%}
+.episode-content article .table-scroll th:first-child,
+.episode-content article .table-scroll td:first-child{white-space:normal;text-align:left}
+@media screen and (max-width:600px){
+  .episode-content article{font-size:16px}
+  .episode-content article .problem>h4{margin-top:1.35em}
+}
+@media print{.episode-content article{font-size:inherit}}

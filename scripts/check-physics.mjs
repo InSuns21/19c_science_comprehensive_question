@@ -1,3 +1,4 @@
+import './check-plans.mjs';
 import assert from 'node:assert/strict';
 const close=(actual,expected,tol)=>assert.ok(Math.abs(actual-expected)<=tol,actual+' != '+expected);
 // C: composition, mercury barometer, buoyancy and comparison vessel.

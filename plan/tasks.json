@@ -1,0 +1,166 @@
+[
+  {
+    "id": "EP-02",
+    "kind": "episode",
+    "title": "第2話 光の正体を知りたい",
+    "asset": "episode-02.html",
+    "dependencies": [],
+    "detail": "## 第2話 光の正体を知りたい"
+  },
+  {
+    "id": "EP-03",
+    "kind": "episode",
+    "title": "第3話 地球を測りたい",
+    "asset": "episode-03.html",
+    "dependencies": [
+      "EP-02"
+    ],
+    "detail": "## 第3話 地球を測りたい"
+  },
+  {
+    "id": "EP-04",
+    "kind": "episode",
+    "title": "第4話 地図をもっと正確に描きたい",
+    "asset": "episode-04.html",
+    "dependencies": [
+      "EP-03"
+    ],
+    "detail": "## 第4話 地図をもっと正確に描きたい"
+  },
+  {
+    "id": "REV-02-DEPTH",
+    "kind": "revision",
+    "title": "第2話 深度改訂",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "EP-02"
+    ],
+    "detail": "- 第2話: 火星視差から距離尺度、波面、回折、偏光、電気・磁気定数の測定、変位電流、波動方程式、LC振動、弾性媒質の導出を追加。A〜Q、68小問。"
+  },
+  {
+    "id": "REV-03-DEPTH",
+    "kind": "revision",
+    "title": "第3話 深度改訂",
+    "asset": "episode-03.html",
+    "dependencies": [
+      "EP-03",
+      "REV-02-DEPTH"
+    ],
+    "detail": "- 第3話: 地球測量・視差、振り子と微小振動、球殻定理、ねじり天秤、地殻密度、弾性波、走時曲線・内部構造を深掘り。"
+  },
+  {
+    "id": "REV-04-DEPTH",
+    "kind": "revision",
+    "title": "第4話 深度改訂",
+    "asset": "episode-04.html",
+    "dependencies": [
+      "EP-04",
+      "REV-03-DEPTH"
+    ],
+    "detail": "- 第4話: 経緯儀・球面・誤差の確率モデル、重みの根拠、方向角線形化、正規方程式・分散の導出、調整と検証を深掘り。"
+  },
+  {
+    "id": "REV-02-RESEARCH",
+    "kind": "revision",
+    "title": "第2話 研究型設問・数式表記",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "REV-02-DEPTH"
+    ],
+    "detail": "- 第2話：全17大問に独立した観測または仮説の検証を追加。103小問。視差の投影、時刻残差の識別、消光曲線、境界条件、回折強度、偏光の逆問題、最短時間、正逆測定、寄生容量、磁気の相互検証、変位電流分布、電磁定常波、回路モデル検証、分散、干渉計感度、光電効果の効率。数式表記とCI検出を追加。"
+  },
+  {
+    "id": "REV-02-DIAGRAM",
+    "kind": "revision",
+    "title": "第2話 図・解説の再改訂",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "REV-02-RESEARCH"
+    ],
+    "detail": "## 第2話 図・解説の再改訂"
+  },
+  {
+    "id": "REV-02-READABILITY",
+    "kind": "revision",
+    "title": "第2話 図の可読性",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "REV-02-DIAGRAM"
+    ],
+    "detail": "- 第2話可読性修正: PR #24、CI成功・マージ済み。第3話: 問題図16枚再作図・解説図16枚追加、全16大問の観測・モデル検証を補強（81小問）。第2話の白縁取り、ラベル衝突、数式表記の検証規約を適用。"
+  },
+  {
+    "id": "REV-03-RESEARCH",
+    "kind": "revision",
+    "title": "第3話 研究型設問・図",
+    "asset": "episode-03.html",
+    "dependencies": [
+      "REV-03-DEPTH",
+      "REV-02-READABILITY"
+    ],
+    "detail": "- 第3話：次の改訂対象。振り子・重力測定・ねじり天秤・アイソスタシー・地震波の各大問の実験・誤差・逆問題を強化し、数式表記を全文確認する。"
+  },
+  {
+    "id": "REV-04-RESEARCH",
+    "kind": "revision",
+    "title": "第4話 研究型設問・図",
+    "asset": "episode-04.html",
+    "dependencies": [
+      "REV-04-DEPTH",
+      "REV-03-RESEARCH"
+    ],
+    "detail": "- 第4話：第3話の後。測量器械・網調整・確率モデル・数値解法・推定精度を、実際の観測データを処理する問題へ強化し、数式表記を全文確認する。"
+  },
+  {
+    "id": "AUDIT-SVG-02-04",
+    "kind": "audit",
+    "title": "第2〜4話 SVG文字と線の交差監査",
+    "asset": "scripts/check-mathjax.mjs",
+    "dependencies": [
+      "REV-02-READABILITY",
+      "REV-03-RESEARCH",
+      "REV-04-RESEARCH"
+    ],
+    "detail": "第2〜4話の99図の線・文字交差候補を追加診断し、軌道・光線・グラフ・器具のラベルを調整。"
+  },
+  {
+    "id": "EP-MECHANICS",
+    "kind": "episode",
+    "title": "F=maについて",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "AUDIT-SVG-02-04"
+    ],
+    "detail": "### 追加1：F=maについて（11大問、150〜180分目安）"
+  },
+  {
+    "id": "EP-HEAT-ENERGY",
+    "kind": "episode",
+    "title": "熱について ― エネルギー保存則・熱素説",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-MECHANICS"
+    ],
+    "detail": "### 追加2：熱について ― エネルギー保存則・熱素説（11大問、150〜180分目安）"
+  },
+  {
+    "id": "EP-HEAT-DIRECTION",
+    "kind": "episode",
+    "title": "熱について ― 熱の移動方向",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-HEAT-ENERGY"
+    ],
+    "detail": "### 追加3：熱について ― 熱の移動方向（12大問、180〜240分目安）"
+  },
+  {
+    "id": "EP-MOLECULE",
+    "kind": "episode",
+    "title": "分子は誰がみたか",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-HEAT-DIRECTION"
+    ],
+    "detail": "### 追加4（補講）：分子は誰がみたか（11大問、120〜180分目安）"
+  }
+]

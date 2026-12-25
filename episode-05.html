@@ -53,7 +53,33 @@
 <h4 class="step">(3)</h4><p>全質量と加速度の積は \(0.400\times0.920=0.368\)、\(0.800\times0.470=0.376\)、\(1.200\times0.316=0.3792\,\mathrm N\)。完全には一定でないが、力の差 \(0.392\,\mathrm N\) に近い。小さい全質量で相対差が大きい。</p>
 <h4 class="step">(4)</h4><p>各分銅には自身の重力と糸の張力が作用する。重さの差は、右の落下と左の上昇を一つの変位で表した系に対する駆動力である。滑車も含めれば回転が生じ、張力は左右で異なることがある。</p>
 <h4 class="step">(5)</h4><p>傾きは公称全質量 \(0.800\,\mathrm{kg}\) より約 \(0.020\,\mathrm{kg}\) 大きく、切片も零ではない。滑車の回転に必要な力と軸の抵抗が候補となる。運動データの当てはめだけでは原因を決められないので、独立の校正が必要である。</p></details><nav class="chapter"><a href="#top">ページ上部へ</a></nav></article>
-<article id="F"><h2>F　滑車の回転と軸の抵抗を分ける</h2><div class="meta">回転運動・独立校正（発展）</div><section class="problem"><h3>問題</h3><p class="bridge">滑車は単なる方向変換器ではない。糸が滑らなければ分銅の変位と滑車の回転は結び付く。運動方程式を仮定した補正モデルを作り、別の観測で予測を確認しよう。</p><div>半径 \(R=0.0500\,\mathrm m\)、質量 \(m_p=0.0400\,\mathrm{kg}\) の均一な円盤状滑車を用いる。回転の角度を \(\phi\)（ラジアン）とすると円周の移動距離は \(R\phi\)、角加速度を \(\alpha\) とすると円周上の接線加速度は \(R\alpha\) となる。回転軸から距離 \(r\) にある質量の小部分 \(\Delta m\) の慣性モーメントへの寄与は \(r^2\Delta m\) である。全体を足した量を \(I\) とし、単位は \(\mathrm{kg\,m^2}\)。力のモーメント（トルク）は力と軸から作用線までの垂直距離の積で、単位は \(\mathrm{N\,m}\)。モデルとして合トルクは \(I\alpha\) に等しいとする。<p>別の準静的な比較で、滑車を一定の低速で回し続けるために、円周に接線方向に \(0.0060\,\mathrm N\) の力が必要だった。速度範囲によらずこの抵抗が一定と仮定する。円盤の面密度を一定とし、糸の質量・伸び・滑りは無視する。</p></div><figure class="problem-figure optics-figure"><svg viewBox="0 0 460 250" role="img" aria-label="図F-1　円盤に作用する接線方向の力（トルクの模式図）"><circle cx="205" cy="125" r="65" class="diagram-box"/><circle cx="205" cy="125" r="4" class="point"/><path d="M205 125H270" class="dash"/><path d="M270 125V195M264 185L270 195L276 185" class="diagram-blue"/><path d="M140 125V195M134 185L140 195L146 185" class="diagram-ochre"/><text x="235" y="115" text-anchor="middle" class="opt-math">R</text><text x="305" y="163" text-anchor="start" class="opt-math">T₂</text><text x="114" y="163" text-anchor="end" class="opt-math">T₁</text><text x="205" y="218" text-anchor="middle">回転軸</text><text x="205" y="38" text-anchor="middle">糸は円周に接する</text></svg><figcaption>図F-1　円盤に作用する接線方向の力（トルクの模式図）</figcaption></figure><p class="subquestion"><span class="qnum">(1)</span><span>円盤を半径 \(r\)、厚さ \(\Delta r\) の細い輪に分けて考え、面積から輪の質量を表せ。積分して \(I\) を求めよ。積分が未習なら \(I=m_pR^2/2\) を用いて次へ進んでよい。</span></p>
+<article id="F"><h2>F　滑車の回転と軸の抵抗を分ける</h2><div class="meta">回転運動・独立校正（発展）</div><section class="problem"><h3>問題</h3><p class="bridge">滑車は単なる方向変換器ではない。糸が滑らなければ分銅の変位と滑車の回転は結び付く。運動方程式を仮定した補正モデルを作り、別の観測で予測を確認しよう。</p><p>半径 \(R\)、質量 \(m_p\) の均一な円盤状滑車を用いる。糸が滑らないとき、分銅の直線運動と円盤の回転は結び付いている。</p>
+<figure class="problem-figure optics-figure"><svg viewBox="0 0 460 250" role="img" aria-label="図F-1　円盤に作用する接線方向の力（トルクの模式図）"><circle cx="205" cy="125" r="65" class="diagram-box"/><circle cx="205" cy="125" r="4" class="point"/><path d="M205 125H270" class="dash"/><path d="M270 125V195M264 185L270 195L276 185" class="diagram-blue"/><path d="M140 125V195M134 185L140 195L146 185" class="diagram-ochre"/><text x="235" y="115" text-anchor="middle" class="opt-math">R</text><text x="305" y="163" text-anchor="start" class="opt-math">T₂</text><text x="114" y="163" text-anchor="end" class="opt-math">T₁</text><text x="205" y="218" text-anchor="middle">回転軸</text><text x="205" y="38" text-anchor="middle">糸は円周に接する</text></svg><figcaption>図F-1　円盤に作用する接線方向の力（トルクの模式図）</figcaption></figure>
+<h4>糸の運動と滑車の回転</h4>
+<p>滑車が角度 \(\phi\)（ラジアン）だけ回転したときの円周上の移動距離を \(s\) とする。糸が滑らなければ、糸も同じ距離だけ移動する。</p>
+\[
+s=R\phi
+\]
+<p>滑車の角加速度を \(\alpha\)、糸の加速度を \(a\) とすると、同じ関係が加速度についても成り立つ。</p>
+\[
+a=R\alpha
+\]
+<h4>力のモーメントと慣性モーメント</h4>
+<p>力のモーメント（トルク）は、力と回転軸から力の作用線までの垂直距離との積である。単位は \(\mathrm{N\,m}\) である。</p>
+<p>直線運動の質量に対応する量として、回転運動では<strong>慣性モーメント</strong>を考える。回転軸から距離 \(r\) にある小さな部分の質量を \(\Delta m\) とすると、その寄与は</p>
+\[
+\Delta I=r^2\Delta m
+\]
+<p>となる。円盤全体についてこの寄与を足した量を \(I\) とし、単位は \(\mathrm{kg\,m^2}\) である。</p>
+<p>ここでは合トルク \(\tau_{\rm net}\) と角加速度の間に、次の関係が成り立つとする。</p>
+\[
+\tau_{\rm net}=I\alpha
+\]
+<h4>実験条件と軸の抵抗の校正</h4>
+<div class="table-scroll"><table><thead><tr><th scope="col">物理量</th><th scope="col">値</th></tr></thead><tbody><tr><td>滑車の半径 \(R\)</td><td>\(0.0500\,\mathrm m\)</td></tr><tr><td>滑車の質量 \(m_p\)</td><td>\(0.0400\,\mathrm{kg}\)</td></tr><tr><td>低速で回し続けるための接線方向の力</td><td>\(0.0060\,\mathrm N\)</td></tr></tbody></table></div>
+<p>最後の値は、滑車を一定の低速で回し続けるために円周に加えた力を、別の準静的な比較から得たものである。この実験の速度範囲では軸の抵抗は一定と仮定する。</p>
+<p>円盤の面密度は一定とし、糸の質量・伸び・滑りは無視する。</p>
+<p class="subquestion"><span class="qnum">(1)</span><span>円盤を半径 \(r\)、厚さ \(\Delta r\) の細い輪に分けて考え、面積から輪の質量を表せ。積分して \(I\) を求めよ。積分が未習なら \(I=m_pR^2/2\) を用いて次へ進んでよい。</span></p>
 <p class="subquestion"><span class="qnum">(2)</span><span>滑車の左右の張力を \(T_1,T_2\)、軸の抵抗トルクの大きさを \(\tau\) とする。円盤の回転の式と糸の条件から \(T_2-T_1\) を加速度で表せ。</span></p>
 <p class="subquestion"><span class="qnum">(3)</span><span>分銅それぞれの運動方程式を使い、Eの駆動力と加速度の関係式を導け。校正値から余分な質量に相当する量と抵抗力を求め、Eの当てはめと比較せよ。</span></p>
 <p class="subquestion"><span class="qnum">(4)</span><span>新しい試行で全質量 \(0.600\,\mathrm{kg}\)、質量差 \(0.0300\,\mathrm{kg}\) とした。加速度と静止から \(1.00\,\mathrm s\) 後の距離を予測せよ。実測距離 \(0.232\,\mathrm m\) と比べよ。</span></p>

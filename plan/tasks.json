@@ -230,8 +230,96 @@
     "title": "既存全話の可読性・高校生役試解・教員役教材監査",
     "asset": "index.html / episode-*.html / style.css",
     "dependencies": [
-      "EP-HEAT-DIRECTION"
+      "EP-HEAT-DIRECTION",
+      "REV-01-TEACHING-AUDIT",
+      "REV-02-TEACHING-AUDIT",
+      "REV-03-TEACHING-AUDIT",
+      "REV-04-TEACHING-AUDIT",
+      "REV-05-TEACHING-AUDIT",
+      "REV-06-TEACHING-AUDIT",
+      "REV-07-TEACHING-AUDIT",
+      "REV-08-TEACHING-AUDIT"
     ],
-    "detail": "第3話H・第5話Fの先行改稿を基準に、公開済み全話の問題と解答を大問単位で通読。意味ごとの段落、重要式の独立表示、図の近接、実験条件の整理、PC/モバイル表示を改善。設問・数値・条件・推論の深さは保持し、対象話と監査結果を記録する。 高校生役は解答を伏せた全小問試解、教員役は独立検算・既習範囲・誘導・採点・科学史を監査し、話別記録・修正後の再試解を必須とする。"
+    "detail": "第3話H・第5話Fの先行改稿を基準に、公開済み全話の問題と解答を大問単位で通読。意味ごとの段落、重要式の独立表示、図の近接、実験条件の整理、PC/モバイル表示を改善。設問・数値・条件・推論の深さは保持し、対象話と監査結果を記録する。 高校生役は解答を伏せた全小問試解、教員役は独立検算・既習範囲・誘導・採点・科学史を監査し、話別記録・修正後の再試解を必須とする。 話別REV 8件の完了後、横断整合・共有UI・残課題を確認する。"
+  },
+  {
+    "id": "REV-01-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第1話 高校生役・教員役の教材監査",
+    "asset": "index.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "気体と原子・分子：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-02-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第2話 高校生役・教員役の教材監査",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "光の正体を知りたい：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-03-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第3話 高校生役・教員役の教材監査",
+    "asset": "episode-03.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "地球を測りたい：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-04-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第4話 高校生役・教員役の教材監査",
+    "asset": "episode-04.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "地図をもっと正確に描きたい：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-05-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第5話 高校生役・教員役の教材監査",
+    "asset": "episode-05.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "F=maについて：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-06-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第6話 高校生役・教員役の教材監査",
+    "asset": "episode-06.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "熱について ― エネルギー保存則・熱素説：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-07-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第7話 高校生役・教員役の教材監査",
+    "asset": "episode-07.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "熱について ― 熱の移動方向：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "REV-08-TEACHING-AUDIT",
+    "kind": "revision",
+    "title": "第8話 高校生役・教員役の教材監査",
+    "asset": "episode-08.html",
+    "dependencies": [
+      "EP-MOLECULE"
+    ],
+    "detail": "分子は誰がみたか：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
   }
 ]

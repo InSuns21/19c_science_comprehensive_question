@@ -22,4 +22,7 @@ jobs:
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
       - name: Render every formula and fail on errors
+        env:
+          AUDIT_EPISODE: episode-07.html
+          AUDIT_SECTIONS: C,D,G,H,K,L
         run: node scripts/check-mathjax.mjs

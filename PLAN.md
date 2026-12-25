@@ -5,7 +5,7 @@
 - [未着手 plan/](plan/)
 - [進行中 plan_progress/](plan_progress/)
 - [完了 plan_done/](plan_done/)
-- [微積分・解析学の正式計画と独自性監査](plan/DESIGN-CALCULUS.md)
+- [微積分・解析学の正式計画と独自性監査](plan/README.md#微積分解析学編正式登録)
 - [制作候補・昇格履歴](plan/candidates.md)
 - [移行前の制作計画・履歴全文](plan/history/PLAN-2026-12-26.md)
 

@@ -107,6 +107,12 @@ try {
       await page.evaluate(()=>MathJax.typesetPromise());
       await page.getByRole('button',{name:'解答をすべて閉じる'}).click();
       if(!await page.locator('details.solution').evaluateAll(ds=>ds.every(d=>!d.open)))throw new Error('Close all failed');
+      for(const width of [1024,960]){
+        await page.setViewportSize({width,height:768});
+        const layout = await nav.evaluate(el=>({sticky:getComputedStyle(el).position==='sticky',left:el.getBoundingClientRect().right<=document.querySelector('.episode-content').getBoundingClientRect().left,overflow:document.body.scrollWidth>window.innerWidth+1}));
+        if(!layout.sticky||!layout.left||layout.overflow)throw Error(name+': compact desktop navigation at '+width+': '+JSON.stringify(layout));
+      }
+      console.log('PASS: '+name+' desktop sidebar at 1024px and 960px');
       await page.setViewportSize({width:390,height:844});
       if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
       if(!await nav.evaluate(el=>getComputedStyle(el).position==='static'&&el.getBoundingClientRect().bottom<=document.querySelector('.episode-content').getBoundingClientRect().top))throw Error(name+': narrow-screen navigation not in flow');

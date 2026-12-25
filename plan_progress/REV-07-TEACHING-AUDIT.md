@@ -1,6 +1,8 @@
 # REV-07-TEACHING-AUDIT 第7話 高校生役・教員役の教材監査
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT-20261226-060002
+着手: 2026-12-26T06:02:47+09:00
 成果物: `episode-07.html`、`docs/audits/REV-07-TEACHING-AUDIT.md`、必要な検算・表示検査
 
 ## 対象と条件

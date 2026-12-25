@@ -14,3 +14,8 @@
 - `scripts/check-mathjax.mjs`: PlaywrightでMathJaxの実描画と数式件数を検証
 
 検証: `npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1`、`npx playwright install chromium`、`node scripts/check-mathjax.mjs`。GitHub Actionsでも実行する。
+
+
+## 制作計画・進捗
+
+[計画の入口](PLAN.md) / [実行ルール](plan/README.md) / [タスク台帳](plan/tasks.json)。`node scripts/check-plans.mjs` で登録件数・進捗・着手候補を確認できます。

@@ -147,7 +147,7 @@
     "id": "EP-HEAT-DIRECTION",
     "kind": "episode",
     "title": "熱について ― 熱の移動方向",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-07.html",
     "dependencies": [
       "EP-HEAT-ENERGY"
     ],

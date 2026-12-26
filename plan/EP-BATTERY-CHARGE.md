@@ -36,7 +36,7 @@ A/B/C → D/E → F → G/H → I → J、F/G → K、L/G → M、I/K/M → N。
 ## 史料の初期確認と実装時の調査
 
 - [地磁気観測史のレビュー（Reviews of Geophysics, DOI 10.1029/2002RG000115）](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2002RG000115)：1832年のガウス法が水平面内の振動周期と別の磁石の偏角を組み合わせることを確認。
-- [Gauss法の解説（ScienceDirect）](https://www.sciencedirect.com/topics/earth-and-planetary-sciences/international-magnetospheric-study)：絶対水平成分と磁気モーメントの同時決定の原理を確認。
+- [Gauss法の解説（ScienceDirect）](https://www.sciencedirect.com/topics/physics-and-astronomy/international-magnetospheric-study)：絶対水平成分と磁気モーメントの同時決定の原理を確認。
 - [Faraday, Experimental Researches in Electricity, vol. 1](https://museufaraday.tecnico.ulisboa.pt/Books/Experimental%20Researches%20in%20Electricity%2C%20Volume%201%2C%20by%20Michael%20Faraday.html)：電量計・化学作用の定量比較の原典候補。
 - [NIST, SI Units – Electric Current](https://www.nist.gov/pml/owm/si-units-electric-current)、[SP 330 Section 2](https://www.nist.gov/pml/special-publication-330/sp-330-section-2)：2019年SIの電気素量・単位系。
 - 作問時にガウスの原著、ボルタ、ダニエル、ファラデーの該当節、ストーニー、トムソンの1897年論文、ミリカンの1913年論文を独立資料と照合し、装置・年代・数値・史料の記録を追加する。ここでの初期確認は全資料の精読・独立監査を意味しない。

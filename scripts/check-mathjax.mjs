@@ -262,6 +262,7 @@ try {
         if(clipped.length)throw Error(name+' clipped mobile math: '+JSON.stringify(clipped));
         console.log('PASS: '+name+' all individual MathJax containers fit 390px mobile width');
       }
+      process.env.AUDIT_EPISODE='episode-02.html';
       await captureAuditScreenshots(page,context,name);
       {
         // Print preview uses the actual Chromium print media layout. Open and closed

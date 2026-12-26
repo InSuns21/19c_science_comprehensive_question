@@ -143,7 +143,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(fringe,.368,.001);close(2*c*(parallel-perp)/lambda,fringe,1e-6);
  assert.ok(fringe>.020);
  const e=1.6e-19,h=e*(1.31-.482)/2e14,W=h*6e14-e*.482;
- close(h,6.624e-34,1e-45);close(W,3.20e-19,4e-22);close(W/h,4.83e14,1e12);
+ close(h,6.624e-34,1e-45);close(W,3.20e-19,4e-22);close(W/h,4.835748792e14,1e5);
  console.log('PASS: episode 2 astronomical and terrestrial light speed, interference, refraction, rotating mirror, electromagnetic wave, ether test and photoelectric data.');
 }
 
@@ -669,4 +669,52 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const rings=[...svg('K-1').matchAll(/points="([^"]+)"/g)].map(m=>m[1].split(' ').slice(0,-1).map(p=>p.split(',').map(v=>Math.round(Number(v)*10)/10).join(',')));
  assert.equal(rings.length,5);assert.equal(new Set(rings.flat()).size,22);rings.slice(1).forEach((r,i)=>assert.equal(r.filter(v=>rings[i].includes(v)).length,2));
  console.log('PASS: episode 8 actual SVG coordinates, MSD, sedimentation log plot, five estimates and pentacene connectivity.');
+}
+
+// Episode 2: check the actual drawing paths as well as the model calculations.
+{
+ const html=readFileSync(new URL('../episode-02.html',import.meta.url),'utf8');
+ const figure=id=>{
+   const start=html.indexOf('aria-label="図'+id+'　');
+   assert.ok(start>=0,'missing figure '+id);
+   return html.slice(start,html.indexOf('</svg>',start));
+ };
+ const capture=(source,re)=>{
+   const found=source.match(re);
+   assert.ok(found,'unrecognized optics geometry '+re);
+   return found.slice(1).map(Number);
+ };
+ // The left face of the Gaussian box lies inside the plate, its right face in air.
+ const capacitor=figure('J1');
+ const [left,inner,opposite]=capture(capacitor,/M(\d+) \d+H(\d+)V\d+H\d+Z M(\d+)/);
+ const [box,width]=capture(capacitor,/<rect x="(\d+)" y="\d+" width="(\d+)"[^>]*class="opt-surface"/);
+ assert.ok(left<box && box<inner && inner<box+width && box+width<opposite);
+ // Each active conductor fits inside a circular cross section. Leads are off the balance.
+ const activeLength=.0200, area=.00100;
+ assert.ok(activeLength<2*Math.sqrt(area/Math.PI));
+ const field=2.51e-4/(5*activeLength*2);
+ close(field,.001255,1e-14);
+ for(const span of [.125,.250,.500]){
+   const turns=1000*span/.5;
+   close(field*span/(turns*.500),1.255e-6,1e-16);
+ }
+ // A closepath after several movetos would return to the RIGHT capacitor terminal.
+ const [x,y,xLeft,xRight,xReturn,yReturn]=capture(figure('N1'),
+   /M(\d+) (\d+)H(\d+)M\d+ \d+V\d+M\d+ \d+V\d+M(\d+) \d+H[^"]+H(\d+)V(\d+)"/);
+ assert.ok(xLeft<xRight);
+ assert.deepEqual([xReturn,yReturn],[x,y],'LC wire must return to the left terminal');
+ const [x1,y1,x2,y2,x3,y3,x4,y4]=capture(figure('O1'),
+   /M(\d+) (\d+)L(\d+) (\d+)L(\d+) (\d+)L(\d+) (\d+)Z" class="opt-surface"/);
+ assert.ok(x1===x2 && x2<x3 && x3===x4 && y1<y2 && y4<y3,'non-crossing shear element');
+ close(y2-y1,y3-y4,1e-10);
+ const tube=figure('Q1');
+ const [cathode,top,bottom]=capture(tube,/M(\d+) (\d+)V(\d+) M\d+ \d+V\d+/);
+ const beams=[...tube.matchAll(/M(\d+) (\d+)L(\d+) (\d+)" class="diagram-blue"/g)];
+ assert.equal(beams.length,2);
+ for(const [,sx,,ex,ey] of beams)assert.ok(+sx>+ex && +ex>=cathode && +ex-cathode<10 && +ey>top && +ey<bottom);
+ // Find the intercept by extrapolating the measured voltage, without rounding W.
+ const threshold=6-.482*2/(1.31-.482);
+ assert.equal(threshold.toFixed(2),'4.84');
+ assert.ok(html.includes('f_0=W/h\\simeq'+threshold.toFixed(2)+'\\times10^{14}'));
+ console.log('PASS: episode 2 Gaussian box, probe lengths, LC return, shear element, incident rays and threshold.');
 }

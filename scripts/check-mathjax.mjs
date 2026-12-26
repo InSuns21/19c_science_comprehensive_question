@@ -133,7 +133,7 @@ try {
         return counts;
       },{html});
       // MathJax only validates authored TeX. Check plain prose in revised episodes as well.
-      if(name!=='index.html'){
+      {
         const bare=await page.evaluate(()=>{
           const bad=[];
           for(const a of document.querySelectorAll('article')){
@@ -149,10 +149,10 @@ try {
         if(bare.length)throw new Error('Bare math symbol outside MathJax: '+bare.join('; '));
         console.log('PASS: '+name+' prose math symbol coverage (Greek, subscripts, lowercase tokens)');
       }
-      if(name!=='index.html'){
+      {
         const diagrams=await page.evaluate(()=>{
           const articles=[...document.querySelectorAll('article')];
-          const figures=[...document.querySelectorAll('figure.optics-figure svg')];
+          const figures=[...document.querySelectorAll('article figure svg')];
           const ids=[...document.querySelectorAll('[id]')].map(x=>x.id);
           const missing=[];
           const outside=[];
@@ -178,12 +178,20 @@ try {
               if(b.x<vb.x-2||b.y<vb.y-2||b.x+b.width>vb.x+vb.width+2||b.y+b.height>vb.y+vb.height+2)outside.push(svg.closest('article').id+': '+t.textContent);
             }
           }
-          return {problem:articles.map(a=>a.querySelectorAll('.problem .optics-figure').length),
-            solution:articles.map(a=>a.querySelectorAll('.solution .optics-figure').length),
+          return {problem:articles.map(a=>a.querySelectorAll('.problem figure svg').length),
+            solution:articles.map(a=>a.querySelectorAll('.solution figure svg').length),
             visible:figures.every(svg=>svg.getBoundingClientRect().width>0&&svg.getBoundingClientRect().height>0),
             missing,outside,overlaps,unoutlined,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
         });
-        if(diagrams.problem.some(n=>n!==1)||diagrams.solution.reduce((a,b)=>a+b,0)!==(name==='episode-08.html'?11:name==='episode-07.html'?12:name==='episode-02.html'?18:(name==='episode-05.html'||name==='episode-06.html')?11:16)||diagrams.solution.some(n=>n<1)||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
+        const solutionCount = diagrams.solution.reduce((a,b)=>a+b,0);
+        const expectedSolutions = {
+          'index.html':5, 'episode-02.html':18, 'episode-03.html':16, 'episode-04.html':16,
+          'episode-05.html':11, 'episode-06.html':11, 'episode-07.html':12, 'episode-08.html':11
+        };
+        const invalidDistribution = name==='index.html'
+          ? diagrams.solution.join(',')!=='0,1,0,0,0,2,0,1,0,1,0'
+          : diagrams.solution.some(n=>n<1);
+        if(diagrams.problem.some((n,i)=>n!==specs[name].figures[i])||solutionCount!==expectedSolutions[name]||invalidDistribution||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
           throw new Error('Diagram regression: '+JSON.stringify(diagrams));
 
         // White halos are the last resort: diagnose long stroke segments passing through
@@ -192,7 +200,7 @@ try {
         // intentionally approximate diagnostic (not a glyph or raster intersection test).
         const lineCandidates=await page.evaluate(()=>{
           const findings=[];
-          for(const svg of document.querySelectorAll('figure.optics-figure svg')){
+          for(const svg of document.querySelectorAll('article figure svg')){
             const strokes=[...svg.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect')].filter(el=>{
               const s=getComputedStyle(el);
               return !el.closest('defs,marker,clipPath,mask')&&!el.classList.contains('gridline')&&s.stroke!=='none'&&parseFloat(s.strokeWidth)>0&&typeof el.getTotalLength==='function';
@@ -221,9 +229,23 @@ try {
           return findings;
         });
         console.log('LINE-LABEL AUDIT '+name+' '+JSON.stringify(lineCandidates));
+        if(name==='index.html'){
+          const hint = page.locator('#J details.hint');
+          if(await hint.evaluate(e=>e.open))throw Error('J derivation hint visible before request');
+          await hint.locator('summary').click();
+          if(!await hint.locator('mjx-container').first().isVisible())throw Error('J fallback unavailable');
+          await page.setViewportSize({width:390,height:844});
+          await page.evaluate(()=>document.fonts.ready);
+          const overflow = await page.evaluate(()=>[...document.querySelectorAll('article mjx-container, article p, article figure')]
+            .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+3)
+            .map(e=>[e.closest('article').id,e.textContent.slice(0,60)]));
+          if(overflow.length)throw Error('First episode overflow at 390px: '+JSON.stringify(overflow));
+          await hint.locator('summary').click();
+          console.log('PASS: index.html J fallback and open-answer math at 390px');
+        }
         if(lineCandidates.length)throw new Error('Stroke-label crossing candidates: '+JSON.stringify(lineCandidates));
         await page.setViewportSize({width:390,height:844});
-        const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('.optics-figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
+        const mobile=await page.locator('body').evaluate(b=>({page:b.scrollWidth<=window.innerWidth+1,scrollWidth:b.scrollWidth,overflow:[...b.querySelectorAll('article,section,details,p,figure,mjx-container')].filter(e=>e.getBoundingClientRect().right>window.innerWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)})),figures:[...document.querySelectorAll('article figure svg')].every(svg=>{const r=svg.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=window.innerWidth+1;})}));
         if(!mobile.page||!mobile.figures)throw new Error('Open-answer diagram mobile overflow: '+JSON.stringify(mobile));
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');

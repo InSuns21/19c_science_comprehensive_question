@@ -234,14 +234,20 @@ try {
           if(await hint.evaluate(e=>e.open))throw Error('J derivation hint visible before request');
           await hint.locator('summary').click();
           if(!await hint.locator('mjx-container').first().isVisible())throw Error('J fallback unavailable');
+        }
+        if(name==='index.html'||name==='episode-04.html'){
           await page.setViewportSize({width:390,height:844});
           await page.evaluate(()=>document.fonts.ready);
           const overflow = await page.evaluate(()=>[...document.querySelectorAll('article mjx-container, article p, article figure')]
             .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+3)
             .map(e=>[e.closest('article').id,e.textContent.slice(0,60)]));
-          if(overflow.length)throw Error('First episode overflow at 390px: '+JSON.stringify(overflow));
+          if(overflow.length)throw Error(name+' overflow at 390px: '+JSON.stringify(overflow));
+          console.log('PASS: '+name+' open-answer math at 390px');
+        }
+        if(name==='index.html'){
+          const hint=page.locator('#J details.hint');
           await hint.locator('summary').click();
-          console.log('PASS: index.html J fallback and open-answer math at 390px');
+          console.log('PASS: index.html J fallback');
         }
         if(lineCandidates.length)throw new Error('Stroke-label crossing candidates: '+JSON.stringify(lineCandidates));
         await page.setViewportSize({width:390,height:844});

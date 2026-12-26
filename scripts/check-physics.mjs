@@ -445,6 +445,24 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
 
 // Episode 4: independent calibration, model tests, coordinate sensitivity and precision.
 {
+ // Check the two endpoints of the horizontal angle against the actual sight lines.
+ const surveyPage=readFileSync(new URL('../episode-04.html',import.meta.url),'utf8');
+ const instrument=surveyPage.match(/<article id="C">[\s\S]*?<\/figure>/)[0];
+ const rays=[...instrument.matchAll(/d="M335 131L([\d.]+) ([\d.]+)" class="diagram-(?:blue|ochre)"/g)];
+ assert.equal(rays.length,2);
+ const sweep=instrument.match(/M([\d.]+) ([\d.]+)A41 41 0 0 0 ([\d.]+) ([\d.]+)/);
+ const angle=(x,y)=>Math.atan2(131-y,x-335)*180/Math.PI;
+ for(let i=0;i<2;i++){
+  const sight=angle(rays[i][1],rays[i][2]);
+  close(sight,[12,57][i],.001);
+  close(angle(sweep[1+2*i],sweep[2+2*i]),sight,.002);
+ }
+ // K(3): perturb the minimizer and verify the increment from the three raw residuals.
+ const objective=(x,y)=>(-x+y-.04)**2+(x+y-.10)**2+(x+2*y-.16)**2;
+ const east=20/700,north=47/700;
+ for(const [h,k] of [[0,0],[.01,0],[0,-.02],[-.02,.01],[.005,-.007]]){
+  close(objective(east+h,north+k)-objective(east,north),2*h*h+2*k*k+(h+2*k)**2,1e-15);
+ }
  const R=6371000,L=1000.118,arc=Math.PI/648000;
  close((.804-.8)/(10-50),-.0001,1e-12);
  close(L*R/(R+500),1000.039519107,1e-5);

@@ -1,6 +1,9 @@
 # REV-02-TEACHING-AUDIT 第2話 高校生役・教員役の教材監査
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT-20261226-195221
+着手: 2026-12-26T19:53:46+09:00
+実装ブランチ: audit/teaching-02-1952
 成果物: `episode-02.html`、`docs/audits/REV-02-TEACHING-AUDIT.md`、必要な検算・表示検査
 
 ## 対象と条件

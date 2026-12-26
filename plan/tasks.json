@@ -354,5 +354,17 @@
       "EP-HEAT-DIRECTION"
     ],
     "detail": "永久機関の発明案と実験失敗、重力車輪・水車ポンプ、エネルギー収支、第一種・第二種永久機関、効率限界とヒートポンプ、仮説の修正と科学的方法。第6・7話と差別化し、不可能性の産業的価値を扱う。"
+  },
+  {
+    "id": "EP-TOASTER",
+    "kind": "episode",
+    "title": "トースターを作れ",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-HEAT-ENERGY",
+      "EP-HEAT-DIRECTION",
+      "EP-BATTERY-CHARGE"
+    ],
+    "detail": "電熱・合金・酸化・伝熱・鉱石の精錬・絶縁・温度制御・電力供給・製造誤差・分業。A〜Jを目安に、原理と工業的実現の距離を測定・検証から考える。"
   }
 ]

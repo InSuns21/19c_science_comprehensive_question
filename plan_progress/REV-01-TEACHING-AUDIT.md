@@ -1,6 +1,8 @@
 # REV-01-TEACHING-AUDIT 第1話 高校生役・教員役の教材監査
 
-状態: 未着手
+状態: 作業中
+担当: ChatGPT-20261226-133853
+着手: 2026-12-26T13:39:58+09:00
 成果物: `index.html`、`docs/audits/REV-01-TEACHING-AUDIT.md`、必要な検算・表示検査
 
 ## 対象と条件

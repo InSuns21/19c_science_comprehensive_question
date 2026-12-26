@@ -321,5 +321,17 @@
       "EP-MOLECULE"
     ],
     "detail": "分子は誰がみたか：全大問・小問の解答非参照試解、教員役の独立検算、既習範囲・導入・図表・解説・採点可能性、PC/モバイル/印刷監査。指摘修正と再試解、話別証拠を記録。親計画 AUDIT-TEXT-READABILITY の役割別監査条件を適用。"
+  },
+  {
+    "id": "EP-ELECTRIC-ENERGY",
+    "kind": "episode",
+    "title": "電気のエネルギーはどこにあるのか",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "REV-02-RESEARCH",
+      "EP-HEAT-ENERGY",
+      "EP-MOLECULE"
+    ],
+    "detail": "摩擦電気・クーロン力・電池・コンデンサー、電荷一定と電圧一定の比較、極板力と振動、誘電体、電場のエネルギー密度と電磁波による輸送。A〜Lを目安とし、20〜21世紀の補講でカシミール力・MEMSと測定限界を扱う。"
   }
 ]

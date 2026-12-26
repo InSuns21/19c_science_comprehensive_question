@@ -154,7 +154,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(R,6.371e6,400);close(2*Math.PI*R,4.003e7,10000);close(volume,1.083e21,1e18);
  const g=4*Math.PI**2/2.007**2;
  close(g,9.80,.002);close((2*Math.PI/86164)**2*R,.0339,.0001);
- const gm=9.8*R**2,moon=4*Math.PI**2*3.84e8**3/(27.3*86400)**2;
+ const gm=g*R**2,moon=4*Math.PI**2*3.84e8**3/(27.3*86400)**2;
  close(gm,3.98e14,3e11);close(moon,4.02e14,3e11);close(moon*81/82,3.97e14,3e11);
  for(const scale of [.1,2,10])close((gm*scale)/scale,gm,1);
  const l=.9,m=.7,I=2*m*l*l,k=4*Math.PI**2*I/500**2;
@@ -162,7 +162,9 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const theta=.0024/(2*l),force=k*theta/(2*l),G=force*.23**2/(m*150);
  close(theta,.00133333,1e-8);close(force,1.33e-7,4e-10);close(G,6.68e-11,4e-14);
  const M=gm/G,rho=M/volume;
- close(M,5.95e24,4e21);close(rho,5490,5);
+ close(M,5.95e24,4e21);close(rho,5495.2,.01);
+ close(rho,3*g/(4*Math.PI*G*R),1e-9);
+ assert.equal((rho/2700).toFixed(2),'2.04');
  const ah=G*2.7e15/(20000**2),deflection=Math.atan(ah/9.8)*180/Math.PI*3600;
  close(ah,4.51e-4,1e-6);close(deflection,9.5,.02);assert.ok(deflection>3);
  const h=3,root=2700*h/(3300-2700);
@@ -414,7 +416,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
 // Episode 3: independent model checks and plotted Earth geometry.
 {
  const R=111200/(Math.PI/180),Re=110600/(Math.PI/180),Rp=111700/(Math.PI/180),k=(Re/Rp)**(1/3);
- close(R/1.002,6.358e6,1000);close(k*Rp,6.379e6,1000);close(k*k*Rp,6.358e6,1000);
+ close(R/1.002,6358573.535,.01);close(k*Rp,6.379e6,1000);close(k*k*Rp,6.358e6,1000);
  // Numerical quadrature of the pendulum energy integral after sin(theta/2)=sin(theta0/2)sin(u).
  const periodRatio=theta=>{const z=Math.sin(theta/2)**2,n=4000;let sum=0;for(let j=0;j<n;j++){const u=(j+.5)*Math.PI/(2*n);sum+=1/Math.sqrt(1-z*Math.sin(u)**2);}return sum/n;};
  close(periodRatio(1*Math.PI/180),1.000019,1e-6);
@@ -435,10 +437,10 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(Math.sqrt(32e9/2700)/1000,3.44,.01);
  close((24-12)/(4.1-2.1),6,1e-12);close(2.1-12/6,.1,1e-12);
  const i=Math.asin(.75),h=6.6*6/(2*Math.cos(i));
- close(2*h*Math.tan(i),67.9,.2);
+ close(2*h*Math.tan(i),67.9,.05);
  const q=Math.cos(57*Math.PI/180)**3;
- close((5490-(1-q)*4200)/q,1.22e4,100);
- close((5490-(1-q)*4600)/q,1.01e4,100);
+ close((5495.2-(1-q)*4200)/q,1.22e4,100);
+ close((5495.2-(1-q)*4600)/q,1.01e4,100);
  console.log('PASS: Earth independent model checks, oscillation, calibration, density sensitivity and travel-time geometry.');
 }
 

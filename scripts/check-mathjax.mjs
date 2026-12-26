@@ -256,7 +256,7 @@ try {
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
-      if(['episode-05.html','episode-06.html','episode-07.html'].includes(name)){
+      if(['episode-05.html','episode-06.html','episode-07.html','episode-08.html'].includes(name)){
         await page.setViewportSize({width:390,height:844});
         const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
         if(clipped.length)throw Error(name+' clipped mobile math: '+JSON.stringify(clipped));
@@ -283,7 +283,7 @@ try {
           });
           if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
             throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
-          if(['episode-05.html','episode-07.html'].includes(name)){
+          if(['episode-05.html','episode-07.html','episode-08.html'].includes(name)){
             const pdf=await page.pdf({format:'A4',printBackground:true});
             if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error(name+' print output incomplete');
             console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');

@@ -61,6 +61,30 @@ close(Math.sqrt(5/3*P/rX),cX,.1);
 close(Math.sqrt(7/5*P/rN),cN,.2);
 console.log('PASS: densities, mixing fractions, wavelengths, sound speeds, independent heat-capacity ratios, isothermal speeds and compression temperature.');
 
+// Episode 1: retain guard digits in ratios and compare the two experiments.
+{
+  const oxygenLimit=n+.001*(o-n);
+  close(mix-oxygenLimit,.0065215,1e-10);
+  const unknownM=28*x/n;
+  close(x*20/unknownM,.8932142857,1e-9);
+  for(const [rho,speed,pressureRatio] of [[rN,cN,2.64],[rX,cX,3.17]]){
+    const inferred=rho*speed**2/P;
+    close(inferred,Math.log2(pressureRatio),.003);
+    assert.ok(Math.sqrt(P/rho)<speed);
+  }
+  const first=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const tube=first.match(/<figure [^>]*id="fig-G"[^>]*>(.*?)<\/figure>/s)?.[1];
+  const peaks=[...tube.matchAll(/L(\d+) 124L/g)].map(m=>Number(m[1]));
+  assert.equal(peaks.length,6,'G must illustrate positions 1 through 6');
+  const spacing=peaks[1]-peaks[0];
+  assert.ok(spacing>0);
+  peaks.forEach((v,i)=>assert.equal(v,peaks[0]+i*spacing));
+  assert.ok(tube.includes('M'+peaks[0]+' 150H'+peaks[1]),'G spacing endpoints');
+  const heat=first.match(/<article id="I">(.*?)<\/article>/s)[1];
+  assert.ok(heat.includes('H(4)') && heat.includes('J(3)'));
+  console.log('PASS: episode 1 mixture bound, guard digits, independent heat ratios, tube intervals and references.');
+}
+
 // Standing wave: verify the textbook phase convention, fixed wall and half-wave spacing.
 for (const x of [0,0.125,0.25,0.5,0.8,1.0]) {
   for (const t of [0,0.07,0.25,0.75]) {

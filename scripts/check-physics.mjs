@@ -720,3 +720,41 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.ok(html.includes('f_0=W/h\\simeq'+threshold.toFixed(2)+'\\times10^{14}'));
  console.log('PASS: episode 2 Gaussian box, probe lengths, LC return, shear element, incident rays and threshold.');
 }
+
+// Episode 3: geometric meaning of dimension lines and interfaces in the published SVGs.
+{
+ const page=readFileSync(new URL('../episode-03.html',import.meta.url),'utf8');
+ function diagram(id){
+   const start=page.indexOf('aria-label="図'+id+'　');
+   assert.ok(start>=0,'missing figure '+id);
+   return page.slice(start,page.indexOf('</svg>',start));
+ }
+ function values(svg,re){
+   const m=svg.match(re);
+   assert.ok(m,'unrecognized Earth figure geometry '+re);
+   return m.slice(1).map(Number);
+ }
+ const d=diagram('D1');
+ const [px,py,bx,by]=[...d.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)].slice(0,2).flatMap(m=>m.slice(1).map(Number));
+ const [x,y,u,v]=values(d,/M(\d+) (\d+)L(\d+) (\d+)" class="axis" marker-start=/);
+ assert.deepEqual([u-x,v-y],[bx-px,by-py],'measure the string, not its projection');
+ const e=diagram('E1');
+ const [ox,oy,radius]=values(e,/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"/);
+ const [ax,ay,cx,cy]=values(e,/M(\d+) (\d+)L(\d+) (\d+)" class="diagram-ochre"/);
+ const [hx,hy,mx,my]=values(e,/M(\d+) (\d+)L(\d+) (\d+)" class="dash"\s*\/><circle/);
+ assert.deepEqual([hx,hy],[(ax+cx)/2,(ay+cy)/2]);
+ assert.ok(ox<hx && hx<mx && oy===hy && hy===my,'geocentre, midpoint and Moon must be collinear');
+ close(Math.hypot(ax-ox,ay-oy),radius,.25);
+ assert.ok(e.includes('M'+ox+' '+oy+'L'+ax+' '+ay+'" class="axis"'),'radius OA');
+ const [rock,average]=[...diagram('J2').matchAll(/<rect [^>]*height="([\d.]+)"/g)].map(m=>Number(m[1]));
+ close(average/rock,5500/2700,1e-5);
+ const l=diagram('L1');
+ const [airy,pratt]=values(l,/M16 (\d+)L218 \d+ M242 (\d+)L444 \d+/);
+ const [rootBottom]=values(l,/H153L117 (\d+)L81/);
+ const [columnBottom]=values(l,/L379 92V(\d+)H307Z/);
+ assert.ok(airy>rootBottom && pratt===columnBottom,'separate Airy and Pratt reference levels');
+ const [centreY,coreRadius]=values(diagram('P1'),/<circle cx="\d+" cy="(\d+)" r="([\d.]+)" class="opt-surface"/);
+ const [chordY]=values(diagram('P1'),/M[\d.]+ ([\d.]+)L[\d.]+ [\d.]+" class="diagram-blue"/);
+ close(centreY-chordY,coreRadius,1e-9);
+ console.log('PASS: episode 3 string, lunar baseline, density scale, compensation depths and tangent ray.');
+}

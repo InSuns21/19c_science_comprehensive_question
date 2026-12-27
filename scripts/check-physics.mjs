@@ -1063,3 +1063,110 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.ok(fig('H-2').includes('d="M230 75L230 110" class="diagram-blue"'));
  console.log('PASS: episode 10 energy, cycle, uncertainty, efficiency and COP.');
 }
+
+// Episode 11: independent numerical regression for timing and orbital inference.
+{
+ const h=readFileSync(new URL('../episode-11.html',import.meta.url),'utf8');
+ for(const token of ['180.0003','28800','0.322997448918','0.6171340','4.226585','0.004307','2.341776','2.40263']) assert.ok(h.includes(token),'episode 11 missing '+token);
+ const c=299792458,G=6.67430e-11,Ms=1.98847e30,T=4.92549e-6,yr=31557600;
+ const part=id=>h.split('<article id="'+id+'">')[1].split('</section>')[0];
+ const rows=id=>[...part(id).matchAll(/<tr><td>([\d.]+)<\/td><td>([-−\d.]+)<\/td><\/tr>/g)].map(x=>[Number(x[1]),Number(x[2].replace('−','-'))]);
+ const obs=rows('A');
+ assert.equal(obs.length,4);
+ const p0=(obs[3][1]-obs[0][1])/(obs[3][0]-obs[0][0]);
+ close(p0,.0600001,1e-12);
+ close(.0004/(obs[3][0]-obs[0][0]),1.333333333e-7,1e-14);
+ const aResidual=obs.slice(1,3).map(([n,t])=>t-obs[0][1]-n*p0);
+ close(aResidual[0],.0003,1e-10);close(aResidual[1],-.0001,1e-10);
+ assert.ok(aResidual.every(x=>Math.abs(x)<=.0004));
+ // Joint feasibility: pairwise slope bounds and a common intercept, not merely
+ // separate residual bounds against a line with noisy endpoints.
+ const bounds=[];
+ for(let j=1;j<obs.length;j++)for(let i=0;i<j;i++){
+   const dn=obs[j][0]-obs[i][0],dt=obs[j][1]-obs[i][1];
+   bounds.push([(dt-.0004)/dn,(dt+.0004)/dn]);
+ }
+ const lo=Math.max(...bounds.map(x=>x[0])),hi=Math.min(...bounds.map(x=>x[1]));
+ close(lo,.0600000,1e-12);close(hi,.0600001,1e-12);
+ assert.ok(lo<=hi);
+ const witnessP=.06000006,witnessT=.00016;
+ assert.ok(obs.every(([n,t])=>Math.abs(t-witnessT-n*witnessP)<=.0002));
+
+ const radius=12000,starMass=1.4*Ms,spin=.06;
+ close(2*Math.PI*radius/spin,1256637.0614,.001);
+ close(starMass/(4*Math.PI*radius**3/3)/1e17,3.845987,1e-4);
+ close((G*starMass*spin**2/(4*Math.PI**2))**(1/3)/1000,256.841, .002);
+ close(3*Math.PI/(G*spin**2)/1e13,3.922499555,1e-8);
+ close(c*(.06002618-spin)/spin,130809.4425,.01);
+ const orbit=rows('D');
+ assert.deepEqual(orbit,[[0,0],[2,2],[4,0],[6,-2],[8,0]]);
+ const lightTime=(Math.max(...orbit.map(x=>x[1]))-Math.min(...orbit.map(x=>x[1])))/2;
+ const orbitP=(orbit.at(-1)[0]-orbit[0][0])*3600;
+ close(lightTime*c,599584916,.001);
+ close(lightTime*Math.sin(2*Math.PI*3600/orbitP),Math.SQRT2,1e-12);
+ close(3/((1600/800)**2-1),1,1e-12);
+ close(1.496e11/c,499.01189, .001);
+ close(2*Math.PI*2*c/28800,130809.1366,.01);
+ const massFunction=lightTime**3/(T*(orbitP/(2*Math.PI))**2);
+ close(massFunction,.07730637,1e-7);
+ const solveCompanion=sinI=>{let lo=0,hi=5;for(let i=0;i<70;i++){const y=(lo+hi)/2;if(y**3*sinI**3/(1.4+y)**2<massFunction)lo=y;else hi=y;}return (lo+hi)/2;};
+ close(solveCompanion(1),.698179,1e-6);close(solveCompanion(.5),1.881354,1e-6);
+ const P=.322997448918*86400,B=P/(2*Math.PI),e=.6171340,w=4.226585*Math.PI/180/yr;
+ const M=(w*(1-e*e)*B**(5/3)/(3*T**(2/3)))**1.5;
+ const K=.004307*M**(4/3)/(T**(2/3)*e*B**(1/3));
+ const m2=(-M+Math.sqrt(M*M+4*K))/2,m1=M-m2;
+ close(M,2.82836,1e-5);close(m1,1.43786,1e-5);close(m2,1.39050,1e-5);
+ const f=2.341776**3/(T*B*B),s=(f*M*M/m2**3)**(1/3);
+ close(f,.132166,1e-6);close(s,.732645,1e-5);
+ // Reinsert the solved masses into both measured timing relations.
+ close(3*T**(2/3)*B**(-5/3)*(m1+m2)**(2/3)/(1-e*e),w,1e-16);
+ close(T**(2/3)*e*B**(1/3)*m2*(M+m2)/M**(4/3),.004307,1e-12);
+ close(Math.asin(s)*180/Math.PI,47.105, .05);
+ // Independently recover the mass intersection from the plotted point.
+ const fig=h.match(/<svg[^>]*aria-label="図F-2[^"]*"[^>]*>[\s\S]*?<\/svg>/)[0];
+ const point=fig.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="5"/);
+ assert.ok(point,'mass intersection marker');
+ close(1.15+(Number(point[1])-75)*.6/335,m1,1e-5);
+ close(1.1+(205-Number(point[2]))*.6/150,m2,1e-5);
+ const F=(1+73*e*e/24+37*e**4/96)/(1-e*e)**3.5;
+ const pd=-192*Math.PI/5*(T/B)**(5/3)*m1*m2/M**(1/3)*F;
+ close(pd/1e-12,-2.40263,1e-5);
+ close(-2.4e-12*(10*yr)**2/(2*P),-4.28229,1e-5);
+ const g=h.split('<article id="G">')[1].split('</section>')[0];
+ const residuals=[...g.matchAll(/<td>−([0-9.]+)<\/td>/g)].map(m=>-Number(m[1]));
+ assert.deepEqual(residuals,[-3.94,-16.45,-37.52]);
+ const [r1,r2,r3]=residuals,v=(r2-2*r1)/2,u=r1-v,ten=10*yr;
+ close(u*P/ten,3.050916e-5,1e-9);close(2*v*P/ten**2,-2.401517e-12,1e-15);
+ close(3*u+9*v,-37.53,1e-9);close(Math.abs(3*u+9*v-r3),.01,1e-9);
+ // Rounded holdout: evaluate the synthetic generating model at all 3 epochs.
+ const rounded=[1,2,3].map(j=>Number((3e-5*j*ten/P-2.4e-12*(j*ten)**2/(2*P)).toFixed(2)));
+ assert.deepEqual(rounded,residuals);
+ assert.ok(Math.abs(3*u+9*v-r3)<=.035); // 3*.005 + 3*.005 + .005
+
+ close(3000000/c,.01000692286,1e-10);
+ const a=(G*Ms*M*B*B)**(1/3),energy=-G*Ms**2*m1*m2/(2*a);
+ close(a/1e9,1.9491346367,1e-8);close(-2*energy*pd/(3*P)/1e24,-7.76859762,1e-6);
+ // Independent route using SI gravitational mass, mass fraction, and
+ // the orbit-averaged quadrupole luminosity rather than Pdot.
+ const omega=2*Math.PI/P;
+ const gravM=c**3/omega*(w*(1-e*e)/(3*omega))**1.5;
+ const v2=(gravM*omega)**(2/3),gammaScale=e*v2/(omega*c*c);
+ const fraction=(-1+Math.sqrt(1+4*.004307/gammaScale))/2;
+ const siM1=gravM*(1-fraction)/G,siM2=gravM*fraction/G;
+ const siA=(gravM/omega**2)**(1/3),siE=-G*siM1*siM2/(2*siA);
+ const luminosity=32/5*G**4*siM1**2*siM2**2*(siM1+siM2)/(c**5*siA**5)*F;
+ close(luminosity/1e24,7.768203612,1e-6);
+ close(3*P*luminosity/(2*siE),pd,1e-24);
+ // Published solar mass time and rounded SI constants differ at ~3e-5.
+ assert.ok(Math.abs(G*Ms/c**3/T-1)<4e-5);
+
+ close(-2.423+.025,-2.398,1e-10);
+ close(2.398/2.40263,.998072945,1e-8);
+ const sigma=Math.hypot(.001,.004);
+ close(sigma,.004123105626,1e-12);
+ close(sigma/2.40263,.0017161,1e-7);
+ close((2.40263-2.398)/Math.hypot(sigma,.00005),1.1229,.001);
+ close(4000*1e-21,4e-18,1e-29);
+ close(4*Math.PI*4e-18/1064e-9/1e-11,4.7241995,1e-7);
+ console.log('PASS: episode 11 endpoint error and holdout, density, projected orbit, mass constraints and plot, decay, uncertainty and interferometer.');
+}

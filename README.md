@@ -14,6 +14,7 @@
 - `episode-08.html`: 第8話「分子は誰がみたか」 — A〜K、分子の寸法・個数・ブラウン運動・原子分子像
 - `episode-09.html`: 第9話 恒星の色はなぜ違うのか ― ドップラー効果と蒸気機関車（A〜I・36小問）
 - `episode-10.html`: 第10話 永久機関の夢と宴のあとで（A〜I・37小問）
+- `episode-11.html`: 第11話 宇宙の時計で重力波を確かめる ― 連星パルサー（A〜J・41小問、150〜180分）
 - `PLAN.md`: 制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）

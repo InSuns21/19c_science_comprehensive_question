@@ -83,3 +83,15 @@ Fは万有引力・仕事・位置エネルギーから単位質量当たりの�
 - [PubChem, Pentacene](https://pubchem.ncbi.nlm.nih.gov/compound/8671) — K：分子式・縮合環構造。
 
 2009年の実験像は転載許諾未確認のため原論文・公開映像へのリンクのみ。構造模式図は自作。依存：A→B→C、A→D、E→F→G/H、G/H→I、J→K（第1話・第7話を再利用）。人間による試解・実験再現・公開後の目視確認は未実施。
+
+## 第11話 宇宙の時計で重力波を確かめる（2026-12-28）
+
+| 対象 | 照合した資料・箇所 | 参考点・独自性 |
+|---|---|---|
+| A/B | [NRAO Essential Radio Astronomy, ch.6](https://www.cv.nrao.edu/~sransom/web/Ch6.html)、[NCRA-TIFR, Pulsar Timing Studies](https://www.gmrt.ncra.tifr.res.in/doc/WEBLF/LFRA/node158.html)、[OpenStax Astronomy 2e §23.4](https://openstax.org/books/astronomy-2e/pages/23-4-pulsars-and-the-discovery-of-neutron-stars) | 恒星時、平均波形と時刻決定、灯台モデルを照合。自作4点データの有界誤差問題と密度下限の設問は独自。 |
+| C/D | [Lorimer, Binary and Millisecond Pulsars (2003)](https://link.springer.com/article/10.12942/lrr-2003-5)、上記NCRA | 分散遅延の逆二乗則、時計・地球運動補正。低速近似の光路差導出、合成8時間曲線と独自図。 |
+| E/F | [OpenStax Astronomy 2e §18.2](https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses)、[Weisberg & Huang (2016), Table 2・§4.3](https://ar5iv.labs.arxiv.org/html/1606.02744) | 共通重心と質量制約、近点移動・時計遅延。前半円軌道の教材データと実在離心軌道の推定値を区別。独自SVG・数値計算。 |
+| G/H/I | [Weisberg & Huang (2016), §2, §4.1, §5.1, 式16/17/22/23](https://doi.org/10.3847/0004-637X/829/1/55)、[Peters & Mathews (1963)](https://doi.org/10.1103/PhysRev.131.435) | 平均化したパルス到着時刻、銀河運動補正、離心率依存と公転平均放射。Gは合成残差3点による未使用観測の予測、Hは別経路で放射率、Iは表示値から不確かさを再計算。 |
+| H/J | [物理チャレンジ2019 理論問題 第4問](https://www.jpho.jp/2019/2019-2nd-chal-theory-problems.pdf)（冊子pp.21–23付近、問7〜11の本文）、[LIGO Lab: What is an interferometer?](https://www.ligo.caltech.edu/page/what-is-interferometer)、[2016-02-11発表](https://www.ligo.caltech.edu/news/ligo20160211/) | 入試相当の発展公式の与え方、力学・干渉の誘導を比較。JPhOは等質量ブラックホール、次元解析、反射の繰返しと光の統計。本教材はパルサー時計、質量推定、独立の予測と銀河補正、単一往復の理想化に重点。図・例題の数値・文章・設問配列を流用しない。PDF画像は取得できず本文のみの比較。 |
+
+史実は発見論文と後世の解析を区別し、原論文の表の推定値のみ出典を明示して利用。原論文Table 2の時計効果の単位欄については公表質量・式(17)との整合を優先した注を教材に置く。第三者図版・翻訳文の転載なし（参照リンクのみ、利用許諾取得を主張しない）。設計と比較監査の記録は docs/audits/EP-BINARY-PULSAR.md および EP-BINARY-PULSAR-problem-first.md。作問者とは別文脈で全41小問を解答非参照で試解、同じ引継ぎ担当が後段で教員役を行った。人間の試解・第三者の著作権査読は未実施。

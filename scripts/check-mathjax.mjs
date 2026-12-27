@@ -9,7 +9,7 @@ const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html', 'episode-05.html', 'episode-06.html', 'episode-07.html', 'episode-08.html'];
-const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,4,6,5,5,4,4,6,5,6,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,5,6,5,7,6,5,6,4,6,5,6,5,5],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:Array(11).fill(1)}, 'episode-06.html': {counts:[5,4,5,4,5,5,4,5,6,5,5],figures:Array(11).fill(1)}, 'episode-07.html': {counts:[5,5,5,5,5,4,5,4,5,5,5,5],figures:Array(12).fill(1)}, 'episode-08.html': {counts:[5,5,5,5,5,5,5,5,5,5,5],figures:Array(11).fill(1)}};
+const specs = {'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,6,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,5,6,5,5,5,4,6,5,8,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,5,6,5,7,6,5,6,4,6,5,6,5,5],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:Array(11).fill(1)}, 'episode-06.html': {counts:[5,4,5,4,5,5,4,5,6,5,5],figures:Array(11).fill(1)}, 'episode-07.html': {counts:[5,5,5,5,5,4,5,4,5,5,5,5],figures:Array(12).fill(1)}, 'episode-08.html': {counts:[5,5,5,5,5,5,5,5,5,5,5],figures:Array(11).fill(1)}};
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -79,6 +79,19 @@ try {
       if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
+      if(name==='episode-03.html'){
+        const outline=await page.evaluate(()=>[...document.querySelectorAll('article')].map(a=>({
+          id:a.id,meta:a.querySelector('.meta')?.textContent,
+          toc:document.querySelector('.question-toc a[href="#'+a.id+'"] .toc-meta')?.textContent,
+          count:a.querySelectorAll('.subquestion').length,
+          titles:[...a.querySelectorAll('details.solution h4.step')].map(e=>e.textContent.trim())
+        })));
+        for(const {id,meta,toc,count,titles} of outline){
+          if(meta!==toc||!/(標準|難関|発展)$/.test(meta)||titles.length!==count||
+             titles.some((title,i)=>!title.startsWith('('+(i+1)+') ')))
+            throw Error('Episode 3 outline mismatch at '+id);
+        }
+      }
       const expected=specs[name].counts;
       const verifyUi=await page.evaluate(()=>{
         const articles=[...document.querySelectorAll('article')];

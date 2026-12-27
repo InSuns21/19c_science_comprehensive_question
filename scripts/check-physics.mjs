@@ -779,3 +779,45 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(centreY-chordY,coreRadius,1e-9);
  console.log('PASS: episode 3 string, lunar baseline, density scale, compensation depths and tangent ray.');
 }
+
+// Episode 3: compare measurement uncertainty with the effect being tested.
+{
+ const source=readFileSync(new URL('../episode-03.html',import.meta.url),'utf8');
+ const section=id=>source.split('<article id="'+id+'">')[1].split('</article>')[0];
+ const R=111.2*180/Math.PI;
+ const d=4000/Math.tan(1.209*Math.PI/360);
+ const r=d+Math.sqrt(R**2-4000**2);
+ const angleError=d/r*.01/1.209;
+ close(angleError,.00816,.00001);
+ close(3*angleError,.0245,.0001);
+ assert.ok(3*angleError>1/82);
+ const bias=111.2*648000/(3597*Math.PI)-R;
+ close(bias,5.314,.001);
+ assert.ok(bias<(111.7-110.6)*180/Math.PI);
+ assert.ok(section('G').includes('2.45')&&section('K').includes('5.31'));
+
+ // Read the actual observations, including the near point where the
+ // refracted phase exists but loses the race against the direct wave.
+ const plateau=section('O').split('<caption>台地上のP波の初動</caption>')[1].split('</table>')[0];
+ const rows=Array.from(plateau.matchAll(/<tr><td>([\d.]+)<\/td><td>([\d.]+)<\/td><\/tr>/g),m=>[+m[1],+m[2]]);
+ assert.deepEqual(rows.map(([x])=>x),[240,300,360]);
+ const v=6,w=8,cos=Math.sqrt(1-(v/w)**2),tol=.05;
+ const early=rows.filter(([x,t])=>t+tol<x/v);
+ assert.deepEqual(early.map(([x])=>x),[300,360]);
+ const intercepts=early.map(([x,t])=>t-x/w);
+ for(const c of intercepts)close(c,10.25,1e-9);
+ const c=intercepts[0],depth=c*v/(2*cos),err=tol*v/(2*cos);
+ const critical=2*depth*v/(w*cos),cross=c/(1/v-1/w);
+ close(depth,46.49,.001);close(err,.23,.004);
+ close(critical,105.43,.002);close(cross,246,1e-9);
+ // Independent ray-length calculation for every row.
+ for(const [x,t] of rows){
+  const head=2*depth/(cos*v)+(x-critical)/w;
+  assert.ok(x>=critical);
+  close(Math.min(x/v,head),t,1e-9);
+ }
+ const candidates=[33,...[3200,3300,3400].map(rho=>33+2700*3/(rho-2700))];
+ assert.deepEqual(candidates.filter(h=>Math.abs(h-depth)<=err),[46.5]);
+ for(const result of ['46.49','105.4','246','46.26〜46.72','44.6'])assert.ok(section('O').includes(result),result);
+ console.log('PASS: episode 3 parallax precision, vertical deflection, first arrivals and mountain compensation tests.');
+}

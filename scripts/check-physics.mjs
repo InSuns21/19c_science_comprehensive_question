@@ -1079,6 +1079,19 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const aResidual=obs.slice(1,3).map(([n,t])=>t-obs[0][1]-n*p0);
  close(aResidual[0],.0003,1e-10);close(aResidual[1],-.0001,1e-10);
  assert.ok(aResidual.every(x=>Math.abs(x)<=.0004));
+ // Joint feasibility: pairwise slope bounds and a common intercept, not merely
+ // separate residual bounds against a line with noisy endpoints.
+ const bounds=[];
+ for(let j=1;j<obs.length;j++)for(let i=0;i<j;i++){
+   const dn=obs[j][0]-obs[i][0],dt=obs[j][1]-obs[i][1];
+   bounds.push([(dt-.0004)/dn,(dt+.0004)/dn]);
+ }
+ const lo=Math.max(...bounds.map(x=>x[0])),hi=Math.min(...bounds.map(x=>x[1]));
+ close(lo,.0600000,1e-12);close(hi,.0600001,1e-12);
+ assert.ok(lo<=hi);
+ const witnessP=.06000006,witnessT=.00016;
+ assert.ok(obs.every(([n,t])=>Math.abs(t-witnessT-n*witnessP)<=.0002));
+
  const radius=12000,starMass=1.4*Ms,spin=.06;
  close(2*Math.PI*radius/spin,1256637.0614,.001);
  close(starMass/(4*Math.PI*radius**3/3)/1e17,3.845987,1e-4);
@@ -1125,9 +1138,28 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const [r1,r2,r3]=residuals,v=(r2-2*r1)/2,u=r1-v,ten=10*yr;
  close(u*P/ten,3.050916e-5,1e-9);close(2*v*P/ten**2,-2.401517e-12,1e-15);
  close(3*u+9*v,-37.53,1e-9);close(Math.abs(3*u+9*v-r3),.01,1e-9);
+ // Rounded holdout: evaluate the synthetic generating model at all 3 epochs.
+ const rounded=[1,2,3].map(j=>Number((3e-5*j*ten/P-2.4e-12*(j*ten)**2/(2*P)).toFixed(2)));
+ assert.deepEqual(rounded,residuals);
+ assert.ok(Math.abs(3*u+9*v-r3)<=.035); // 3*.005 + 3*.005 + .005
+
  close(3000000/c,.01000692286,1e-10);
  const a=(G*Ms*M*B*B)**(1/3),energy=-G*Ms**2*m1*m2/(2*a);
  close(a/1e9,1.9491346367,1e-8);close(-2*energy*pd/(3*P)/1e24,-7.76859762,1e-6);
+ // Independent route using SI gravitational mass, mass fraction, and
+ // the orbit-averaged quadrupole luminosity rather than Pdot.
+ const omega=2*Math.PI/P;
+ const gravM=c**3/omega*(w*(1-e*e)/(3*omega))**1.5;
+ const v2=(gravM*omega)**(2/3),gammaScale=e*v2/(omega*c*c);
+ const fraction=(-1+Math.sqrt(1+4*.004307/gammaScale))/2;
+ const siM1=gravM*(1-fraction)/G,siM2=gravM*fraction/G;
+ const siA=(gravM/omega**2)**(1/3),siE=-G*siM1*siM2/(2*siA);
+ const luminosity=32/5*G**4*siM1**2*siM2**2*(siM1+siM2)/(c**5*siA**5)*F;
+ close(luminosity/1e24,7.768203612,1e-6);
+ close(3*P*luminosity/(2*siE),pd,1e-24);
+ // Published solar mass time and rounded SI constants differ at ~3e-5.
+ assert.ok(Math.abs(G*Ms/c**3/T-1)<4e-5);
+
  close(-2.423+.025,-2.398,1e-10);
  close(2.398/2.40263,.998072945,1e-8);
  const sigma=Math.hypot(.001,.004);

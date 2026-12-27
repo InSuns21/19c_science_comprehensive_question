@@ -356,7 +356,7 @@
     "id": "EP-PERPETUAL-MOTION",
     "kind": "episode",
     "title": "永久機関の夢と宴のあとで",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-10.html",
     "dependencies": [
       "EP-HEAT-DIRECTION"
     ],

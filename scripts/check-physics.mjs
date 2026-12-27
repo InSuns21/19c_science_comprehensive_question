@@ -573,6 +573,36 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(.0056/1.25,.00448,1e-12);
  close(772.692*1.355818/(453.59237*5/9),4.15733,1e-5);
  close(400-150,250,1e-12);close(800-500,300,1e-12);
+ // Episode 6 research chain: start from the published raw observations.
+ const html6=readFileSync(new URL('../episode-06.html',import.meta.url),'utf8');
+ const chapter6=id=>html6.split('<article id="'+id+'">')[1].split('</article>')[0];
+ const h6=chapter6('H');
+ const rawRows=[...h6.matchAll(/<tr><td>(羽根車|電気)<\/td><td>(\d+|—)<\/td><td>([\d.]+)<\/td><\/tr>/g)];
+ assert.equal(rawRows.length,4);
+ const degreesPerDivision=(30-20)/(210-10);
+ close(degreesPerDivision,.05,1e-12);
+ const rawDeltas=rawRows.map(m=>+m[3]*degreesPerDivision);
+ [.61,1.22,1.815,1.29].forEach((v,i)=>close(rawDeltas[i],v,1e-12));
+ close(loss/4.2/30/.5,.001190476190476,1e-12);
+ const pressureDifference=b*.0028;
+ close(pressureDifference,.0010248,1e-12);
+ assert.ok(pressureDifference<.01);
+ close(.01/b,.02732240437,1e-10);
+ const measuredPulleyLoss=20*2*1.00*1.20;
+ close(measuredPulleyLoss,48,1e-12);close(300*.100,30,1e-12);
+ assert.ok(chapter6('I').includes('1.00\\,\\mathrm N'));
+ const correctedDt=rawDeltas[1]+.60*degreesPerDivision;
+ close(correctedDt,1.25,1e-12);
+ const jMin=(20*work-measuredPulleyLoss)/(440*(correctedDt+.0056));
+ const jMax=(20*work-measuredPulleyLoss)/(440*(correctedDt-.0056));
+ close(jMin,4.17040748356,1e-10);close(jMax,4.20794249145,1e-10);
+ const balance=[418-100.5*jMax,422-99.5*jMin];
+ close(balance[0],-4.89822039099,1e-10);close(balance[1],7.04445538533,1e-10);
+ assert.ok(balance[0]<0&&balance[1]>0);
+ for(const token of ['0.0500','12.20','24.40','36.30','25.80'])assert.ok(h6.includes(token));
+ for(const token of ['4.1704','4.2079','0.0010'])assert.ok(chapter6('I').includes(token));
+ for(const token of ['-4.90','7.04'])assert.ok(chapter6('K').includes(token));
+ console.log('PASS: episode 6 published raw scale readings, collision detectability, independent pressure sensitivity, corrected work-equivalent bounds and holdout cycle residual.');
  console.log('PASS: heat independent unit, calibration, latent heat, extrapolation, friction, collision, Joule corrections, historical unit conversion and first-law balance.');
 }
 

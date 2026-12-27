@@ -79,7 +79,7 @@ try {
       if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      if(['episode-03.html','episode-04.html'].includes(name)){
+      if(['episode-03.html','episode-04.html','episode-06.html'].includes(name)){
         const outline=await page.evaluate(()=>[...document.querySelectorAll('article')].map(a=>({
           id:a.id,meta:a.querySelector('.meta')?.textContent,
           toc:document.querySelector('.question-toc a[href="#'+a.id+'"] .toc-meta')?.textContent,
@@ -297,7 +297,7 @@ try {
           });
           if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
             throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
-          if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-07.html','episode-08.html'].includes(name)){
+          if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html'].includes(name)){
             const pdf=await page.pdf({format:'A4',printBackground:true});
             if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error(name+' print output incomplete');
             console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');

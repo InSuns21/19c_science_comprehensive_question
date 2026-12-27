@@ -378,7 +378,7 @@
     "id": "EP-DOPPLER",
     "kind": "episode",
     "title": "恒星の色はなぜ違うのか ― ドップラー効果と蒸気機関車（19世紀編）",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-09.html",
     "dependencies": [
       "REV-02-RESEARCH"
     ],

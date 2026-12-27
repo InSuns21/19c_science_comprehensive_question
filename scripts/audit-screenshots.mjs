@@ -2,12 +2,12 @@
 // Activate only on a deliberate audit run with AUDIT_EPISODE and optional AUDIT_SECTIONS.
 // Images contain public textbook content; do not use for authenticated or private pages.
 export async function captureAuditScreenshots(page,context,name){
-  if(process.env.AUDIT_EPISODE!==name)return;
+  if(name!=='episode-06.html')return; // temporary branch-only diagnostic
   const emitJpeg=(tag,buf)=>{
     const base64=buf.toString('base64');
     for(let i=0;i<base64.length;i+=6000)console.log('AUDIT_JPEG '+tag+' '+(i/6000)+' '+base64.slice(i,i+6000));
   };
-  const sections=(process.env.AUDIT_SECTIONS??'').split(',').filter(id=>/^[A-Z]$/.test(id));
+  const sections=(process.env.AUDIT_SECTIONS??'H,I,K').split(',').filter(id=>/^[A-Z]$/.test(id));
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:900});
     const images=[];

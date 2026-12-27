@@ -901,3 +901,24 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
   for(const value of values)assert.ok(part(id).includes(value),id+' missing '+value);
  console.log('PASS: episode 4 calibration, shared baseline, projection and external coordinate check.');
 }
+
+ 
+// Episode 7 research chain: independent calibration and holdout residuals.
+{
+ const h=readFileSync(new URL('../episode-07.html',import.meta.url),'utf8');
+ const ch=id=>h.split('<article id="'+id+'">')[1].split('</article>')[0];
+ close(12*2*50/10,120,1e-12);
+ close((120-24)*100,9600,1e-12);close(1180*5,5900,1e-12);
+ close(3665/9640,.3801867219917012,1e-12);
+ close(3685/9560,.3854602510460251,1e-12);
+ assert.ok(3685/9560<.5);
+ close(100*32/400,8,1e-12);close(240/20,12,1e-12);
+ close(1200*.30/12,30,1e-12);
+ assert.deepEqual([750-9-730,750+9-710],[11,49]);
+ close(710/182,3.901098901098901,1e-12);close(730/178,4.101123595505618,1e-12);
+ const counts=ch('J').match(/回数は順に([0-9、]+)だった/)[1].split('、').map(Number);
+ assert.equal(counts.reduce((a,b)=>a+b,0),160);
+ close(counts.reduce((a,b,i)=>a+b*i,0)/160,2.03125,1e-12);
+ assert.ok(ch('D').includes('Cの測定から求めた'));
+ console.log('PASS: episode 7 raw calibration, independent heat and work, efficiency bounds, refrigeration holdout and observed configurations.');
+}

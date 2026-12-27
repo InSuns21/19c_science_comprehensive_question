@@ -1,6 +1,6 @@
 # EP-DOPPLER 恒星の色はなぜ違うのか ― ドップラー効果と蒸気機関車（19世紀編）
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: ChatGPT-20261227-161813
 着手: 2026-12-27T16:38:43+09:00
 実装ブランチ: implement/ep-doppler-20261227-1638
@@ -30,3 +30,11 @@
 - 史料確認の起点: MacTutor Doppler https://mathshistory.st-andrews.ac.uk/Biographies/Doppler/ 、Fizeau https://mathshistory.st-andrews.ac.uk/Biographies/Fizeau/ 、Physics Today “The fall and rise of the Doppler effect” https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect 、Cambridge The Analysis of Starlight の Doppler effect 章 https://www.cambridge.org/core/books/abs/analysis-of-starlight/doppler-effect/BCD2EEBCA001A0ED590B90213DF81410 （2026-12-26 検索結果確認、原典・本文・引用範囲の精査は実装時）。原論文・鉄道実験・初期分光観測の資料を追加照合し、歴史上の論争・観測値と教材用数値を分離する。
 - 波面、鉄道実験配置、音程比較、分光器、スペクトル線の独自SVGを用意する。資料の図や問題の転載・近似翻案を避ける。鉄道実験は紙上の観測資料とし、線路への立入り・実車での危険な再現を求めない。
 - 公式の代入だけで終えず、音による検証から光への類推、誤った色仮説と正しい波動法則の切り分けを論じさせる。高校生役のブラインド試解、教員役の独立検算、物理検算・MathJax・PC/モバイル図・導線・README・CI・承認・マージはAGENTS.mdに従う。
+
+
+PR: #89（claim #88）
+
+- 第9話 A〜I・36小問・18図、観測・校正・予測と逆推定、光の低速近似、分光校正、恒星温度・伴星推定を実装。
+- 別セッションの問題非参照試解・独立計算と修正後の再計算、資料照合、全18図のPC・390pxの実画面を確認。詳細は `docs/audits/EP-DOPPLER.md`。
+- 修正版CI [52114511809](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/52114511809) 成功、141数式・描画エラー0、36小問、18図、A4印刷・全開全閉・ナビ・計画台帳。完了移動後の最新headもCI成功を確認してマージする。
+- 実際の高校生・教員の試解、Buys Ballot原論文全文、本番公開ページの目視は未実施。史実は確認済みの複数資料の範囲に限定。

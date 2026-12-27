@@ -187,7 +187,7 @@
     "id": "EP-CALC-PREDICT",
     "kind": "episode",
     "title": "観測値から次の位置を予報できるか",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-13.html",
     "dependencies": [
       "EP-CALC-MEASURE"
     ],

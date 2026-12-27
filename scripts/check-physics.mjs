@@ -901,3 +901,33 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
   for(const value of values)assert.ok(part(id).includes(value),id+' missing '+value);
  console.log('PASS: episode 4 calibration, shared baseline, projection and external coordinate check.');
 }
+
+ 
+// Episode 7 research chain: independent calibration and holdout residuals.
+{
+ const h=readFileSync(new URL('../episode-07.html',import.meta.url),'utf8');
+ const ch=id=>h.split('<article id="'+id+'">')[1].split('</article>')[0];
+ const vals=id=>[...ch(id).split('<figure')[0].matchAll(/\\\(([\d.]+)\\,\\mathrm[^)]+\\\)/g)].map(m=>+m[1]);
+ const [u,i,t,dt,ta,tb]=vals('A'),capacity=u*i*t/dt;
+ close(capacity,120,1e-12);close((ta+tb)/2,330,1e-12);
+ close(capacity*(ta-tb)/2,3600,1e-12);
+ const [th,tc,duration,run,stop,cooler,dTc,mass,height]=vals('B');
+ const qh=(run-stop)*duration,qc=cooler*dTc,work=mass*9.80*height;
+ close(qh,9600,1e-12);close(qc,5900,1e-12);
+ close(qh-qc-work,25,1e-12);
+ close((work-10)/(qh+40),.3801867219917012,1e-12);
+ close((work+10)/(qh-40),.3854602510460251,1e-12);
+ assert.ok((work+10)/(qh-40)<1-tc/th);
+ const [T,pressure,volume,heat,rise]=vals('C');
+ close(pressure*volume/T,8,1e-12);close(heat/rise,12,1e-12);
+ const [cold,hot,input,heater,C,seconds,delta,eLeak,ePower]=vals('G');
+ const leak=C*delta/seconds,predicted=input+heater+leak,error=eLeak+2*ePower;
+ close(leak,30,1e-12);close(cold/(hot-cold),9,1e-12);
+ assert.deepEqual([predicted-error-730,predicted+error-710],[11,49]);
+ close(710/182,3.901098901098901,1e-12);close(730/178,4.101123595505618,1e-12);
+ const counts=ch('J').match(/回数は順に([0-9、]+)だった/)[1].split('、').map(Number);
+ assert.equal(counts.reduce((a,b)=>a+b,0),160);
+ close(counts.reduce((a,b,i)=>a+b*i,0)/160,2.03125,1e-12);
+ assert.ok(ch('D').includes('Cの測定から求めた'));
+ console.log('PASS: episode 7 raw calibration, independent heat and work, efficiency bounds, refrigeration holdout and observed configurations.');
+}

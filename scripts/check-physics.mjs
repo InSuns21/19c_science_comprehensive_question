@@ -1195,3 +1195,29 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const i=bounds([...a,...rows('I')].sort((a,b)=>a[0]-b[0]));assert.deepEqual(i,[352.5,407.5]);close((i[0]+i[1])/2,380,1e-12);assert.ok(i[0]-8>=340);assert.ok(b[0]-8<340);
  console.log('PASS: episode 12 observed tables, interval sums, integrals, flow balance, finite differences, optimization and new-measurement guarantee.');
 }
+
+
+// Episode 13: observed tables, analytic and numerical predictions, WLS.
+{
+ const html=readFileSync(new URL('../episode-13.html',import.meta.url),'utf8');
+ const part=id=>html.split('<article id="'+id+'">')[1].split('</section>')[0];
+ const rows=id=>[...part(id).matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td>(?:<td>([^<]+)<\/td>)?<\/tr>/g)].map(m=>[Number(m[1]),Number(m[2]),m[3]]);
+ close((280+20)*15/3600,1.25,1e-12);close(6*15/60,1.5,1e-12);
+ const B=rows('B'),a=B[0][1],b=B[1][1]-a,c=(B[2][1]-2*B[1][1]+a)/2,x=t=>a+(b-c)*t+c*t*t;
+ close(c,-.2,1e-12);B.slice(0,3).forEach(([t,y])=>close(x(t),y,1e-12));B.slice(3).forEach(([t,y])=>{assert.ok(Math.abs(x(t)-y)<=.05);assert.ok(Math.abs(a+b*t-y)>.05);});
+ const C=rows('C'),k=C[0][1]/C[0][0];C.forEach(([v,f])=>close(f/v,k,1e-12));close(k,.2,1e-12);
+ const exact=10*Math.exp(-5*k),vals=[1,.5,.25].map(h=>{let v=10;for(let j=0;j<Math.round(5/h);j++)v-=k*h*v;close(v,10*(1-k*h)**Math.round(5/h),1e-12);return v;});
+ [3.2768,3.486784401,3.584859224].forEach((v,j)=>close(vals[j],v,1e-8));assert.ok(vals[0]<vals[1]&&vals[1]<vals[2]&&vals[2]<3.67&&exact>=3.67&&exact<=3.73);
+ const orbit=h=>{let x=1,y=0,u=0,w=1;for(let i=0;i<Math.round(1/h);i++){const r3=Math.hypot(x,y)**3;[x,y,u,w]=[x+h*u,y+h*w,u-h*x/r3,w-h*y/r3];}return {x,y,u,w,E:(u*u+w*w)/2-1/Math.hypot(x,y),J:x*w-y*u,err:Math.hypot(x-Math.cos(1),y-Math.sin(1))};};
+ const d=orbit(.5),f=orbit(.25);close(d.x,.75,1e-12);close(d.y,1,1e-12);close(d.E,-.095,1e-12);close(d.J,1.47360679775,1e-10);close(d.err,.2628774839768,1e-10);close(f.x,.649515598395,1e-10);close(f.y,.945413069149,1e-10);close(f.err,.150769692451,1e-10);assert.ok(f.err<d.err&&Math.abs(f.E+.5)<Math.abs(d.E+.5)&&Math.abs(f.J-1)<Math.abs(d.J-1));assert.ok(Math.abs(Math.cos(1)-.54)<=.02&&Math.abs(Math.sin(1)-.84)<=.02);
+ const E=rows('E'),slope=(E[3][1]-E[0][1])/4;close(slope,2,1e-12);E.slice(1,3).forEach(([t,z])=>assert.ok(Math.abs(z-(20+slope*t))<=1));close((280+20+5*slope)*15,4650,1e-12);
+ const th=Math.PI/6,rad=100;close(rad*Math.cos(th),50*Math.sqrt(3),1e-12);close(rad*Math.sin(th),50,1e-12);close(rad*(Math.cos(th)**2+Math.sin(th)**2),rad,1e-12);
+ for(const dr of [-.2,.2])for(const dt of [-.001,.001])assert.ok(Math.hypot((rad+dr)*Math.cos(th+dt)-rad*Math.cos(th),(rad+dr)*Math.sin(th+dt)-rad*Math.sin(th))<=.3);
+ close(Math.hypot(.2,.1),Math.sqrt(.05),1e-12);
+ const G=rows('G').map(([t,y,s])=>[t,y,Number(s)]);
+ const fit=weighted=>{const w=G.map(p=>weighted?1/p[2]**2:1),S=w.reduce((a,b)=>a+b,0),meanT=G.reduce((a,p,i)=>a+w[i]*p[0],0)/S,meanY=G.reduce((a,p,i)=>a+w[i]*p[1],0)/S;const beta=G.reduce((a,p,i)=>a+w[i]*(p[0]-meanT)*(p[1]-meanY),0)/G.reduce((a,p,i)=>a+w[i]*(p[0]-meanT)**2,0);return [meanY-beta*meanT,beta];};
+ const [aa,bb]=fit(false),[aw,bw]=fit(true);close(aa,32/35,1e-12);close(bb,169/70,1e-12);close(aw,121/145,1e-12);close(bw,352/145,1e-12);close(aa+4*bb,74/7,1e-12);close(aw+4*bw,1529/145,1e-12);
+ const score=(a,b)=>G.reduce((z,[t,y,s])=>z+(y-a-b*t)**2/s**2,0);assert.ok(score(aw,bw)<score(aa,bb));assert.ok(Math.abs(aa+4*bb-10.55)<=.04&&Math.abs(aw+4*bw-10.55)<=.04);
+ const V=n=>4/n+1/(10-n);close(V(20/3),.9,1e-12);close(V(7),19/21,1e-12);close(V(6),11/12,1e-12);assert.equal(Array.from({length:9},(_,i)=>i+1).sort((a,b)=>V(a)-V(b))[0],7);
+ console.log('PASS: episode 13 clock sign, holdout positions, Euler and exact solution, orbit invariants, polar uncertainty, weighted fit, integer design.');
+}

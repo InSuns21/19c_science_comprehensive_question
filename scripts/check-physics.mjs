@@ -782,7 +782,7 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
 
 // Episode 3: compare measurement uncertainty with the effect being tested.
 {
- const source=readFileSync('episode-03.html','utf8');
+ const source=readFileSync(new URL('../episode-03.html',import.meta.url),'utf8');
  const section=id=>source.split('<article id="'+id+'">')[1].split('</article>')[0];
  const R=111.2*180/Math.PI;
  const d=4000/Math.tan(1.209*Math.PI/360);

@@ -79,7 +79,7 @@ try {
       if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      if(name==='episode-03.html'){
+      if(['episode-03.html','episode-06.html'].includes(name)){
         const outline=await page.evaluate(()=>[...document.querySelectorAll('article')].map(a=>({
           id:a.id,meta:a.querySelector('.meta')?.textContent,
           toc:document.querySelector('.question-toc a[href="#'+a.id+'"] .toc-meta')?.textContent,
@@ -89,7 +89,7 @@ try {
         for(const {id,meta,toc,count,titles} of outline){
           if(meta!==toc||!/(標準|難関|発展)$/.test(meta)||titles.length!==count||
              titles.some((title,i)=>!title.startsWith('('+(i+1)+') ')))
-            throw Error('Episode 3 outline mismatch at '+id);
+            throw Error(name+' outline mismatch at '+id);
         }
       }
       const expected=specs[name].counts;

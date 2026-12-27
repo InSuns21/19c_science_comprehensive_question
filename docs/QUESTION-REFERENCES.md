@@ -95,3 +95,7 @@ Fは万有引力・仕事・位置エネルギーから単位質量当たりの�
 | H/J | [物理チャレンジ2019 理論問題 第4問](https://www.jpho.jp/2019/2019-2nd-chal-theory-problems.pdf)（冊子pp.21–23付近、問7〜11の本文）、[LIGO Lab: What is an interferometer?](https://www.ligo.caltech.edu/page/what-is-interferometer)、[2016-02-11発表](https://www.ligo.caltech.edu/news/ligo20160211/) | 入試相当の発展公式の与え方、力学・干渉の誘導を比較。JPhOは等質量ブラックホール、次元解析、反射の繰返しと光の統計。本教材はパルサー時計、質量推定、独立の予測と銀河補正、単一往復の理想化に重点。図・例題の数値・文章・設問配列を流用しない。PDF画像は取得できず本文のみの比較。 |
 
 史実は発見論文と後世の解析を区別し、原論文の表の推定値のみ出典を明示して利用。原論文Table 2の時計効果の単位欄については公表質量・式(17)との整合を優先した注を教材に置く。第三者図版・翻訳文の転載なし（参照リンクのみ、利用許諾取得を主張しない）。設計と比較監査の記録は docs/audits/EP-BINARY-PULSAR.md および EP-BINARY-PULSAR-problem-first.md。作問者とは別文脈で全41小問を解答非参照で試解、同じ引継ぎ担当が後段で教員役を行った。人間の試解・第三者の著作権査読は未実施。
+
+## 第12話 曲がった境界を持つ土地と容器を測るには（2026-12-28）
+
+A〜D/Gの理論参照: [OpenStax Calculus Volume 1 §5.2](https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral)、[§5.3](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus)、[§6.2](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)。E/F/Hは§5.4、§4.7、§6.5の公開本文・検索結果を確認。MIT 18.01 Fall 2006 Practice Final の問6・8・9・10（問題PDF 2〜3頁、解答PDF 2頁）と、MIT 18.013A §25.1の台形近似を比較。放物線内の長方形、回転体、三角関数の台形則等の例題は転載せず、水平横断測量、異なる測器による収支検証と誤差込みの保証を連鎖させる。数学史はMacTutor The rise of calculus と The Method 序文の英訳を参照。合成データ・文章・SVGは独自作成。歴史的記法と現代の極限・証明は区別する。出典照合は独立の著作権査読を意味しない。問題先行試解は作問者自身が実施（独立ブラインド試解ではない）。

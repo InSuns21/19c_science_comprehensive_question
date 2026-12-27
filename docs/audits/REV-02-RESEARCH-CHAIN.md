@@ -56,4 +56,7 @@
 
 ## 検証記録
 
-作業ブランチ上で新規数値回帰ブロックを実行し成功。全体CI・実描画・公開確認の結果は後続の記録で確定する。
+- 新規数値回帰ブロック、全体CI [52075252793](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/52075252793)、[52075347817](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/52075347817)、診断CI [52075541279](https://github.com/InSuns21/19c_science_comprehensive_question/actions/runs/52075541279) は成功。
+- 診断CIの実描画で35図（1280px・390px）、G/Jの問題とモバイル解答を目視。Gの比較表は収まり、Jの追加段落は読める。G(5)の既存の係数式が390pxで横スクロールを要したため、二倍角と三係数を独立表示へ変更。J(3)(5)の数式と句読点、M(5)の電場の定義も修正した。修正後の全体CIをマージ条件とする。実紙印刷、実機・人間の試解は未実施。
+- 第1話との目次・本文・小問見出し整合チェックを第2話にも恒久適用する。診断の一時設定は元に戻す。
+- 公開版はマージ後に確認する。

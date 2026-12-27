@@ -79,7 +79,7 @@ try {
       if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      if(['episode-03.html','episode-04.html','episode-06.html','episode-07.html'].includes(name)){
+      if(['episode-02.html','episode-03.html','episode-04.html','episode-06.html','episode-07.html'].includes(name)){
         const outline=await page.evaluate(()=>[...document.querySelectorAll('article')].map(a=>({
           id:a.id,meta:a.querySelector('.meta')?.textContent,
           toc:document.querySelector('.question-toc a[href="#'+a.id+'"] .toc-meta')?.textContent,
@@ -269,8 +269,7 @@ try {
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
-      process.env.AUDIT_EPISODE='episode-02.html';
-      process.env.AUDIT_SECTIONS='G,J';
+      process.env.AUDIT_EPISODE='episode-03.html';
       await captureAuditScreenshots(page,context,name);
       if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html'].includes(name)){
         await page.setViewportSize({width:390,height:844});

@@ -177,7 +177,7 @@
     "id": "EP-CALC-MEASURE",
     "kind": "episode",
     "title": "曲がった境界を持つ土地と容器を測るには",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-12.html",
     "dependencies": [
       "DESIGN-CALCULUS"
     ],

@@ -832,18 +832,32 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const cold=Math.sqrt(1000**2-2**2);
  close(1000*(y(base,4.5)-y(base,0)),21.82,.01);
  close(1000*(y(cold,4.5)-y(base,0)),-38.18,.01);
- const weighted=(1000.10+1000.14+4*1000.13)/6;
+ // Check that the three pairs of sides in E cover all eight regions.
+ const signs=Array.from(part('E').matchAll(/<td>([＋−]{3})<\/td>/g),m=>m[1]);
+ assert.equal(new Set(signs).size,8);
+ assert.equal(signs.length,8);
+ for(let i=0;i<8;i+=2){
+  assert.equal(signs[i].split('−').length,i===0?1:2);
+  assert.equal(signs[i+1],signs[i].replace(/[＋−]/g,c=>c==='＋'?'−':'＋'));
+ }
+ const baseline=Array.from(part('I').split('観測値は')[1].split('。')[0].matchAll(/1000\.\d+/g),m=>Number(m[0]));
+ assert.deepEqual(baseline,[1000.10,1000.14,1000.13]);
+ const weighted=(baseline[0]+baseline[1]+4*baseline[2])/6;
  close((weighted-base)*500,4.33,.01);
  const sd=Math.hypot(.020,.020,4*.010)/12;
  close(sd,.00408,.00001);
  // Reconstruct p,q from the three observations via the two normal equations.
- const [a,b,d]=[8.25,20.62,26.40].map((v,i)=>Math.round(v*arc*(i===2?1250:1000.13)*100)/100);
+ const angles=Array.from(part('K').matchAll(/<td>\+([\d.]+)″<\/td>/g),m=>Number(m[1]));
+ assert.deepEqual(angles,[8.25,20.62,26.40]);
+ const [a,b,d]=angles.map((v,i)=>Math.round(v*arc*(i===2?1250:1000.13)*100)/100);
  const u=-a+b+d,v=a+b+2*d;
  const p=(6*u-2*v)/14,q=(3*v-2*u)/14;
  const x=Number(weighted.toFixed(2))/2+p;
  close(x,500.09357143,1e-8);
  close((q-p-a)**2+(p+q-b)**2+(p+2*q-d)**2,1/35000,1e-12);
- const phi=35.005*Math.PI/180,phi0=35*Math.PI/180;
+ const latitude=Number(part('O').match(/北緯([\d.]+)°に固定/)?.[1]);
+ close(latitude,35.005,1e-10);
+ const phi=latitude*Math.PI/180,phi0=35*Math.PI/180;
  const scale=Math.cos(phi0)/Math.cos(phi);
  const longitude=x/(6371000*Math.cos(phi));
  const X=6371000*Math.cos(phi0)*longitude;

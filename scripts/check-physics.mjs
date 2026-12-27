@@ -1170,3 +1170,28 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(4*Math.PI*4e-18/1064e-9/1e-11,4.7241995,1e-7);
  console.log('PASS: episode 11 endpoint error and holdout, density, projected orbit, mass constraints and plot, decay, uncertainty and interferometer.');
 }
+
+
+// Episode 12: check displayed data and independent numerical integrals.
+{
+ const html=readFileSync(new URL('../episode-12.html',import.meta.url),'utf8');
+ const part=id=>html.split('<article id="'+id+'">')[1].split('</section>')[0];
+ const rows=id=>[...part(id).matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map(m=>[Number(m[1]),Number(m[2].replace('−','-'))]);
+ const bounds=r=>[r.slice(0,-1).reduce((s,[x,w],i)=>s+(r[i+1][0]-x)*w,0),r.slice(1).reduce((s,[x,w],i)=>s+(x-r[i][0])*w,0)];
+ const a=rows('A'), b=bounds(a);assert.deepEqual(b,[320,430]);close((b[0]+b[1])/2,375,1e-12);
+ assert.deepEqual([b[0]-8,b[1]+8],[312,438]);assert.ok(220/109+8>10);close(220/110+8,10,1e-12);
+ const r=rows('C').map(([h,w])=>[h,w*2]), A=h=>2+.6*h+.1*h*h;assert.equal(r.length,4);r.forEach(([h,w])=>close(A(h),w,1e-12));
+ const coarse=bounds(r),fine=bounds(Array.from({length:7},(_,i)=>[i/2,A(i/2)]));close(coarse[0],8.3,1e-12);close(coarse[1],11,1e-12);close(fine[0],8.9375,1e-12);close(fine[1],10.2875,1e-12);
+ const V=h=>2*h+.3*h*h+h*h*h/30,simpson=(f,l,u)=>(u-l)*(f(l)+4*f((l+u)/2)+f(u))/6;
+ close(simpson(A,0,3),V(3),1e-12);close(V(3),9.6,1e-12);close(V(1.52)-V(1.5),.0626802666667,1e-12);
+ const flow=rows('E'),q=t=>.15+.02*t;assert.equal(flow.length,3);flow.forEach(([t,v])=>close(q(t),v,1e-12));
+ close(simpson(q,0,10),2.5,1e-12);close(V(1.74)-V(1),2.2305474666667,1e-12);
+ const vlo=V(1.73)-V(1.01),vhi=V(1.75)-V(.99);close(vlo,2.1700872,1e-12);close(vhi,2.2910225333333,1e-12);assert.ok(2.48>vhi);
+ close(2.48-vhi,.1889774666667,1e-12);close(2.52-vlo,.3499128,1e-12);close(.35/A(1.74),.10457875677,1e-10);
+ const v=t=>2-t,x=t=>2*t-t*t/2;rows('F').forEach(([t,z])=>close(v(t),z,1e-12));close(x(4)-x(0),0,1e-12);close(simpson(v,0,2)-simpson(v,2,4),4,1e-12);close(x(3),1.5,1e-12);
+ close((x(1.7)-x(1.5))/.2,.4,1e-12);close((x(1.7)-x(1.3))/.4,.5,1e-12);
+ for(const n of [1,2,6,110]){const [l,u]=bounds(Array.from({length:n+1},(_,i)=>[3*i/n,A(3*i/n)]));close(l,9.6-4.05/n+.45/n**2,1e-10);close(u-l,8.1/n,1e-10);assert.ok(l<=9.6&&u>=9.6);}
+ close(5*(20-10),50,1e-12);close(6*(20-12),48,1e-12);close(9800*simpson(h=>(3.5-h)*A(h),1,2),60678.3333333333,1e-8);close(2.5/.35,50/7,1e-12);
+ const i=bounds([...a,...rows('I')].sort((a,b)=>a[0]-b[0]));assert.deepEqual(i,[352.5,407.5]);close((i[0]+i[1])/2,380,1e-12);assert.ok(i[0]-8>=340);assert.ok(b[0]-8<340);
+ console.log('PASS: episode 12 observed tables, interval sums, integrals, flow balance, finite differences, optimization and new-measurement guarantee.');
+}

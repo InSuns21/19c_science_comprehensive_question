@@ -980,11 +980,15 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
 {
  const h=readFileSync(new URL('../episode-09.html',import.meta.url),'utf8');
  const part=id=>h.split('<article id="'+id+'">')[1].split('</section>')[0];
- const v=340/1.000,f=220/.500,u=200/10;
+ const get=(id,re)=>{const m=part(id).match(re);assert.ok(m,id+' observation extraction '+re);return Number(m[1]);};
+ const distance=get('B',/距離 \\\(([\d.]+)\\,\\mathrm m/),dt=get('B',/両方向とも \\\(([\d.]+)\\pm/);
+ const cycles=get('B',/に(\d+)周期/),clock=get('B',/時間 \\\(([\d.]+)\\,\\mathrm s/);
+ const baseline=get('D',/間隔を \\\(([\d.]+)\\pm/),travel=get('D',/通過間隔は \\\(([\d.]+)\\pm/);
+ const v=distance/dt,f=cycles/clock,u=baseline/travel;
  for(const [id,tokens] of Object.entries({B:['340.0','1.000','0.500','220周期','0.386'],D:['200.0','10.00','467','416'],G:['499.80','500.20','96.0','104.0','102.0','599.80','600.20','196.0','204.0','202.4'],H:['480 nm','720 nm']}))for(const token of tokens)assert.ok(part(id).includes(token),id+' missing '+token);
  close(v,340,1e-12);close(f,440,1e-12);close(u,20,1e-12);close(v/f,2*.386,.001);
  close(f*v/(v-u),467.5,1e-10);close(f*v/(v+u),415.55555556,1e-8);
- const a=467,b=416;
+ const a=get('E',/接近時を \\\(([\d.]+)\\pm/),b=get('E',/遠ざかる時を \\\(([\d.]+)\\pm/);
  close(2*a*b/(a+b),440.02718006795,1e-9);close(v*(a-b)/(a+b),19.6375990939977,1e-9);
  assert.ok(339*(465-418)/(465+418)<200/10);assert.ok(341*(469-414)/(469+414)>200/10);
  const calc=(lo,hi,m0,m1,reading,rest)=>((lo+(hi-lo)*(reading-m0)/(m1-m0))-rest)/rest*300000;

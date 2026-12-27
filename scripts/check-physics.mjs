@@ -821,3 +821,39 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  for(const result of ['46.49','105.4','246','46.26〜46.72','44.6'])assert.ok(section('O').includes(result),result);
  console.log('PASS: episode 3 parallax precision, vertical deflection, first arrivals and mountain compensation tests.');
 }
+
+// Episode 4: repeat the same sighting, adjust the baseline, and check
+// the projected easting against a held-out observation.
+{
+ const html=readFileSync(new URL('../episode-04.html',import.meta.url),'utf8');
+ const part=id=>html.split('<article id="'+id+'">')[1].split('</article>')[0];
+ const arc=Math.PI/648000,base=Math.sqrt(1000.120**2-2**2);
+ const y=(L,delta)=>L/2*Math.tan(Math.PI/4+delta*arc);
+ const cold=Math.sqrt(1000**2-2**2);
+ close(1000*(y(base,4.5)-y(base,0)),21.82,.01);
+ close(1000*(y(cold,4.5)-y(base,0)),-38.18,.01);
+ const weighted=(1000.10+1000.14+4*1000.13)/6;
+ close((weighted-base)*500,4.33,.01);
+ const sd=Math.hypot(.020,.020,4*.010)/12;
+ close(sd,.00408,.00001);
+ // Reconstruct p,q from the three observations via the two normal equations.
+ const [a,b,d]=[8.25,20.62,26.40].map((v,i)=>Math.round(v*arc*(i===2?1250:1000.13)*100)/100);
+ const u=-a+b+d,v=a+b+2*d;
+ const p=(6*u-2*v)/14,q=(3*v-2*u)/14;
+ const x=Number(weighted.toFixed(2))/2+p;
+ close(x,500.09357143,1e-8);
+ close((q-p-a)**2+(p+q-b)**2+(p+2*q-d)**2,1/35000,1e-12);
+ const phi=35.005*Math.PI/180,phi0=35*Math.PI/180;
+ const scale=Math.cos(phi0)/Math.cos(phi);
+ const longitude=x/(6371000*Math.cos(phi));
+ const X=6371000*Math.cos(phi0)*longitude;
+ close(X,scale*x,1e-10);close(1000*(X-x),30.56,.01);
+ const se=.020*Math.hypot(-8,4,2)/14;
+ const Z=Number(part('P').match(/標識の東座標として[^0-9]+(500\.\d+)/)?.[1]);
+ close((Z-x)/Math.hypot(.010,se),2.21,.005);
+ close((Z-X)/Math.hypot(.010,scale*se),.36,.005);
+ close((Z+.080)-(X+.080),Z-X,1e-12);
+ for(const [id,values] of Object.entries({D:['21.8','38 mm'],I:['4.33','4.08'],O:['500.12413','30.56'],P:['2.21','0.36']}))
+  for(const value of values)assert.ok(part(id).includes(value),id+' missing '+value);
+ console.log('PASS: episode 4 calibration, shared baseline, projection and external coordinate check.');
+}

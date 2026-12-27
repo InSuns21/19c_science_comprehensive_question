@@ -1012,3 +1012,28 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((Math.max(...vel)-Math.min(...vel))/2*1000*(rows.at(-1)[0]-rows[0][0])*86400/(2*Math.PI),8250592249.883855,.01);
  console.log('PASS: episode 9 sound calibration, moving source, pitch inversion, spectral scale, temperature and corrected orbit.');
 }
+
+ 
+// Episode 10: energy-balance calculations for the synthetic observations.
+{
+ const h=readFileSync(new URL('../episode-10.html',import.meta.url),'utf8');
+ const part=id=>h.split('<article id="'+id+'">')[1].split('</section>')[0];
+ for(const [id,tokens] of Object.entries({A:['0.500','15.0','1.20'],B:['0.400','0.200'],C:['12.0','2.50','3.00','5.00'],D:['20.0','10.0','90','0.20'],E:['0.800','18.0'],F:['300','600'],G:['1000','800','400'],H:['1200','400','280','320','220'],I:['117.6','32.0','5.0']}))
+   for(const token of tokens)assert.ok(part(id).includes(token),id+' missing '+token);
+ const g=9.8,m=.5,r=.4,s=.2,lift=m*g*1.2;
+ const n=(x,y)=>close(x,y,1e-9);
+ n(lift,5.88);n(lift/15,.392);n(20*lift,117.6);
+ n(m*g*r,1.96);n(-m*g*s,-.98);
+ const heights=[r,-r,-s,s,r],work=heights.slice(1).map((y,i)=>m*g*(heights[i]-y));
+ [3.92,-.98,-1.96,-.98].forEach((v,i)=>n(work[i],v));n(work.reduce((a,b)=>a+b,0),0);
+ const hydraulic=12/30*g*2.5,turbine=2.5*g*2/10,pump=3*g*5/10;
+ n(hydraulic,9.8);n(turbine,4.9);n(pump,14.7);n(turbine/hydraulic,.5);n(hydraulic/pump,2/3);n(pump-turbine,9.8);
+ const k=w=>2*.5*m*(r*w)**2,qlo=88*.18,qhi=92*.22;
+ n(k(20),32);n(k(10),8);n(qlo,15.84);n(qhi,20.24);n(qlo+lift-.1,21.62);n(qhi+lift+.1,26.22);
+ assert.ok(qlo+lift-.1<=k(20)-k(10)&&k(20)-k(10)<=qhi+lift+.1);
+ const wnet=3*g*.8-lift;n(wnet,17.64);n(wnet-90*.2,-.36);
+ n(600-600,0);n(-600/300,-2);n(400/1000,1-300/500);n(400/800,.5);n(1000-800,200);n(400-600,-200);
+ n(400/1200,1/3);n(390/1220,.319672131147541);n(410/1180,.347457627118644);n(1200*.4,480);n(1200-480,720);n(1200-400,800);
+ n((220+100)/100,3.2);n(320/(320-280),8);n(117.6-2-(32+5+1),77.6);
+ console.log('PASS: episode 10 energy, cycle, uncertainty, efficiency and COP.');
+}

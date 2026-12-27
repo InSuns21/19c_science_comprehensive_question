@@ -269,20 +269,7 @@ try {
         await page.setViewportSize({width:1280,height:900});
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
-      if(name==='episode-04.html'){
-        for(const width of [1280,390]){
-          await page.setViewportSize({width,height:900});
-          for(const [id,sel] of [['intro','.episode-intro'],['regions','#E details table'],['angles','#K .problem table'],['check','#P details h4.step:nth-last-of-type(2)']]){
-            const item=page.locator(sel);
-            await item.scrollIntoViewIfNeeded();
-            const clip=await item.boundingBox();
-            if(id==='check')clip.height=490;
-            const b=(await page.screenshot({clip,type:'jpeg',quality:65})).toString('base64');
-            for(let i=0;i<b.length;i+=6000)console.log('AUDIT_JPEG '+id+'-'+width+' '+(i/6000)+' '+b.slice(i,i+6000));
-          }
-        }
-        await page.setViewportSize({width:1280,height:900});
-      }
+      process.env.AUDIT_EPISODE='episode-03.html';
       await captureAuditScreenshots(page,context,name);
       if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html'].includes(name)){
         await page.setViewportSize({width:390,height:844});

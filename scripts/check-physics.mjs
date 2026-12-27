@@ -148,6 +148,50 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
 }
 
 
+
+// Episode 2 research-chain revision: derive results from published calibration data.
+{
+ const html=readFileSync(new URL('../episode-02.html',import.meta.url),'utf8');
+ const part=id=>{const s=html.match(new RegExp('<article id="'+id+'">([\\s\\S]*?)</article>'))?.[1];assert.ok(s,id);return s.split('<details class="solution">')[0];};
+ const val=(id,re)=>{const m=part(id).match(re);assert.ok(m,id+': '+re);return Number(m[1]);};
+ const arc=val('A',/([0-9.]+)\\ \\mathrm\{km\}\\\) と測った/);
+ const lat=val('A',/緯度差を([0-9.]+)°とする/);
+ const b=2*arc*180/Math.PI*Math.sin(lat*Math.PI/360);
+ close(b,6001.907,0.002);
+ const f=val('C',/の間に([0-9.]+)回転した/)/val('C',/測った \\\(([0-9.]+)\\ \\mathrm\{s\}\\\)/);
+ close(f,13,1e-10);
+ const d=val('E',/標準尺の \\\(([0-9.]+)\\ \\mathrm\{mm\}\\\)/)*val('E',/は([0-9.]+)目盛だった/)/val('E',/が([0-9.]+)目盛に対応/);
+ close(d,.3,1e-10);
+ const table=part('G').match(/<table id="g-magnetic-rotation">([\s\S]*?)<\/table>/)[1];
+ const readings=[...table.matchAll(/<tr><th scope="row">[^<]+<\/th>((?:<td>[0-9.]+<\/td>){4})<\/tr>/g)].map(m=>[...m[1].matchAll(/<td>([0-9.]+)<\/td>/g)].map(n=>+n[1]));
+ assert.equal(readings.length,3);
+ const theta=readings.map(([i0,i45,i90,i135])=>Math.atan2(i45-i135,i0-i90)*90/Math.PI);
+ close(theta[0],0,1e-10);close(theta[1],10,.03);close(theta[2],-10,.03);close(theta[1]-theta[2],20,.06);
+ const lever=val('I',/軸から \\\(([0-9.]+)\\ \\mathrm m\\\)/);
+ const shift=val('I',/接線方向に \\\(([0-9.]+)\\ \\mathrm\{\\mu m\}\\\)/)*1e-6;
+ const image=val('I',/像は \\\(([0-9.]+)\\ \\mathrm\{mm\}\\\)/)*1e-3;
+ const L=image/(2*shift/lever);
+ close(L,10,1e-10);
+ const Q=val('J',/銀が \\\(([0-9.]+)\\ \\mathrm\{mg\}\\\)/)/val('J',/析出質量を約 \\\(([0-9.]+)\\ \\mathrm\{mg\}\\\)/);
+ const i=Q/val('J',/基準電流を \\\(([0-9.]+)\\ \\mathrm\{s\}\\\)/);
+ const v=val('J',/と \\\(([0-9.]+)\\times10\^3\\ \\mathrm J\\\)/)*1000/Q;
+ const ic=i*val('J',/基準電流の \\\(([0-9.]+)\\times10\^\{-8\}\\\)/)*1e-8;
+ const vc=v*val('J',/基準電圧の([0-9.]+)倍/);
+ close(ic,.177e-6,1e-15);close(vc,100,1e-10);
+ const eps=ic/vc*.001/.2,mu=1.255e-6;
+ close(eps,8.85e-12,1e-21);
+ const speed=1/Math.sqrt(eps*mu);close(speed,300058892.337,.01);
+ const optical=4*8000*720*f;
+ assert.ok(Math.abs(speed/optical-1)<.009);
+ for(const a of [.01,.5,3,100])close(1/Math.sqrt((a*a*eps)*(mu/(a*a))),speed,1e-6);
+ assert.equal((html.match(/class="toc-meta"/g)||[]).length,17);
+ for(const id of 'ABCDEFGHIJKLMNOPQ'){
+  const m=part(id).match(/<div class="meta">([^<]+)<\/div>/);assert.ok(m,id);
+  assert.ok(html.includes('<span class="toc-meta">'+m[1]+'</span>'),id);
+ }
+ console.log('PASS: episode 2 measured scales, magneto-optical reversal, independent electrical prediction and unit rescaling.');
+}
+
 // Episode 3: Earth size, gravity, independent laboratory G, and interior models.
 {
  const R=111200/(Math.PI/180), volume=4*Math.PI*R**3/3;

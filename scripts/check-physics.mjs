@@ -1063,3 +1063,28 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.ok(fig('H-2').includes('d="M230 75L230 110" class="diagram-blue"'));
  console.log('PASS: episode 10 energy, cycle, uncertainty, efficiency and COP.');
 }
+
+// Episode 11: independent numerical regression for timing and orbital inference.
+{
+ const h=readFileSync(new URL('../episode-11.html',import.meta.url),'utf8');
+ for(const token of ['180.0003','28800','0.322997448918','0.6171340','4.226585','0.004307','2.341776','2.40263']) assert.ok(h.includes(token),'episode 11 missing '+token);
+ const c=299792458,G=6.67430e-11,Ms=1.98847e30,T=4.92549e-6,yr=31557600;
+ close(180.0003/3000,.0600001,1e-12);
+ close(2*Math.PI*2*c/28800,130809.1366,.01);
+ close(8/(T*(28800/(2*Math.PI))**2),.07730637,1e-7);
+ const P=.322997448918*86400,B=P/(2*Math.PI),e=.6171340,w=4.226585*Math.PI/180/yr;
+ const M=(w*(1-e*e)*B**(5/3)/(3*T**(2/3)))**1.5;
+ const K=.004307*M**(4/3)/(T**(2/3)*e*B**(1/3));
+ const m2=(-M+Math.sqrt(M*M+4*K))/2,m1=M-m2;
+ close(M,2.82836,1e-5);close(m1,1.43786,1e-5);close(m2,1.39050,1e-5);
+ const f=2.341776**3/(T*B*B),s=(f*M*M/m2**3)**(1/3);
+ close(f,.132166,1e-6);close(s,.732645,1e-5);
+ const F=(1+73*e*e/24+37*e**4/96)/(1-e*e)**3.5;
+ const pd=-192*Math.PI/5*(T/B)**(5/3)*m1*m2/M**(1/3)*F;
+ close(pd/1e-12,-2.40263,1e-5);
+ close(-2.4e-12*(10*yr)**2/(2*P),-4.28229,1e-5);
+ close(-2.423+.025,-2.398,1e-10);
+ close(2.398/2.40263,.998072945,1e-8);
+ close(4*Math.PI*4e-18/1064e-9/1e-11,4.7241995,1e-7);
+ console.log('PASS: episode 11 pulse timing, projected orbit, mass constraints, decay and interferometer.');
+}

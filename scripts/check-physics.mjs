@@ -1012,3 +1012,54 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((Math.max(...vel)-Math.min(...vel))/2*1000*(rows.at(-1)[0]-rows[0][0])*86400/(2*Math.PI),8250592249.883855,.01);
  console.log('PASS: episode 9 sound calibration, moving source, pitch inversion, spectral scale, temperature and corrected orbit.');
 }
+
+ 
+// Episode 10: energy-balance calculations for the synthetic observations.
+{
+ const h=readFileSync(new URL('../episode-10.html',import.meta.url),'utf8');
+ const part=id=>h.split('<article id="'+id+'">')[1].split('</section>')[0];
+ for(const [id,tokens] of Object.entries({A:['0.500','15.0','1.20'],B:['0.400','0.200'],C:['12.0','2.50','3.00','5.00'],D:['20.0','10.0','6.00','0.500','60.0','2.00','0.20'],E:['0.800','18.0'],F:['300','600'],G:['1000','800','400'],H:['1200','400','280','320','220'],I:['117.6','32.0','5.0']}))
+   for(const token of tokens)assert.ok(part(id).includes(token),id+' missing '+token);
+ const g=9.8,m=.5,r=.4,s=.2,lift=m*g*1.2;
+ const n=(x,y)=>close(x,y,1e-9);
+ n(lift,5.88);n(lift/15,.392);n(20*lift,117.6);
+ n(m*g*r,1.96);n(-m*g*s,-.98);
+ const heights=[r,-r,-s,s,r],work=heights.slice(1).map((y,i)=>m*g*(heights[i]-y));
+ [3.92,-.98,-1.96,-.98].forEach((v,i)=>n(work[i],v));n(work.reduce((a,b)=>a+b,0),0);
+ const hydraulic=12/30*g*2.5,turbine=2.5*g*2/10,pump=3*g*5/10;
+ n(hydraulic,9.8);n(turbine,4.9);n(pump,14.7);n(turbine/hydraulic,.5);n(hydraulic/pump,2/3);n(pump-turbine,9.8);
+ const k=w=>2*.5*m*(r*w)**2;
+ const calibration=6*.5*60/2,calibrationLimit=2,temperature=.20,temperatureLimit=.02;
+ n(calibration,90);n(calibration*temperature,18);
+ const qlo=(calibration-calibrationLimit)*(temperature-temperatureLimit),qhi=(calibration+calibrationLimit)*(temperature+temperatureLimit);
+ n(k(20),32);n(k(10),8);n(qlo,15.84);n(qhi,20.24);n(qlo+lift-.1,21.62);n(qhi+lift+.1,26.22);
+ assert.ok(qlo+lift-.1<=k(20)-k(10)&&k(20)-k(10)<=qhi+lift+.1);
+ const wnet=3*g*.8-lift;n(wnet,17.64);n(wnet-calibration*temperature,-.36);assert.ok(qlo<=wnet&&wnet<=qhi);
+ n(600-600,0);n(-600/300,-2);n(400/1000,1-300/500);n(400/800,.5);n(1000-800,200);n(400-600,-200);
+ n(400/1200,1/3);n(390/1220,.319672131147541);n(410/1180,.347457627118644);n(1200*.4,480);n(1200-480,720);n(1200-400,800);
+ n((220+100)/100,3.2);n(320/(320-280),8);n(320/320-220/280,3/14);
+ for(const qc of [0,50,100,200,220,700]) {
+   // A 100-J work input with Qc≤700 J is consistent with nondecreasing entropy.
+   const qh=qc+100;
+   assert.ok(qh/320-qc/280>=-1e-12);
+   assert.ok(qh/100<=8);
+ }
+ assert.ok(801/320-701/280<0);
+ n(117.6-2-(32+5+1),77.6);
+ // Geometry/encoding regression: complete closed trajectory, independent test panels,
+ // physical direction and meaning of heat/work arrows.
+ const fig=id=>h.match(new RegExp('<svg[^>]*aria-label="図'+id+'　[^"]*"[^>]*>[\\s\\S]*?</svg>'))?.[0];
+ for(const [id,paths] of Object.entries({
+   'B-1':['M230 35A90 90 0 0 1 230 215','M230 215L230 170','M230 170A45 45 0 0 1 230 80','M230 80L230 35'],
+   'C-1':['M180 42H100V97','M100 153V208H180','M280 208H360V152','M360 98V42H280','M128 125L320 125'],
+   'G-2':['M132 95L132 62','M132 188L132 150','M328 62L328 95','M328 150L328 188','M275 123L185 123'],
+   'H-1':['M165 125L218 125','M252 125L300 125','M235 20L235 230'],
+   'H-2':['M155 140L180 140','M280 140L300 140','M230 75L230 110'],
+ })) {
+   assert.ok(fig(id),'missing diagram '+id);
+   for(const p of paths)assert.ok(fig(id).includes('d="'+p+'"'),id+' missing path '+p);
+ }
+ assert.ok(fig('H-2').includes('d="M155 140L180 140" class="diagram-ochre"'));
+ assert.ok(fig('H-2').includes('d="M230 75L230 110" class="diagram-blue"'));
+ console.log('PASS: episode 10 energy, cycle, uncertainty, efficiency and COP.');
+}

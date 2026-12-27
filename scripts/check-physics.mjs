@@ -526,6 +526,27 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  }
  const work=.4*2/2;close(work,.4,1e-12);close(Math.sqrt(2*work/.2),2,1e-12);close(work-.2*1.98**2/2,.00796,1e-12);
  close(.98/.96,1.020833333,1e-9);assert.ok(.98-.02<=.96+.02);
+ // Episode 5 research-chain calibration checks, including the raw data in the page.
+ const html5=readFileSync(new URL('../episode-05.html',import.meta.url),'utf8');
+ const article5=id=>html5.match(new RegExp('<article id="'+id+'">[\\s\\S]*?</article>'))?.[0]||'';
+ assert.ok(article5('C').includes('1000.0\\,\\mathrm s')&&article5('C').includes('1002.0\\,\\mathrm s'));
+ close((1000/1002)**2,0.99601196808,1e-10);
+ const low=.000600*g,high=.000620*g,mid=(low+high)/2;
+ close(low,.00588,1e-12);close(high,.006076,1e-12);close(mid,.005978,1e-12);
+ close((high-low)/2,.000098,1e-12);
+ close((.03*g-mid)/(.600+meq)/2,.23227580645,1e-10);
+ assert.ok(article5('F').includes('<td>0.600</td><td>次第に遅くなる</td>'));
+ assert.ok(article5('F').includes('<td>0.620</td><td>次第に速くなる</td>'));
+ close(k*.006,.588,1e-12);close(k*.008,.784,1e-12);
+ close(Math.hypot(k*.006,k*.008),.980,1e-12);
+ const tableRows=[['東だけ','6.0','—','0.368','0.000'],['北だけ','—','8.0','0.000','0.489'],['両方','6.0','8.0','0.367','0.491']];
+ for(const row of tableRows)assert.ok(article5('K').includes('<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>'));
+ close(2*(.367-.368),-.002,1e-12);close(2*(.491-.489),.004,1e-12);
+ const bounds=x=>[2*(x-.001)/1.01**2,2*(x+.001)/.99**2];
+ for(const [x,y] of [[.368,.367],[.489,.491]]){
+  const [a,b]=bounds(x),[c,d]=bounds(y);assert.ok(Math.max(a,c)<=Math.min(b,d));
+ }
+ console.log('PASS: episode 5 clock rate, independent friction bracket and vector superposition measurement.');
  console.log('PASS: mechanics static calibration, kinematics, Atwood model, holdout prediction, impulse, pendulum, collisions, energy and error intervals.');
 }
 

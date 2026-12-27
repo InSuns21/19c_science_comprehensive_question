@@ -975,3 +975,25 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.ok(ch('D').includes('Cの測定から求めた'));
  console.log('PASS: episode 7 raw calibration, independent heat and work, efficiency bounds, refrigeration holdout and observed configurations.');
 }
+
+// Episode 9: independent scales, arrival interval, two-line inference and orbital correction.
+{
+ const h=readFileSync(new URL('../episode-09.html',import.meta.url),'utf8');
+ const part=id=>h.split('<article id="'+id+'">')[1].split('</section>')[0];
+ const v=340/1.000,f=220/.500,u=200/10;
+ for(const [id,tokens] of Object.entries({B:['340.0','1.000','0.500','220周期','0.386'],D:['200.0','10.00','467','416'],G:['499.80','500.20','96.0','104.0','102.0','599.80','600.20','196.0','204.0','202.4'],H:['480 nm','720 nm']}))for(const token of tokens)assert.ok(part(id).includes(token),id+' missing '+token);
+ close(v,340,1e-12);close(f,440,1e-12);close(u,20,1e-12);close(v/f,2*.386,.001);
+ close(f*v/(v-u),467.5,1e-10);close(f*v/(v+u),415.55555556,1e-8);
+ const a=467,b=416;
+ close(2*a*b/(a+b),440.02718006795,1e-9);close(v*(a-b)/(a+b),19.6375990939977,1e-9);
+ assert.ok(339*(465-418)/(465+418)<200/10);assert.ok(341*(469-414)/(469+414)>200/10);
+ const calc=(lo,hi,m0,m1,reading,rest)=>((lo+(hi-lo)*(reading-m0)/(m1-m0))-rest)/rest*300000;
+ close(calc(499.80,500.20,96,104,102,500),60,1e-8);
+ close(calc(599.80,600.20,196,204,202.4,600),60,1e-8);
+ close(2898000/480,6037.5,1e-10);close(2898000/720,4025,1e-10);
+ const body=part('I').split('<tbody>')[1].split('</tbody>')[0];
+ const rows=[...body.matchAll(/<tr>(.*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td>(-?\d+)<\/td>/g)].map(x=>+x[1]));
+ const vel=rows.map(([,x,e])=>x+e);assert.deepEqual(vel,[70,20,-30,20,70]);
+ close((Math.max(...vel)-Math.min(...vel))/2*1000*(rows.at(-1)[0]-rows[0][0])*86400/(2*Math.PI),8250592249.883855,.01);
+ console.log('PASS: episode 9 sound calibration, moving source, pitch inversion, spectral scale, temperature and corrected orbit.');
+}

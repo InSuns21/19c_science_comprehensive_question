@@ -388,7 +388,7 @@
     "id": "EP-BINARY-PULSAR",
     "kind": "episode",
     "title": "宇宙の時計で重力波を確かめる ― 連星パルサー（20世紀編）",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-11.html",
     "dependencies": [
       "EP-DOPPLER",
       "EP-MECHANICS"

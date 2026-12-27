@@ -1,7 +1,10 @@
 # EP-BINARY-PULSAR 宇宙の時計で重力波を確かめる ― 連星パルサー（20世紀編）
 
-状態: 未着手
-成果物: `新規独立HTML（採番はclaim時に確定）`
+状態: 作業中
+担当: ChatGPT-20261228-053759
+着手: 2026-12-28T05:56:52+09:00
+実装ブランチ: implement/ep-binary-pulsar-20261228-0557
+成果物: `episode-11.html（第11話）`
 依存: EP-DOPPLER、EP-MECHANICS
 
 ## 中心の問い

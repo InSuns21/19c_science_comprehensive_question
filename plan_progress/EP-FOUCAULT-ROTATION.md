@@ -1,7 +1,10 @@
 # EP-FOUCAULT-ROTATION 地球が回っていることを地上で証明せよ ― フーコーの振り子
 
-状態: 未着手
-成果物: 新規独立HTML（採番はclaim時に確定）
+状態: 作業中
+担当: ChatGPT-20261228-143813
+着手: 2026-12-28T14:38:13+09:00
+実装ブランチ: implement/foucault-20261228-1438
+成果物: `episode-15.html`、`docs/audits/EP-FOUCAULT-ROTATION.md`、ナビゲーション・検査
 依存: REV-03-RESEARCH, REV-04-RESEARCH, EP-MECHANICS
 
 ## 中心の問い

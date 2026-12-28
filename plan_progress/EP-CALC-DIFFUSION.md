@@ -1,7 +1,10 @@
 # EP-CALC-DIFFUSION 温度の測定から熱の伝わり方を推定する
 
-状態: 未着手
-成果物: `新規独立HTML（採番はclaim時に確定）`
+状態: 作業中
+担当: ChatGPT-20261228-140138
+着手: 2026-12-28T14:19:24+09:00
+実装ブランチ: implement/ep-calc-diffusion-20261228-1419
+成果物: `episode-14.html（第14話）`
 依存: EP-CALC-PREDICT, EP-HEAT-ENERGY
 
 中心の問い: 棒の数点の温度履歴だけから熱の伝わり方を同定し、別条件の温度分布を予測できるか。

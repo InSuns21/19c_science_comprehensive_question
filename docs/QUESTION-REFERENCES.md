@@ -110,3 +110,8 @@ A〜D/Gの理論参照: [OpenStax Calculus Volume 1 §5.2](https://openstax.org/
 
 ## 第14話 温度の測定から熱の伝わり方を推定する（2026-12-28）
 - Fourier 1822 chapitre II 原典の章・目次、MacTutor数学史、OpenStax University Physics 2 §1.4/1.6、MIT 18.086 §5.4 p.7、MIT 18.303 Hancock heat equation problems 2–3 p.1、EoM Gibbs phenomenon を確認。URLと比較は本文および問題先行監査記録。文章・図・数値の転載なし。動画そのものの再照合、独立著作権査読は未実施。
+
+
+## 第15話 地球が回っていることを地上で証明せよ（2026-12-28）
+
+[史料・独自性・全41小問の監査](audits/EP-FOUCAULT-ROTATION.md)。1851年フーコー原報、パンテオン、Smithsonian、USNO、Warwick・UNSWの公開力学教材を照合。天文観測→回転座標→緯度と歳差→時計校正・不確かさ→楕円軌道反転→南北半球と赤道→異種測器。データ・問題・図は自作。別コンテキストのAIで初見試解・教員役評価を実施。人間の試解は未実施。

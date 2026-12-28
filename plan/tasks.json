@@ -612,7 +612,7 @@
     "id": "EP-FOUCAULT-ROTATION",
     "kind": "episode",
     "title": "地球が回っていることを地上で証明せよ ― フーコーの振り子",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-15.html",
     "dependencies": [
       "REV-03-RESEARCH",
       "REV-04-RESEARCH",

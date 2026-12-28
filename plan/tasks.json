@@ -208,7 +208,7 @@
     "id": "EP-ANALYSIS-FOUNDATIONS",
     "kind": "episode",
     "title": "近似計算の答えを数学的に保証するには",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-16.html",
     "dependencies": [
       "EP-CALC-DIFFUSION"
     ],

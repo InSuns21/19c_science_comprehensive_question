@@ -94,3 +94,15 @@ figure svg text.diagram-unit{font-style:normal}
  .series-list a{grid-template-columns:3.5em minmax(0,1fr);gap:8px}
 }
 @media print{.series-nav{display:none}.episode-header{padding:0}}
+
+/* Common episode introduction: title, scope, research narrative, shared conditions. */
+.episode-intro{font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.episode-question-title{margin:0 0 12px}
+.episode-overview{font-size:.92em;color:var(--muted);margin:0 0 16px}
+.episode-story>p{margin:0 0 1em}
+.episode-conditions{font-size:.92em;line-height:1.8;color:var(--muted)}
+.episode-conditions>p{margin:0 0 .65em;font-size:inherit}
+.episode-content>.toc{margin:12px 0 18px}
+.episode-content>.toc+article{margin-top:0}
+@media screen and (max-width:600px){.episode-intro{font-size:16px}}
+@media print{.episode-intro{font-size:inherit}.episode-conditions,.episode-overview{color:inherit}}

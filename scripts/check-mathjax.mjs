@@ -10,6 +10,17 @@ const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html', 'episode-05.html', 'episode-06.html', 'episode-07.html', 'episode-08.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html','episode-15.html','episode-16.html','episode-17.html','episode-18.html'];
 const specs = {'episode-18.html': {counts:Array(13).fill(4),figures:Array(13).fill(1)}, 'episode-17.html': {counts:Array(8).fill(4),figures:Array(8).fill(1)}, 'episode-16.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,7,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,5,6,5,5,5,4,6,5,8,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,6,6,5,7,6,6,6,4,6,5,6,6,7],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:[1,1,1,1,1,2,1,1,1,1,1]}, 'episode-06.html': {counts:[5,4,5,4,5,5,4,5,6,5,5],figures:Array(11).fill(1)}, 'episode-07.html': {counts:[5,5,5,5,5,4,5,4,5,5,5,5],figures:Array(12).fill(1)}, 'episode-08.html': {counts:[5,5,5,5,5,5,5,5,5,5,5],figures:Array(11).fill(1)}, 'episode-09.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'episode-10.html': {counts:[4,4,4,4,4,4,4,5,4],figures:Array(9).fill(1)}, 'episode-11.html': {counts:[4,4,4,4,4,4,5,4,4,4],figures:Array(10).fill(1)}, 'episode-12.html': {counts:[4,4,4,5,5,5,5,5,5],figures:Array(9).fill(1)}, 'episode-13.html': {counts:Array(9).fill(5),figures:Array(9).fill(1)}, 'episode-15.html': {counts:[4,4,4,5,4,4,4,4,4,4],figures:Array(10).fill(1)}, 'episode-14.html': {counts:Array(10).fill(5),figures:Array(10).fill(1)}};
+// Keep the default local/audit command exhaustive. Explicit CI shards partition
+// the same page inventory by index, including any newly appended episodes.
+const args = process.argv.slice(2);
+if (args.length > 1 || (args.length === 1 && !/^--shard=[12]\/2$/.test(args[0])))
+  throw new Error('Usage: node scripts/check-mathjax.mjs [--shard=1/2|--shard=2/2]');
+const selectedPages = args.length
+  ? pages.filter((_, i) => i % 2 === Number(args[0].charAt(8)) - 1)
+  : pages;
+if (!selectedPages.length || new Set(pages).size !== pages.length)
+  throw new Error('Empty shard or duplicate page in MathJax inventory');
+console.log('MathJax '+(args[0]??'full run')+': '+selectedPages.join(', '));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {
   try {
@@ -57,7 +68,7 @@ try {
   if(fixture.length!==3 || !fixture[0].error?.includes('Misplaced &') || !fixture[1].error || fixture[2].error)
     throw new Error('Detector regression fixture failed: '+JSON.stringify(fixture));
   console.log('PASS detector regression: invalid alignment, unknown macro, valid boxed formula');
-  for (const name of pages) {
+  for (const name of selectedPages) {
     const html=await readFile(resolve(root,name),'utf8');
     if(name==='episode-03.html'){
       const f=html.match(/<article id="F">[\s\S]*?<\/article>/)?.[0]??'';
@@ -336,4 +347,4 @@ try {
   await new Promise(ok=>server.close(ok));
 }
 if(failures.length){console.error(failures.join('\n'));process.exitCode=1;}
-else console.log('PASS: all '+total+' formulas on '+pages.length+' pages rendered without TeX errors');
+else console.log('PASS: all '+total+' formulas on '+selectedPages.length+' pages rendered without TeX errors');

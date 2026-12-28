@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -18,8 +21,24 @@ jobs:
       - name: Install pinned validation tools
         run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
       - name: Render every formula and fail on errors
-        run: node scripts/check-mathjax.mjs
+        run: |
+          # Two independent Chromium sessions share the runner; every episode is tested once.
+          # Wait for both even on failure and retain both logs for diagnostics.
+          node scripts/check-mathjax.mjs --shard=1/2 > "$RUNNER_TEMP/mathjax-1.log" 2>&1 &
+          first=$!
+          node scripts/check-mathjax.mjs --shard=2/2 > "$RUNNER_TEMP/mathjax-2.log" 2>&1 &
+          second=$!
+          status=0
+          wait "$first" || status=1
+          wait "$second" || status=1
+          echo "::group::MathJax shard 1/2"
+          cat "$RUNNER_TEMP/mathjax-1.log"
+          echo "::endgroup::"
+          echo "::group::MathJax shard 2/2"
+          cat "$RUNNER_TEMP/mathjax-2.log"
+          echo "::endgroup::"
+          exit "$status"

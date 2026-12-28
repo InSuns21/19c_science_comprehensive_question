@@ -218,7 +218,7 @@
     "id": "EP-CALC-MODERN",
     "kind": "episode",
     "title": "境界・確率・推定・計算グラフをつなぐ微積分（補講）",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-17.html",
     "dependencies": [
       "EP-ANALYSIS-FOUNDATIONS"
     ],

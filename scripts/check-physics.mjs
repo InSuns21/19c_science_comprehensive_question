@@ -1284,6 +1284,14 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const gy=-deg*Math.sin(rad(48.86))/6,gz=deg*Math.cos(rad(48.86))/6,err=1e-6*600/.5*180/Math.PI;
  close(gy,-1.8879175,1e-6);close(gz,1.64925785,1e-6);close(err,.06875494,1e-7);
  assert.ok(Math.abs(-1.90-gy)<.1+err&&Math.abs(1.62-gz)<.1+err);
+ const conclusion=html.split('<article id="J">')[1].split('</article>')[0].split('結論</h4>')[1];
+ assert.match(conclusion,/赤道以外[\s\S]*緯度の正弦/);
+ assert.doesNotMatch(conclusion,/緯度で割/);
+ for (const latitude of [-90,-33.87,48.86,90]) {
+   const vertical=deg*Math.cos(rad(90-latitude));
+   close(vertical/Math.sin(rad(latitude)),deg,1e-10);
+ }
+ assert.ok(low<1296000/86165 && 1296000/86163<high);
  // Exact rotation of initially eastward vector; checks first-order approximation.
  const angle=O*600,vy=-Math.sin(rad(48.86))*Math.sin(angle),vz=Math.cos(rad(48.86))*Math.sin(angle),vx=Math.cos(angle);
  assert.ok(Math.abs(Math.atan2(vy,vx)*180/Math.PI-gy)<.001);

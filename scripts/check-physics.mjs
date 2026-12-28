@@ -1435,6 +1435,16 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
     assert.ok(html.includes(term),term);
   const almost=(x,y)=>close(x,y,Math.abs(y)*1e-9+1e-23);
   assert.ok(Math.abs(9-8.8)<.4);
+  // Check the authored SVG observation coordinates against the raw readings.
+  function verifyDots(id,expected){
+    const block=html.split('<article id="'+id+'">')[1].split('</article>')[0].split('<details')[1];
+    const points=[...block.matchAll(/<circle class="point" cx="([0-9.]+)" cy="([0-9.]+)"/g)];
+    assert.equal(points.length,expected.length);
+    points.forEach((p,i)=>{close(+p[1],expected[i][0],1e-6);close(+p[2],expected[i][1],1e-6);});
+  }
+  verifyDots('B',[.160,.072,.041].map((v,i)=>[40+175*i,164-140*v/.160]));
+  verifyDots('E',[[.9,990],[1.8,540],[.6,1450]].map(([gap,charge])=>
+    [40+350*(gap/.9-.5)/1.5,164-133*(charge-90)/9/200]));
   const kappa=.05*8e-6/.2;
   almost(kappa,2e-6);
   [.160,.072,.041].forEach((angle,i)=>almost(angle*kappa/.05,[6.4e-6,2.88e-6,1.64e-6][i]));

@@ -19,6 +19,10 @@ jobs:
         run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Check generated series navigation
+        run: node scripts/sync-series.mjs --check
+      - name: Check shared episode headers on desktop and mobile
+        run: node scripts/check-series-layout.mjs
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
       - name: Render every formula and fail on errors

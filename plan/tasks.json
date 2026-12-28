@@ -573,5 +573,39 @@
       "EP-BLACKBODY-CONSTANTS"
     ],
     "detail": "有限熱浴からボルツマン因子・電荷ゆらぎを導き、微小電圧と実効帯域の独立校正、RC応答、Johnson/Nyquist熱雑音、相互相関、kTC雑音、複数手法の不確かさ比較、2019年SIへ接続。第7話の配置・自由膨張、第8話のブラウン運動、黒体放射編の定数推定は再出題しない。A〜Kを目安。"
+  },
+  {
+    "id": "EP-EXOPLANET-DISCOVERY",
+    "kind": "episode",
+    "title": "太陽系の外に惑星はあるか ― 見えない惑星を発見せよ（19〜20世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-DOPPLER",
+      "EP-BINARY-PULSAR",
+      "EP-MECHANICS"
+    ],
+    "detail": "19世紀の位置天文学による未確認仮説から、角位置・到着時刻・視線速度の感度比較、分光器のドリフトと地球運動補正、恒星活動と軌道信号の識別、1992年パルサー惑星・1995年51 Peg bの確証、独立追観測と検出限界へ。"
+  },
+  {
+    "id": "EP-EXOPLANET-EARTH",
+    "kind": "episode",
+    "title": "第二の地球を探せ ― 光度曲線と惑星の物理量（20〜21世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-EXOPLANET-DISCOVERY"
+    ],
+    "detail": "測光器の校正・光子統計、トランジット幾何・周期探索・偽陽性、視線速度との相補推定で半径・質量・密度を求め、検出効率と通過確率から惑星頻度を推定。地球型候補の選定を次編につなぐ。"
+  },
+  {
+    "id": "EP-EXOPLANET-LIFE",
+    "kind": "episode",
+    "title": "その惑星に生命はいるか ― 遠い地球の大気を調べる（21世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-EXOPLANET-EARTH",
+      "EP-BLACKBODY-CONSTANTS",
+      "EP-OZONE-PHYS-CHEM"
+    ],
+    "detail": "放射平衡と液体水の条件、静水圧・大気スケールハイト、透過・熱放射・直接撮像の信号と校正、分子同定の縮退と生命指標の偽陽性・偽陰性、追加観測の設計。現代の未解決問題として終える。 発展N〜Pでカルダシェフ原典と連続尺度、恒星規模の廃熱・赤外探索、電波SETIの感度と競合仮説を扱う。"
   }
 ]

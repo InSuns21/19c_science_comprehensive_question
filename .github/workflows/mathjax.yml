@@ -26,6 +26,8 @@ jobs:
         run: node scripts/check-physics.mjs
       - name: Check generated series navigation
         run: node scripts/sync-series.mjs --check
+      - name: Check episode specification inventory
+        run: node scripts/load-episode-specs.mjs
       - name: Test browser scope selection
         run: node --test scripts/select-browser-tests.test.mjs
       - name: Select affected episodes
@@ -40,15 +42,18 @@ jobs:
         if: steps.scope.outputs.mode != 'none'
         run: npx playwright install --with-deps --only-shell chromium
       - name: Check affected episode headers
-        if: steps.scope.outputs.mode == 'selected'
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.pages != ''
         env:
           CI_PAGES: ${{ steps.scope.outputs.pages }}
         run: node scripts/check-series-layout.mjs "--pages=$CI_PAGES"
+      - name: Check changed catalog
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.catalog == 'true'
+        run: node scripts/check-series-layout.mjs --catalog-only
       - name: Check all shared episode headers
         if: steps.scope.outputs.mode == 'full'
         run: node scripts/check-series-layout.mjs
       - name: Render affected episodes
-        if: steps.scope.outputs.mode == 'selected'
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.pages != ''
         env:
           CI_PAGES: ${{ steps.scope.outputs.pages }}
         run: node scripts/check-mathjax.mjs "--pages=$CI_PAGES"

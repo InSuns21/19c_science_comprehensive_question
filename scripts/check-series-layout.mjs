@@ -4,10 +4,11 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 const paths=['index.html',...(await readdir('.')).filter(p=>/^episode-\d+\.html$/.test(p)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]))];
 const args=process.argv.slice(2);
-if(args.length>1 || (args.length===1&&!/^--pages=.+$/.test(args[0])))throw Error('Usage: node scripts/check-series-layout.mjs [--pages=index.html,episode-02.html]');
-const requested=args.length?args[0].slice(8).split(','):null;
+if(args.length>1 || (args.length===1&&!/^--pages=.+$|^--catalog-only$/.test(args[0])))throw Error('Usage: node scripts/check-series-layout.mjs [--pages=index.html,episode-02.html|--catalog-only]');
+const catalogOnly=args[0]==='--catalog-only';
+const requested=args[0]?.startsWith('--pages=')?args[0].slice(8).split(','):null;
 if(requested&&(new Set(requested).size!==requested.length||requested.some(p=>!paths.includes(p))))throw Error('Unknown or duplicate episode selection');
-const selected=requested?paths.filter(p=>requested.includes(p)):paths;
+const selected=catalogOnly?[]:requested?paths.filter(p=>requested.includes(p)):paths;
 const browser=await chromium.launch();
 try{
  const page=await browser.newPage();
@@ -46,10 +47,10 @@ try{
   }
   console.log('PASS series navigation '+width+'px: '+selected.length+' episodes'+(requested?'':' and catalog'));
  }
- for(const path of requested?selected:[paths[0]]){
+ for(const path of catalogOnly?[]:requested?selected:[paths[0]]){
   await page.goto(pathToFileURL(resolve(path)).href);
   await page.emulateMedia({media:'print'});
   if(await page.locator('.series-nav').isVisible())throw Error('Series nav visible in print: '+path);
  }
- console.log('PASS print navigation hidden');
+ if(!catalogOnly)console.log('PASS print navigation hidden');
 }finally{await browser.close();}

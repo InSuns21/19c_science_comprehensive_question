@@ -1,20 +1,17 @@
 import { chromium } from 'playwright';
 import { captureAuditScreenshots } from './audit-screenshots.mjs';
 import { createServer } from 'node:http';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { loadEpisodeSpecs } from './load-episode-specs.mjs';
 import { resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const root = process.cwd();
 const mathjaxRoot = resolve(require.resolve('mathjax/package.json'), '../es5');
 const cdn = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
-const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.html', 'episode-05.html', 'episode-06.html', 'episode-07.html', 'episode-08.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html','episode-15.html','episode-16.html','episode-17.html','episode-18.html'];
-const specs = {'episode-18.html': {counts:Array(13).fill(4),figures:Array(13).fill(1)}, 'episode-17.html': {counts:Array(8).fill(4),figures:Array(8).fill(1)}, 'episode-16.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,7,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,5,6,5,5,5,4,6,5,8,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,6,6,5,7,6,6,6,4,6,5,6,6,7],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:[1,1,1,1,1,2,1,1,1,1,1]}, 'episode-06.html': {counts:[5,4,5,4,5,5,4,5,6,5,5],figures:Array(11).fill(1)}, 'episode-07.html': {counts:[5,5,5,5,5,4,5,4,5,5,5,5],figures:Array(12).fill(1)}, 'episode-08.html': {counts:[5,5,5,5,5,5,5,5,5,5,5],figures:Array(11).fill(1)}, 'episode-09.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'episode-10.html': {counts:[4,4,4,4,4,4,4,5,4],figures:Array(9).fill(1)}, 'episode-11.html': {counts:[4,4,4,4,4,4,5,4,4,4],figures:Array(10).fill(1)}, 'episode-12.html': {counts:[4,4,4,5,5,5,5,5,5],figures:Array(9).fill(1)}, 'episode-13.html': {counts:Array(9).fill(5),figures:Array(9).fill(1)}, 'episode-15.html': {counts:[4,4,4,5,4,4,4,4,4,4],figures:Array(10).fill(1)}, 'episode-14.html': {counts:Array(10).fill(5),figures:Array(10).fill(1)}};
+const {pages,specs} = await loadEpisodeSpecs(root);
 // Keep the default local/audit command exhaustive. Explicit CI shards partition
 // the same page inventory by index, including any newly appended episodes.
-const diskPages = (await readdir(root)).filter(name => /^(?:index|episode-\d+)\.html$/.test(name)).sort();
-if (JSON.stringify([...pages].sort()) !== JSON.stringify(diskPages))
-  throw new Error('MathJax inventory does not match episode files: '+diskPages.join(', '));
 const args = process.argv.slice(2);
 if (args.length > 1 || (args.length === 1 && !/^--shard=[12]\/2$|^--pages=.+$/.test(args[0])))
   throw new Error('Usage: node scripts/check-mathjax.mjs [--shard=1/2|--shard=2/2|--pages=index.html,episode-02.html]');
@@ -95,7 +92,7 @@ try {
       if(!/^"?Helvetica Neue"?,\s*Arial,\s*"?BIZ UDPGothic"?/i.test(bodyFont))throw Error(name+': incorrect Latin/Japanese font order '+bodyFont);
       await page.waitForFunction(()=>!!window.MathJax?.startup?.promise,{timeout:60000});
       await page.evaluate(()=>MathJax.startup.promise);
-      if(['episode-02.html','episode-03.html','episode-04.html','episode-06.html','episode-07.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html','episode-15.html','episode-16.html','episode-17.html','episode-18.html'].includes(name)){
+      if(specs[name].outline){
         const outline=await page.evaluate(()=>[...document.querySelectorAll('article')].map(a=>({
           id:a.id,meta:a.querySelector('.meta')?.textContent,
           toc:document.querySelector('.question-toc a[href="#'+a.id+'"] .toc-meta')?.textContent,
@@ -213,14 +210,10 @@ try {
             missing,outside,overlaps,unoutlined,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i)};
         });
         const solutionCount = diagrams.solution.reduce((a,b)=>a+b,0);
-        const expectedSolutions = {
-          'index.html':5, 'episode-02.html':18, 'episode-03.html':16, 'episode-04.html':16,
-          'episode-05.html':11, 'episode-06.html':11, 'episode-07.html':12, 'episode-08.html':11, 'episode-09.html':9, 'episode-10.html':9, 'episode-11.html':10, 'episode-12.html':9, 'episode-13.html':9, 'episode-14.html':10, 'episode-15.html':10, 'episode-16.html':11, 'episode-17.html':8, 'episode-18.html':13
-        };
         const invalidDistribution = name==='index.html'
           ? diagrams.solution.join(',')!=='0,1,0,0,0,2,0,1,0,1,0'
           : diagrams.solution.some(n=>n<1);
-        if(diagrams.problem.some((n,i)=>n!==specs[name].figures[i])||solutionCount!==expectedSolutions[name]||invalidDistribution||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
+        if(diagrams.problem.some((n,i)=>n!==specs[name].figures[i])||solutionCount!==specs[name].solutionFigures||invalidDistribution||!diagrams.visible||diagrams.missing.length||diagrams.duplicates.length||diagrams.outside.length||diagrams.overlaps.length||diagrams.unoutlined.length)
           throw new Error('Diagram regression: '+JSON.stringify(diagrams));
 
         // White halos are the last resort: diagnose long stroke segments passing through
@@ -264,7 +257,7 @@ try {
           await hint.locator('summary').click();
           if(!await hint.locator('mjx-container').first().isVisible())throw Error('J fallback unavailable');
         }
-        if(name==='index.html'||name==='episode-04.html'||name==='episode-13.html'||name==='episode-14.html'||name==='episode-15.html'||name==='episode-16.html'||name==='episode-17.html'||name==='episode-18.html'){
+        if(specs[name].strictOpenMobile){
           await page.setViewportSize({width:390,height:844});
           await page.evaluate(()=>document.fonts.ready);
           const overflow = await page.evaluate(()=>[...document.querySelectorAll('article mjx-container, article p, article figure')]
@@ -286,7 +279,7 @@ try {
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
       await captureAuditScreenshots(page,context,name);
-      if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html','episode-15.html','episode-16.html','episode-17.html','episode-18.html'].includes(name)){
+      if(name!=='index.html'){
         await page.setViewportSize({width:390,height:844});
         const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
         if(clipped.length)throw Error(name+' clipped mobile math: '+JSON.stringify(clipped));
@@ -306,7 +299,7 @@ try {
         // states are both tested because the stylesheet intends to print solutions.
         await page.setViewportSize({width:794,height:1123});
         const authoredSteps=await page.locator('details.solution h4.step').count();
-        if(!authoredSteps||(name==='episode-05.html'&&authoredSteps!==49))throw Error(name+' unexpected authored print steps '+authoredSteps);
+        if(!authoredSteps||(specs[name].expectedPrintSteps!==undefined&&authoredSteps!==specs[name].expectedPrintSteps))throw Error(name+' unexpected authored print steps '+authoredSteps);
         for(const opened of [true,false]){
           await page.locator('details.solution').evaluateAll((ds,v)=>ds.forEach(d=>d.open=v),opened);
           await page.emulateMedia({media:'print'});
@@ -321,7 +314,7 @@ try {
           });
           if(printable.sidebar!=='none'||printable.steps!==authoredSteps||printable.hidden||printable.collapsed||printable.overflow)
             throw Error(name+' print layout '+JSON.stringify({opened,...printable}));
-          if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html','episode-15.html','episode-16.html','episode-17.html','episode-18.html'].includes(name)){
+          if(name!=='index.html'){
             const pdf=await page.pdf({format:'A4',printBackground:true});
             if(pdf.length<10000||pdf.subarray(0,5).toString()!=='%PDF-')throw Error(name+' print output incomplete');
             console.log('PASS: '+name+' A4 print '+(opened?'open':'closed')+' answers, '+printable.steps+' visible steps, '+pdf.length+' PDF bytes');

@@ -128,7 +128,7 @@ try {
       }
       console.log('PASS: '+name+' desktop sidebar at 1024px and 960px');
       await page.setViewportSize({width:390,height:844});
-      if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error('Mobile page overflow');
+      if(!await page.locator('body').evaluate(b=>b.scrollWidth<=window.innerWidth+1))throw new Error(name+' Mobile page overflow '+JSON.stringify(await page.evaluate(()=>({body:document.body.scrollWidth,viewport:innerWidth,items:[...document.querySelectorAll('article *, .episode-intro *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&e.getBoundingClientRect().width>0).slice(0,20).map(e=>({tag:e.tagName,id:e.closest('article')?.id,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,100)}))}))));
       if(!await nav.evaluate(el=>getComputedStyle(el).position==='static'&&el.getBoundingClientRect().bottom<=document.querySelector('.episode-content').getBoundingClientRect().top))throw Error(name+': narrow-screen navigation not in flow');
       await page.setViewportSize({width:1280,height:900});
       await page.getByRole('button',{name:'解答をすべて開く'}).click();

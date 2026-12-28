@@ -1320,3 +1320,61 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  assert.ok(Math.abs(Math.asin(vz)*180/Math.PI-gz)<.001);
  console.log('PASS: episode 15 transit, rotating coordinates, length and clock calibration, unwrapping, interval, reversal, holdout latitudes and gyro rotation.');
 }
+
+// Episode 16. Recompute bounds from the signal, not from rounded answer text.
+{
+  const html=readFileSync(new URL('../episode-16.html',import.meta.url),'utf8');
+  for(const term of ['2n(n+1)','6996025','7001316','0.0128','1/64','201点','0.05ジュール'])
+    assert.ok(html.includes(term),term);
+  for(let n=1;n<=100;n++){
+    const width=1/n-1/(n+1),peak=2*n*(n+1);
+    close(width*peak/2,1,1e-12);
+    assert.ok(peak/n**3<=4/n+1e-14);
+    if(n>=10)for(let k=0;k<=10;k++)assert.ok(k/10<=1/(n+1)||k/10>=1/n);
+  }
+  assert.deepEqual([2645**2,2646**2],[6996025,7001316]);
+  let a=2,b=3;
+  for(let n=0;n<=24;n++){
+    const mid=(a+b)/2;
+    assert.ok(a*a<7&&7<b*b);
+    assert.ok(Math.abs(mid-Math.sqrt(7))<=(b-a)/2);
+    assert.ok(b*b-a*a<=6*2**-n);
+    assert.equal((b-a)/2<=.0005,n>=10);
+    assert.equal((b-a)/2<.001,n>=9);
+    if(mid*mid<7)a=mid;else b=mid;
+  }
+  const g=x=>Math.min(2*x,3-x);
+  function sums(xs){
+    let lower=0,upper=0,h=0;
+    for(let i=1;i<xs.length;i++){
+      const l=xs[i-1],r=xs[i],w=r-l;
+      lower+=w*Math.min(g(l),g(r));
+      upper+=w*g(Math.min(r,Math.max(l,1)));
+      h=Math.max(h,w);
+    }
+    assert.ok(lower<=2.5+1e-12 && upper>=2.5-1e-12 && upper-lower<=4*h+1e-12);
+    return [lower,upper];
+  }
+  assert.deepEqual(sums([0,.5,1.5,2]),[1.5,3.25]);
+  for(const n of [3,7,99,800]){
+    sums(Array.from({length:n+1},(_,i)=>2*(i/n)**2));
+    const [l,u]=sums(Array.from({length:n+1},(_,i)=>2*i/n));
+    if(n===800)assert.ok(u-l<=.01);
+  }
+  for(const x of [-.5,-.1,0,.2,.5]){
+    let val=1,der=0,area=0;
+    for(let n=0;n<=20;n++){
+      if(n){val+=x**n;der+=n*x**(n-1);}
+      area+=.5**(n+1)/(n+1);
+      assert.ok(Math.abs(val-1/(1-x))<=2**-n+1e-14);
+      assert.ok(Math.abs(der-1/(1-x)**2)<=2*(n+2)*2**-n+1e-14);
+      if(n===9)assert.ok(Math.abs(area-Math.log(2))<.001);
+    }
+  }
+  close(Math.abs(.5-.37)-(.37-.5),.26,1e-14);
+  close(8*.2**4,.0128,1e-14);
+  assert.equal(6*.5**4/24,1/64);
+  const bound=n=>.01+4/(2*n);
+  assert.ok(bound(50)<.08-.01 && bound(199)>.02 && bound(200)<=.02);
+  console.log('PASS: episode 16 pulses, nested intervals, upper/lower sums, series, calibration and sampling bounds.');
+}

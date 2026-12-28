@@ -197,7 +197,7 @@
     "id": "EP-CALC-DIFFUSION",
     "kind": "episode",
     "title": "温度の測定から熱の伝わり方を推定する",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-14.html",
     "dependencies": [
       "EP-CALC-PREDICT",
       "EP-HEAT-ENERGY"

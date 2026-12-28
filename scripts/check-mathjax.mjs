@@ -248,7 +248,7 @@ try {
           await hint.locator('summary').click();
           if(!await hint.locator('mjx-container').first().isVisible())throw Error('J fallback unavailable');
         }
-        if(name==='index.html'||name==='episode-04.html'){
+        if(name==='index.html'||name==='episode-04.html'||name==='episode-13.html'){
           await page.setViewportSize({width:390,height:844});
           await page.evaluate(()=>document.fonts.ready);
           const overflow = await page.evaluate(()=>[...document.querySelectorAll('article mjx-container, article p, article figure')]

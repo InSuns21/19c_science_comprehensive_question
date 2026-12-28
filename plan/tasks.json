@@ -537,5 +537,39 @@
       "REV-03-RESEARCH"
     ],
     "detail": "天体観測・重力パラメータ・楕円軌道・摂動と残差から海王星の位置を予測し独立検証。ヴァルカン仮説・近日点移動・観測限界を比較し、20世紀発展編でSchwarzschild計量と保存量から有効ポテンシャル、軌道方程式、一次摂動を誘導して水星の約43秒角/世紀を導出。DREAM THEATER GR16・GR19に接続。予報・数値積分の既存話との重複を避ける。"
+  },
+  {
+    "id": "EP-EXOPLANET-DISCOVERY",
+    "kind": "episode",
+    "title": "太陽系の外に惑星はあるか ― 見えない惑星を発見せよ（19〜20世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-DOPPLER",
+      "EP-BINARY-PULSAR",
+      "EP-MECHANICS"
+    ],
+    "detail": "19世紀の位置天文学による未確認仮説から、角位置・到着時刻・視線速度の感度比較、分光器のドリフトと地球運動補正、恒星活動と軌道信号の識別、1992年パルサー惑星・1995年51 Peg bの確証、独立追観測と検出限界へ。"
+  },
+  {
+    "id": "EP-EXOPLANET-EARTH",
+    "kind": "episode",
+    "title": "第二の地球を探せ ― 光度曲線と惑星の物理量（20〜21世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-EXOPLANET-DISCOVERY"
+    ],
+    "detail": "測光器の校正・光子統計、トランジット幾何・周期探索・偽陽性、視線速度との相補推定で半径・質量・密度を求め、検出効率と通過確率から惑星頻度を推定。地球型候補の選定を次編につなぐ。"
+  },
+  {
+    "id": "EP-EXOPLANET-LIFE",
+    "kind": "episode",
+    "title": "その惑星に生命はいるか ― 遠い地球の大気を調べる（21世紀）",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-EXOPLANET-EARTH",
+      "EP-BLACKBODY-CONSTANTS",
+      "EP-OZONE-PHYS-CHEM"
+    ],
+    "detail": "放射平衡と液体水の条件、静水圧・大気スケールハイト、透過・熱放射・直接撮像の信号と校正、分子同定の縮退と生命指標の偽陽性・偽陰性、追加観測の設計。現代の未解決問題として終える。"
   }
 ]

@@ -21,6 +21,7 @@
 - `episode-15.html`: 第15話 地球が回っていることを地上で証明せよ ― フーコーの振り子（A〜J・41小問、150〜180分）
 - `episode-16.html`: 第16話 近似計算の答えを数学的に保証するには（A〜I・36小問、150〜180分）
 - `episode-17.html`: 第17話 流域調査の観測記録を審査する（20・21世紀補講、A〜H・32小問、150〜180分）
+- `episode-18.html`: 第18話 電気のエネルギーはどこにあるのか（本編A〜L・補講M・52小問、210〜240分）
 - `PLAN.md`: 制作計画
 - `style.css`: pell-equation のBIZ UDPゴシックと配色を継承
 - `scripts/check-physics.mjs`: 数値検算（`node scripts/check-physics.mjs`）

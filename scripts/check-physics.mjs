@@ -1427,3 +1427,65 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
   }
   console.log('PASS: episode 17 estimation, gradients, covariance, remainder, flux, circulation and missing intervals.');
 }
+
+// Episode 18: use SI throughout, including all signed transfers.
+{
+  const html=readFileSync(new URL('../episode-18.html',import.meta.url),'utf8');
+  for(const term of ['負の2ピコ','2.025','0.0405','3.68','0.216','1.3\\times10^5','電荷と電位差の積の半分'])
+    assert.ok(html.includes(term),term);
+  const almost=(x,y)=>close(x,y,Math.abs(y)*1e-9+1e-23);
+  assert.ok(Math.abs(9-8.8)<.4);
+  // Check the authored SVG observation coordinates against the raw readings.
+  function verifyDots(id,expected){
+    const block=html.split('<article id="'+id+'">')[1].split('</article>')[0].split('<details')[1];
+    const points=[...block.matchAll(/<circle class="point" cx="([0-9.]+)" cy="([0-9.]+)"/g)];
+    assert.equal(points.length,expected.length);
+    points.forEach((p,i)=>{close(+p[1],expected[i][0],1e-6);close(+p[2],expected[i][1],1e-6);});
+  }
+  verifyDots('B',[.160,.072,.041].map((v,i)=>[40+175*i,164-140*v/.160]));
+  verifyDots('E',[[.9,990],[1.8,540],[.6,1450]].map(([gap,charge])=>
+    [40+350*(gap/.9-.5)/1.5,164-133*(charge-90)/9/200]));
+  const kappa=.05*8e-6/.2;
+  almost(kappa,2e-6);
+  [.160,.072,.041].forEach((angle,i)=>almost(angle*kappa/.05,[6.4e-6,2.88e-6,1.64e-6][i]));
+  assert.ok(.158/4>=.039&&.162/4<=.043&&.158/2>.043);
+  const q=.5*18e-9*.1;
+  almost((.86e-9-q)/20,-2e-12);
+  almost((9.02-8.82)/.1,2);
+  almost(9-2*.5/10+.02,8.92);
+  const V=9,S=.01,d=.9e-3,C=(990-90)*1e-12/V,eps=C*d/S;
+  almost(C,1e-10);almost(eps,9e-12);almost(q,C*V);
+  almost((eps*S/.0006+10e-12)*V,1440e-12);
+  almost(1e8*(C+10e-12),.011);
+  assert.ok(Math.exp(-.001)>.99&&Math.exp(-1)<.99);
+  const U=q*q/(2*C), E=V/d, F=q*E/2, k=1e-5/.0001;
+  almost(U,4.05e-9);almost(V*q*1e6/.20,.0405);
+  almost(F,4.5e-6);almost(F/k,45e-6);
+  almost(F*d,U);
+  almost(eps*S*V**2/2*(1/d-1/(2*d)),U/2);
+  almost(V*(-q/2)+U/2,-U/2);
+  almost(q*q/(4*C),U/2);
+  almost(V*q-(2*U-U),U);
+  // Integrate attraction over displacement, independent of the work formula.
+  let work=0;
+  for(let i=0;i<30000;i++){
+    const gap=d*(1+(i+.5)/30000);
+    work+=.5*eps*S*(V/gap)**2*d/30000;
+  }
+  almost(work,U/2);
+  const effective=k-2*F/d;
+  almost(effective,.09);
+  const fivePeriods=K=>10*Math.PI*Math.sqrt(1e-4/K);
+  assert.ok(fivePeriods(k)<1.043&&Math.abs(fivePeriods(effective)-1.048)<.005);
+  almost(.5*eps*E**2*S*d,U);almost(.5*eps*E**2,F/S);
+  const c=30/((108-8)*1e-9),intensity=c*eps*100**2;
+  almost(intensity,27);
+  const absorbed=intensity*.02*.8*10;
+  almost(absorbed/20,.216);almost(8-absorbed,3.68);
+  assert.ok(Math.abs(absorbed-.22*20)<.02*20);
+  const pressure=d=>Math.PI**2*1.054571817e-34*299792458/(240*d**4);
+  close(pressure(1e-7),13,.01);
+  almost(pressure(1e-8)/pressure(1e-7),1e4);
+  close(1.01**-4,.961,.0005);close(.99**-4,1.041,.0005);
+  console.log('PASS: episode 18 torsion, leakage, capacitance, energy, force, stiffness, heat and Casimir limits.');
+}

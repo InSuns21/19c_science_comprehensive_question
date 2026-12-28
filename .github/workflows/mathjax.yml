@@ -24,6 +24,8 @@ jobs:
           node-version: '22'
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
+      - name: Check generated series navigation
+        run: node scripts/sync-series.mjs --check
       - name: Test browser scope selection
         run: node --test scripts/select-browser-tests.test.mjs
       - name: Select affected episodes
@@ -37,6 +39,14 @@ jobs:
       - name: Install Chromium
         if: steps.scope.outputs.mode != 'none'
         run: npx playwright install --with-deps --only-shell chromium
+      - name: Check affected episode headers
+        if: steps.scope.outputs.mode == 'selected'
+        env:
+          CI_PAGES: ${{ steps.scope.outputs.pages }}
+        run: node scripts/check-series-layout.mjs "--pages=$CI_PAGES"
+      - name: Check all shared episode headers
+        if: steps.scope.outputs.mode == 'full'
+        run: node scripts/check-series-layout.mjs
       - name: Render affected episodes
         if: steps.scope.outputs.mode == 'selected'
         env:

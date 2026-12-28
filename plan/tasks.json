@@ -333,7 +333,7 @@
     "id": "EP-ELECTRIC-ENERGY",
     "kind": "episode",
     "title": "電気のエネルギーはどこにあるのか",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-18.html",
     "dependencies": [
       "REV-02-RESEARCH",
       "EP-HEAT-ENERGY",

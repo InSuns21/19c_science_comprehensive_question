@@ -106,3 +106,7 @@ A〜D/Gの理論参照: [OpenStax Calculus Volume 1 §5.2](https://openstax.org/
 - F/H: [OpenStax Calculus 3 §5.7](https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals)、[§4.8](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers)。極座標の面積倍率、制約の停留条件。独自の測量誤差・整数配分。
 - G/I: [NIST/SEMATECH §4.1.4.3](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm)、[§4.4.3.2](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd432.htm)、[§4.5.1.2](https://itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm)。重み・残差二乗和・予測区間。自作台車データと未使用点。
 - 公開本文・検索結果・PDF画面を2026-12-28に確認。参照のみ、図・文章・数値例の転載なし。独立著作権査読・権利許諾なし。着想元動画は再閲覧せず既存DESIGN-CALCULUS v0.2を利用。人間試解・時間実測なし。作問者試解 docs/audits/EP-CALC-PREDICT-problem-first.md（独立初見ではない）。
+
+
+## 第14話 温度の測定から熱の伝わり方を推定する（2026-12-28）
+- Fourier 1822 chapitre II 原典の章・目次、MacTutor数学史、OpenStax University Physics 2 §1.4/1.6、MIT 18.086 §5.4 p.7、MIT 18.303 Hancock heat equation problems 2–3 p.1、EoM Gibbs phenomenon を確認。URLと比較は本文および問題先行監査記録。文章・図・数値の転載なし。動画そのものの再照合、独立著作権査読は未実施。

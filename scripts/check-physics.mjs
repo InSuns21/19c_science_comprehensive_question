@@ -1378,3 +1378,52 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
   assert.ok(bound(50)<.08-.01 && bound(199)>.02 && bound(200)<=.02);
   console.log('PASS: episode 16 pulses, nested intervals, upper/lower sums, series, calibration and sampling bounds.');
 }
+
+// Episode 17. Independent checks using the loss, finite differences and edge midpoints.
+{
+  const html=readFileSync(new URL('../episode-17.html',import.meta.url),'utf8');
+  for (const term of ['二乗への微分 18','72.72','0.151875','10.451875','5062.5','7187.5'])
+    assert.ok(html.includes(term),term);
+  const near=(x,y)=>close(x,y,1e-7);
+  const variance=(w,c=0)=>.5*((1-w)**2+w*w)+2*c*w*(1-w);
+  near(variance(.5),.25);near(variance(.5,.2),.35);
+  const h=(x,a=3,b=1)=>a*x*x+b;
+  const loss=(...args)=>(h(...args)-10)**2;
+  const delta=(f,x,t=1e-5)=>(f(x+t)-f(x-t))/(2*t);
+  near(loss(2),9);
+  near(delta(x=>loss(x),2),72);
+  near(delta(a=>loss(2,a),3),24);
+  near(delta(b=>loss(2,3,b),1),6);
+  near(delta(x=>loss(x),2,.1),72.72);
+  const H=delta(x=>h(x),2), P=variance(.5), R=4;
+  const K=H*P/(R+H*H*P), m=2+K*(10-h(2));
+  near(H,12);near(K,.075);near(m,1.775);
+  const updated=(1-H*K)**2*P+K*K*R;
+  near(updated,.025);near(updated,1/(1/P+H*H/R));
+  near(m+.4,2.175);near(Math.sqrt(updated+.09+.04),.3937003937);
+  near(h(m),10.451875);near(h(m)-h(2)-H*(m-2),.151875);
+  for(const [x,z] of [[1.5,7.8],[2.5,19.7]])assert.ok(Math.abs(h(x)-z)<=.1);
+  // Linear fields integrate exactly by the midpoint rule on each oriented edge.
+  const edges=[[0,0],[2,0],[2,1],[0,1],[0,0]];
+  let flux=0,circ=0;
+  for(let k=1;k<edges.length;k++){
+    const [x,y]=edges[k-1],[u,v]=edges[k],dx=u-x,dy=v-y;
+    const east=(x+u+y+v)/2,north=y+v;
+    flux+=east*dy-north*dx;
+    circ+=east*dx+north*dy;
+  }
+  near(flux,6);near(circ,-2);near(flux+2,8);near(-flux*100*10/20000,-.3);
+  let width=1;
+  for(let n=1;n<=24;n++){
+    width=(width-4**(-n))/2;
+    assert.ok(width>0);
+    near(width*2**n,.5+2**(-n-1));
+    if(n===2){
+      const time=width*4*10;
+      near(time,6.25);
+      near(time*570+(10-time)*400,5062.5);
+      near(time*610+(10-time)*900,7187.5);
+    }
+  }
+  console.log('PASS: episode 17 estimation, gradients, covariance, remainder, flux, circulation and missing intervals.');
+}

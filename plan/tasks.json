@@ -537,5 +537,68 @@
       "REV-03-RESEARCH"
     ],
     "detail": "天体観測・重力パラメータ・楕円軌道・摂動と残差から海王星の位置を予測し独立検証。ヴァルカン仮説・近日点移動・観測限界を比較し、20世紀発展編でSchwarzschild計量と保存量から有効ポテンシャル、軌道方程式、一次摂動を誘導して水星の約43秒角/世紀を導出。DREAM THEATER GR16・GR19に接続。予報・数値積分の既存話との重複を避ける。"
+  },
+  {
+    "id": "EP-FOUCAULT-ROTATION",
+    "kind": "episode",
+    "title": "地球が回っていることを地上で証明せよ ― フーコーの振り子",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "REV-03-RESEARCH",
+      "REV-04-RESEARCH",
+      "EP-MECHANICS"
+    ],
+    "detail": "恒星日と地上の独立検証、回転座標・緯度依存の歳差、振り子の系統誤差、ジャイロスコープ。重力測定と区別する。"
+  },
+  {
+    "id": "EP-POLAR-EXPLORATION",
+    "kind": "episode",
+    "title": "本当に地球の極点に到達したのか ― 北極と南極",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-FOUCAULT-ROTATION",
+      "REV-04-RESEARCH",
+      "EP-HEAT-ENERGY"
+    ],
+    "detail": "極点の定義、天体航法、時計・地磁気、海氷と陸地、到達の証拠・熱収支・科学観測。北極到達の主張と確認を区別する。"
+  },
+  {
+    "id": "EP-EVEREST-ASCENT",
+    "kind": "episode",
+    "title": "エベレストに登れ ― 気圧と酸素と人体の限界",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-POLAR-EXPLORATION",
+      "REV-03-RESEARCH",
+      "EP-HEAT-ENERGY"
+    ],
+    "detail": "測高、酸素分圧、呼吸・血液、代謝・高地生理、酸素装置の評価と1953年初登頂。高高度気球編と役割分担する。"
+  },
+  {
+    "id": "EP-CHALLENGER-DEEP",
+    "kind": "episode",
+    "title": "地球で最も深い海へ ― チャレンジャー海淵とトリエステ号",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "REV-03-RESEARCH",
+      "EP-MECHANICS",
+      "EP-HEAT-ENERGY"
+    ],
+    "detail": "深海測深、音速・圧力の独立比較、海水の圧縮性、浮力、耐圧と観測限界、1960年の有人到達。"
+  },
+  {
+    "id": "EP-APOLLO-MOON",
+    "kind": "episode",
+    "title": "月面に立て、そして地球へ帰還せよ ― アポロ計画",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-POLAR-EXPLORATION",
+      "EP-EVEREST-ASCENT",
+      "EP-CHALLENGER-DEEP",
+      "EP-UNKNOWN-PLANETS",
+      "EP-CALC-PREDICT",
+      "REV-02-RESEARCH"
+    ],
+    "detail": "月距離と重力の既知結果、ロケット方程式、月遷移軌道、航法・着陸・生命維持・月面観測・離陸と帰還。先行話の科学を統合する20世紀編。"
   }
 ]

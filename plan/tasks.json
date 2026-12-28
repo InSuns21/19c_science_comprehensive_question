@@ -670,5 +670,18 @@
       "REV-02-RESEARCH"
     ],
     "detail": "月距離と重力の既知結果、ロケット方程式、月遷移軌道、航法・着陸・生命維持・月面観測・離陸と帰還。先行話の科学を統合する20世紀編。"
+  },
+  {
+    "id": "EP-PARTICLE-ACCELERATORS",
+    "kind": "episode",
+    "title": "原子核の内部を探れ ― 高電圧と粒子加速器",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-ELECTRIC-ENERGY",
+      "EP-BATTERY-CHARGE",
+      "EP-ALPHA-COUNTING",
+      "EP-MECHANICS"
+    ],
+    "detail": "天然粒子の制約、電位差と仕事、高電圧の発想、直線加速・円運動・サイクロトロン、相対論的限界と観測。既存の電気標準・電場エネルギー・放射線計数を再利用する20世紀編。"
   }
 ]

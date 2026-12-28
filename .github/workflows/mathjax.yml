@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * *'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -12,18 +17,62 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install pinned validation tools
-        run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
-      - name: Check generated series navigation
-        run: node scripts/sync-series.mjs --check
-      - name: Check shared episode headers on desktop and mobile
-        run: node scripts/check-series-layout.mjs
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
+      - name: Check generated series navigation
+        run: node scripts/sync-series.mjs --check
+      - name: Check episode specification inventory
+        run: node scripts/load-episode-specs.mjs
+      - name: Test browser scope selection
+        run: node --test scripts/select-browser-tests.test.mjs
+      - name: Select affected episodes
+        id: scope
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/select-browser-tests.mjs
+      - name: Install pinned validation tools
+        if: steps.scope.outputs.mode != 'none'
+        run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
+      - name: Install Chromium
+        if: steps.scope.outputs.mode != 'none'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Check affected episode headers
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.pages != ''
+        env:
+          CI_PAGES: ${{ steps.scope.outputs.pages }}
+        run: node scripts/check-series-layout.mjs "--pages=$CI_PAGES"
+      - name: Check changed catalog
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.catalog == 'true'
+        run: node scripts/check-series-layout.mjs --catalog-only
+      - name: Check all shared episode headers
+        if: steps.scope.outputs.mode == 'full'
+        run: node scripts/check-series-layout.mjs
+      - name: Render affected episodes
+        if: steps.scope.outputs.mode == 'selected' && steps.scope.outputs.pages != ''
+        env:
+          CI_PAGES: ${{ steps.scope.outputs.pages }}
+        run: node scripts/check-mathjax.mjs "--pages=$CI_PAGES"
       - name: Render every formula and fail on errors
-        run: node scripts/check-mathjax.mjs
+        if: steps.scope.outputs.mode == 'full'
+        run: |
+          # Two independent Chromium sessions share the runner; every episode is tested once.
+          # Wait for both even on failure and retain both logs for diagnostics.
+          node scripts/check-mathjax.mjs --shard=1/2 > "$RUNNER_TEMP/mathjax-1.log" 2>&1 &
+          first=$!
+          node scripts/check-mathjax.mjs --shard=2/2 > "$RUNNER_TEMP/mathjax-2.log" 2>&1 &
+          second=$!
+          status=0
+          wait "$first" || status=1
+          wait "$second" || status=1
+          echo "::group::MathJax shard 1/2"
+          cat "$RUNNER_TEMP/mathjax-1.log"
+          echo "::endgroup::"
+          echo "::group::MathJax shard 2/2"
+          cat "$RUNNER_TEMP/mathjax-2.log"
+          echo "::endgroup::"
+          exit "$status"

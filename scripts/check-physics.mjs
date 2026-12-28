@@ -577,6 +577,18 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close((1000/1002)**2,0.99601196808,1e-10);
  const low=.000600*g,high=.000620*g,mid=(low+high)/2;
  close(low,.00588,1e-12);close(high,.006076,1e-12);close(mid,.005978,1e-12);
+ assert.ok(low<.006 && .006<high);
+ for(const [dm,mm] of [[.02,[29,116,261]],[.04,[59,235,530]],[.06,[89,355,798]]]){
+   [.5,1,1.5].forEach((seconds,i)=>assert.equal(Math.round(500*(dm*g-.006)*seconds**2/(.8+meq)),mm[i]));
+ }
+ for(const [height,observed] of [[.05,.0202],[.0125,.0404]]){
+   let duration=0;
+   for(let n=0;n<1000;n++){
+     const s=.00002*(n+.5);
+     duration+=.00002/Math.sqrt(2*g*(height-.5*(1-Math.cos(2*s))));
+   }
+   assert.ok(Math.abs(duration-observed)<.0003);
+ }
  close((high-low)/2,.000098,1e-12);
  close((.03*g-mid)/(.600+meq)/2,.23227580645,1e-10);
  assert.ok(article5('F').includes('<td>0.600</td><td>次第に遅くなる</td>'));

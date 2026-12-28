@@ -276,6 +276,15 @@ try {
         await page.setViewportSize({width:390,height:844});
         const clipped=await page.evaluate(()=>[...document.querySelectorAll('article mjx-container')].filter(e=>e.scrollWidth>e.clientWidth+3).map(e=>({id:e.closest('article').id,width:e.clientWidth,scroll:e.scrollWidth,tex:e.querySelector('mjx-assistive-mml')?.textContent||e.textContent})));
         if(clipped.length)throw Error(name+' clipped mobile math: '+JSON.stringify(clipped));
+        if(name==='episode-13.html'){
+          const table=await page.locator('#I .problem table').evaluate(el=>{
+            const p=el.closest('.problem').getBoundingClientRect(),r=el.getBoundingClientRect();
+            const cells=[...el.querySelectorAll('th,td')].map(c=>({right:c.getBoundingClientRect().right,scroll:c.scrollWidth,width:c.clientWidth}));
+            return {fits:r.left>=p.left-1&&r.right<=Math.min(innerWidth,p.right)+1,cells:cells.every(c=>c.right<=Math.min(innerWidth,p.right)+1&&c.scroll<=c.width+2)};
+          });
+          if(!table.fits||!table.cells)throw Error(name+' I validation table clipped on mobile: '+JSON.stringify(table));
+          console.log('PASS: '+name+' I validation table completely visible at 390px');
+        }
         console.log('PASS: '+name+' all individual MathJax containers fit 390px mobile width');
       }
       {

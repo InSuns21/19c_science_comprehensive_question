@@ -1,7 +1,12 @@
 # EP-ELECTRIC-ENERGY 電気のエネルギーはどこにあるのか
 
-状態: 未着手
-成果物: `新規独立HTML（採番はclaim時に確定）`
+状態: 完了（マージで確定）
+PR: #120（claim #119）
+検証: [試解・検算・図・出典・未確認事項](../docs/audits/episode-18.md)。全話CI成功をマージ条件とする。公開後の目視未実施。
+担当: Codex-20261229-051623
+着手: 2026-12-28T20:41:46.995Z
+実装ブランチ: implement/electric-0542j
+成果物: `episode-18.html`
 依存: REV-02-RESEARCH、EP-HEAT-ENERGY、EP-MOLECULE
 
 ## 中心の問い

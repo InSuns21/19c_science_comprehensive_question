@@ -208,7 +208,7 @@
     "id": "EP-ANALYSIS-FOUNDATIONS",
     "kind": "episode",
     "title": "近似計算の答えを数学的に保証するには",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-16.html",
     "dependencies": [
       "EP-CALC-DIFFUSION"
     ],
@@ -218,7 +218,7 @@
     "id": "EP-CALC-MODERN",
     "kind": "episode",
     "title": "境界・確率・推定・計算グラフをつなぐ微積分（補講）",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-17.html",
     "dependencies": [
       "EP-ANALYSIS-FOUNDATIONS"
     ],
@@ -245,9 +245,12 @@
       "REV-08-RESEARCH-CHAIN",
       "REV-02-RESEARCH-CHAIN",
       "REV-03-RESEARCH-CHAIN",
-      "REV-04-RESEARCH-CHAIN"
+      "REV-04-RESEARCH-CHAIN",
+      "REV-02-SOLUTION-DEPTH",
+      "REV-03-SOLUTION-DEPTH",
+      "REV-04-SOLUTION-DEPTH"
     ],
-    "detail": "第3話H・第5話Fの先行改稿を基準に、公開済み全話の問題と解答を大問単位で通読。意味ごとの段落、重要式の独立表示、図の近接、実験条件の整理、PC/モバイル表示を改善。設問・数値・条件・推論の深さは保持し、対象話と監査結果を記録する。 高校生役は解答を伏せた全小問試解、教員役は独立検算・既習範囲・誘導・採点・科学史を監査し、話別記録・修正後の再試解を必須とする。 話別REV 8件の完了後、横断整合・共有UI・残課題を確認する。 第2〜8話の研究連鎖・教材形式改訂7件の完了後、第1話との横断比較を行う。"
+    "detail": "第3話H・第5話Fの先行改稿を基準に、公開済み全話の問題と解答を大問単位で通読。意味ごとの段落、重要式の独立表示、図の近接、実験条件の整理、PC/モバイル表示を改善。設問・数値・条件・推論の深さは保持し、対象話と監査結果を記録する。 高校生役は解答を伏せた全小問試解、教員役は独立検算・既習範囲・誘導・採点・科学史を監査し、話別記録・修正後の再試解を必須とする。 話別REV 8件の完了後、横断整合・共有UI・残課題を確認する。 第2〜8話の研究連鎖・教材形式改訂7件の完了後、第1話との横断比較を行う。 解答再現性を全公開話で監査する。第2〜4話は専用REV、残る話は既存作業との重複を避け、対象話別のREVを登録して依存に追加。第1話も比較基準として再監査する。"
   },
   {
     "id": "REV-01-TEACHING-AUDIT",
@@ -333,7 +336,7 @@
     "id": "EP-ELECTRIC-ENERGY",
     "kind": "episode",
     "title": "電気のエネルギーはどこにあるのか",
-    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "asset": "episode-18.html",
     "dependencies": [
       "REV-02-RESEARCH",
       "EP-HEAT-ENERGY",
@@ -670,5 +673,50 @@
       "REV-02-RESEARCH"
     ],
     "detail": "月距離と重力の既知結果、ロケット方程式、月遷移軌道、航法・着陸・生命維持・月面観測・離陸と帰還。先行話の科学を統合する20世紀編。"
+  },
+  {
+    "id": "EP-PARTICLE-ACCELERATORS",
+    "kind": "episode",
+    "title": "原子核の内部を探れ ― 高電圧と粒子加速器",
+    "asset": "新規独立HTML（採番はclaim時に確定）",
+    "dependencies": [
+      "EP-ELECTRIC-ENERGY",
+      "EP-BATTERY-CHARGE",
+      "EP-ALPHA-COUNTING",
+      "EP-MECHANICS"
+    ],
+    "detail": "天然粒子の制約、電位差と仕事、高電圧の発想、直線加速・円運動・サイクロトロン、相対論的限界と観測。既存の電気標準・電場エネルギー・放射線計数を再利用する20世紀編。"
+  },
+  {
+    "id": "REV-02-SOLUTION-DEPTH",
+    "kind": "revision",
+    "title": "第2話 解答・解説の再現可能性改訂",
+    "asset": "episode-02.html",
+    "dependencies": [
+      "REV-02-RESEARCH-CHAIN"
+    ],
+    "detail": "既存の設問・研究連鎖を保持し、全小問の立式根拠、非自明な途中式、単位・適用条件、必要な立式/途中/結果図、答えを監査・改稿。第1話との比較、検算、再試解・PC/モバイル・既存CIを記録。"
+  },
+  {
+    "id": "REV-03-SOLUTION-DEPTH",
+    "kind": "revision",
+    "title": "第3話 解答・解説の再現可能性改訂",
+    "asset": "episode-03.html",
+    "dependencies": [
+      "REV-03-RESEARCH-CHAIN",
+      "REV-02-SOLUTION-DEPTH"
+    ],
+    "detail": "既存の設問・研究連鎖を保持し、全小問の立式根拠、非自明な途中式、単位・適用条件、必要な立式/途中/結果図、答えを監査・改稿。第1話との比較、検算、再試解・PC/モバイル・既存CIを記録。"
+  },
+  {
+    "id": "REV-04-SOLUTION-DEPTH",
+    "kind": "revision",
+    "title": "第4話 解答・解説の再現可能性改訂",
+    "asset": "episode-04.html",
+    "dependencies": [
+      "REV-04-RESEARCH-CHAIN",
+      "REV-02-SOLUTION-DEPTH"
+    ],
+    "detail": "既存の設問・研究連鎖を保持し、全小問の立式根拠、非自明な途中式、単位・適用条件、必要な立式/途中/結果図、答えを監査・改稿。第1話との比較、検算、再試解・PC/モバイル・既存CIを記録。"
   }
 ]

@@ -270,7 +270,7 @@ try {
         console.log('PASS: '+name+' problem and solution diagrams; label bounds, label collisions, white outline, marker references, unique IDs and open-answer mobile width');
       }
       process.env.AUDIT_EPISODE='episode-14.html';
-      process.env.AUDIT_SECTIONS='A,B,C,D,E,F,G,H,I,J';
+      process.env.AUDIT_SECTIONS='';
       await captureAuditScreenshots(page,context,name);
       if(['episode-02.html','episode-03.html','episode-04.html','episode-05.html','episode-06.html','episode-07.html','episode-08.html','episode-09.html','episode-10.html','episode-11.html','episode-12.html','episode-13.html','episode-14.html'].includes(name)){
         await page.setViewportSize({width:390,height:844});

@@ -691,6 +691,16 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  close(8*.0281/(2330*(.543e-9)**3),6.026163312e23,1e15);
  close(Math.asin(.154/(2*.543/Math.sqrt(8)))*180/Math.PI,23.65,.1);
  close(Math.exp(-2),.13533528,1e-8);
+ // H(4): eliminate kBT via Stokes–Einstein instead of substituting rounded NA.
+ const ratio=Math.exp(-mass*9.81*8e-6/(6*Math.PI*1e-3*.5e-6*D));
+ close(250*ratio,90.69547,1e-5);
+ assert.ok(250.5*ratio<91.5);
+ close(249.5*ratio,90.51408,1e-5);
+ close(250.5*ratio,90.87686,1e-5);
+ // J(3): constant current despite a factor of two in local prefactor.
+ const gapNm=Math.log(2)/20;
+ close(gapNm,.03465736,1e-8);
+ close(2*Math.exp(-20*gapNm),1,1e-12);
  console.log("episode-08 molecular estimates OK");
 }
 

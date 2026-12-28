@@ -1221,3 +1221,28 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const V=n=>4/n+1/(10-n);close(V(20/3),.9,1e-12);close(V(7),19/21,1e-12);close(V(6),11/12,1e-12);assert.equal(Array.from({length:9},(_,i)=>i+1).sort((a,b)=>V(a)-V(b))[0],7);
  console.log('PASS: episode 13 clock sign, holdout positions, Euler and exact solution, orbit invariants, polar uncertainty, weighted fit, integer design.');
 }
+
+// Episode 14
+{
+ const html=readFileSync(new URL('../episode-14.html',import.meta.url),'utf8');
+ const rows=id=>[...html.split('<article id="'+id+'">')[1].split('</section>')[0].matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map(m=>m.slice(1).map(Number));
+ const L=.5,S=1e-4,m=.125,rho=m/(L*S),c=250/(m*2),k=L/(S*20),alpha=k/(rho*c),lambda=alpha*(Math.PI/L)**2;
+ close(rho,2500,1e-10);close(c,1000,1e-10);close(k,250,1e-10);close(alpha,1e-4,1e-14);
+ const step=r=>[12*r,12*(1-2*r),12*r];
+ assert.deepEqual(step(.25),[3,6,3]);assert.deepEqual(step(.75),[9,-6,9]);for(const r of [.25,.75])close(step(r).reduce((a,b)=>a+b,0),12,1e-12);
+ const E=rows('E'),I=rows('I'),rate=(a,b)=>-Math.log(b/a)/60;
+ close(12*Math.exp(-60*lambda),E[1][1],.005);close(4*Math.exp(-240*lambda),E[1][2],.005);close(E[1][1]**2/E[0][1],E[2][1],.005);
+ close(rate(4,1.55)/rate(12,9.47),4,.005);
+ const a=12*Math.exp(-60*lambda),b=4*Math.exp(-240*lambda);
+ close(a,9.469,.0005);close(a/Math.sqrt(2)+b,8.247,.0005);close(a/Math.sqrt(2)-b,5.145,.0005);
+ const coeff=n=>16/(n*Math.PI)*(Math.cos(n*Math.PI/4)-Math.cos(3*n*Math.PI/4));
+ for(let n=1;n<=9;n++){let s=0;for(let j=0;j<10000;j++)s+=Math.sin(n*Math.PI*(.25+(j+.5)*.5/10000));close(coeff(n),s*8/10000,4e-7);}
+ const series=(z,N,t=0)=>Array.from({length:N},(_,i)=>coeff(i+1)*Math.exp(-((i+1)**2)*lambda*t)*Math.sin((i+1)*Math.PI*z)).reduce((a,b)=>a+b,0);
+ for(const [N,edge,inside] of rows('H')){close(series(.25,N),edge,.000051);close(series(.25+1/(N+1),N),inside,.000051);}
+ const q1=rate(I[0][1],I[1][1]),q2=rate(I[0][2],I[1][2]),l=(q2-q1)/3,beta=q1-l;
+ close(l*(L/Math.PI)**2,alpha,1e-6);close(beta,.002,.00003);close(I[1][1]**2/I[0][1],I[2][1],.005);
+ const grid=(M,dt)=>{let u=Array.from({length:M+1},(_,j)=>12*Math.sin(Math.PI*j/M));u[0]=u[M]=0;const r=alpha*dt/(L/M)**2;for(let j=0;j<60/dt;j++)u=u.map((v,i)=>i===0||i===M?0:v+r*(u[i-1]-2*v+u[i+1]));close(u[M/2],12*(1-4*r*Math.sin(Math.PI/(2*M))**2)**(60/dt),1e-11);return u[M/2];};
+ close(grid(10,6),9.460964717,1e-9);close(grid(20,1.5),9.467089856,1e-9);assert.ok(Math.abs(a-grid(20,1.5))<Math.abs(a-grid(10,6)));
+ const bound=32*Math.exp(-100*lambda*10)/(10*Math.PI*(1-Math.exp(-20*lambda*10)));assert.ok(bound<.0361);for(let j=0;j<=100;j++)assert.ok(Math.abs(series(j/100,200,10)-series(j/100,9,10))<=bound);
+ console.log('PASS: episode 14 heat balance, explicit grid, modal observations, Fourier coefficients, Gibbs samples, loss inverse and tail bound.');
+}

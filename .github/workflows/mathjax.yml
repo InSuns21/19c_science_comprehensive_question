@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * *'
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
@@ -15,16 +17,33 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install pinned validation tools
-        run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
-      - name: Install Chromium
-        run: npx playwright install --with-deps --only-shell chromium
       - name: Check physical calculations
         run: node scripts/check-physics.mjs
+      - name: Test browser scope selection
+        run: node --test scripts/select-browser-tests.test.mjs
+      - name: Select affected episodes
+        id: scope
+        env:
+          CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/select-browser-tests.mjs
+      - name: Install pinned validation tools
+        if: steps.scope.outputs.mode != 'none'
+        run: npm install --no-save --package-lock=false --ignore-scripts mathjax@3.2.2 playwright@1.56.1
+      - name: Install Chromium
+        if: steps.scope.outputs.mode != 'none'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Render affected episodes
+        if: steps.scope.outputs.mode == 'selected'
+        env:
+          CI_PAGES: ${{ steps.scope.outputs.pages }}
+        run: node scripts/check-mathjax.mjs "--pages=$CI_PAGES"
       - name: Render every formula and fail on errors
+        if: steps.scope.outputs.mode == 'full'
         run: |
           # Two independent Chromium sessions share the runner; every episode is tested once.
           # Wait for both even on failure and retain both logs for diagnostics.

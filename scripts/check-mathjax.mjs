@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { captureAuditScreenshots } from './audit-screenshots.mjs';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -12,14 +12,19 @@ const pages = ['index.html', 'episode-02.html', 'episode-03.html', 'episode-04.h
 const specs = {'episode-18.html': {counts:Array(13).fill(4),figures:Array(13).fill(1)}, 'episode-17.html': {counts:Array(8).fill(4),figures:Array(8).fill(1)}, 'episode-16.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'index.html': {counts:[4,4,5,5,4,3,4,4,4,5,5],figures:[1,1,3,2,2,2,1,1,3,1,1]}, 'episode-02.html': {counts:[7,5,6,6,6,6,7,5,5,6,6,6,7,7,7,7,5],figures:Array(17).fill(1)}, 'episode-03.html': {counts:[4,6,6,4,5,6,5,6,5,5,5,4,6,5,8,5],figures:Array(16).fill(1)}, 'episode-04.html': {counts:[6,4,6,6,6,5,7,6,6,6,4,6,5,6,6,7],figures:Array(16).fill(1)}, 'episode-05.html': {counts:[4,4,4,4,5,5,5,4,4,5,5],figures:[1,1,1,1,1,2,1,1,1,1,1]}, 'episode-06.html': {counts:[5,4,5,4,5,5,4,5,6,5,5],figures:Array(11).fill(1)}, 'episode-07.html': {counts:[5,5,5,5,5,4,5,4,5,5,5,5],figures:Array(12).fill(1)}, 'episode-08.html': {counts:[5,5,5,5,5,5,5,5,5,5,5],figures:Array(11).fill(1)}, 'episode-09.html': {counts:Array(9).fill(4),figures:Array(9).fill(1)}, 'episode-10.html': {counts:[4,4,4,4,4,4,4,5,4],figures:Array(9).fill(1)}, 'episode-11.html': {counts:[4,4,4,4,4,4,5,4,4,4],figures:Array(10).fill(1)}, 'episode-12.html': {counts:[4,4,4,5,5,5,5,5,5],figures:Array(9).fill(1)}, 'episode-13.html': {counts:Array(9).fill(5),figures:Array(9).fill(1)}, 'episode-15.html': {counts:[4,4,4,5,4,4,4,4,4,4],figures:Array(10).fill(1)}, 'episode-14.html': {counts:Array(10).fill(5),figures:Array(10).fill(1)}};
 // Keep the default local/audit command exhaustive. Explicit CI shards partition
 // the same page inventory by index, including any newly appended episodes.
+const diskPages = (await readdir(root)).filter(name => /^(?:index|episode-\d+)\.html$/.test(name)).sort();
+if (JSON.stringify([...pages].sort()) !== JSON.stringify(diskPages))
+  throw new Error('MathJax inventory does not match episode files: '+diskPages.join(', '));
 const args = process.argv.slice(2);
-if (args.length > 1 || (args.length === 1 && !/^--shard=[12]\/2$/.test(args[0])))
-  throw new Error('Usage: node scripts/check-mathjax.mjs [--shard=1/2|--shard=2/2]');
-const selectedPages = args.length
-  ? pages.filter((_, i) => i % 2 === Number(args[0].charAt(8)) - 1)
-  : pages;
+if (args.length > 1 || (args.length === 1 && !/^--shard=[12]\/2$|^--pages=.+$/.test(args[0])))
+  throw new Error('Usage: node scripts/check-mathjax.mjs [--shard=1/2|--shard=2/2|--pages=index.html,episode-02.html]');
+const requested = args[0]?.startsWith('--pages=') ? args[0].slice(8).split(',') : null;
+if (requested && (new Set(requested).size !== requested.length || requested.some(name => !pages.includes(name))))
+  throw new Error('Unknown or duplicate requested episode: '+requested.join(', '));
+const selectedPages = requested ? pages.filter(name => requested.includes(name))
+  : args.length ? pages.filter((_, i) => i % 2 === Number(args[0].charAt(8)) - 1) : pages;
 if (!selectedPages.length || new Set(pages).size !== pages.length)
-  throw new Error('Empty shard or duplicate page in MathJax inventory');
+  throw new Error('Empty selection or duplicate page in MathJax inventory');
 console.log('MathJax '+(args[0]??'full run')+': '+selectedPages.join(', '));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server = createServer(async (req,res) => {

@@ -106,3 +106,7 @@ A〜D/Gの理論参照: [OpenStax Calculus Volume 1 §5.2](https://openstax.org/
 - F/H: [OpenStax Calculus 3 §5.7](https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals)、[§4.8](https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers)。極座標の面積倍率、制約の停留条件。独自の測量誤差・整数配分。
 - G/I: [NIST/SEMATECH §4.1.4.3](https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd143.htm)、[§4.4.3.2](https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd432.htm)、[§4.5.1.2](https://itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm)。重み・残差二乗和・予測区間。自作台車データと未使用点。
 - 公開本文・検索結果・PDF画面を2026-12-28に確認。参照のみ、図・文章・数値例の転載なし。独立著作権査読・権利許諾なし。着想元動画は再閲覧せず既存DESIGN-CALCULUS v0.2を利用。人間試解・時間実測なし。作問者試解 docs/audits/EP-CALC-PREDICT-problem-first.md（独立初見ではない）。
+
+## 第15話 地球が回っていることを地上で証明せよ（2026-12-28）
+
+[史料・独自性・全41小問の監査](audits/EP-FOUCAULT-ROTATION.md)。1851年フーコー原報、パンテオン、Smithsonian、USNO、Warwick・UNSWの公開力学教材を照合。天文観測→回転座標→緯度と歳差→時計校正・不確かさ→楕円軌道反転→南北半球と赤道→異種測器。データ・問題・図は自作。別担当の初見試解・教員役評価、人間の試解は未実施。

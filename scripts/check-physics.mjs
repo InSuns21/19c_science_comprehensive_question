@@ -1221,3 +1221,46 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
  const V=n=>4/n+1/(10-n);close(V(20/3),.9,1e-12);close(V(7),19/21,1e-12);close(V(6),11/12,1e-12);assert.equal(Array.from({length:9},(_,i)=>i+1).sort((a,b)=>V(a)-V(b))[0],7);
  console.log('PASS: episode 13 clock sign, holdout positions, Euler and exact solution, orbit invariants, polar uncertainty, weighted fit, integer design.');
 }
+
+// Episode 15: Foucault pendulum — independently reconstruct displayed observations.
+{
+ const html=readFileSync(new URL('../episode-15.html',import.meta.url),'utf8');
+ const part=id=>html.split('<article id="'+id+'">')[1].split('</section>')[0];
+ const rows=id=>[...part(id).matchAll(/<tr>(.*?)<\/tr>/g)].map(m=>[...m[1].matchAll(/<td>([^<]+)<\/td>/g)].map(x=>x[1])).filter(x=>x.length);
+ const num=x=>Number(x.replace('−','-'));
+ const seconds=x=>x.split(':').map(Number).reduce((v,n)=>60*v+n,0);
+ const transit=rows('A').map((v,i)=>86400*i+seconds(v[1]));
+ const T=(transit[2]-transit[0])/2; assert.equal(T,86164);
+ const O=2*Math.PI/T, deg=360*3600/T, rad=x=>x*Math.PI/180;
+ const f=O*Math.sin(rad(48.86));
+ close(deg,15.041084,1e-6);
+ close(.5*Math.cos(.2),.49003329,1e-8);close(-.5*Math.sin(.2),-.09933467,1e-8);
+ close(-2*.2*.5,-.2,1e-12);
+ const period=l=>2*Math.PI/Math.sqrt(9.81/l+f*f);
+ close(period(67),16.42036,1e-4);
+ close(3000*Math.sin(f*period(67)),2.705,0.002);
+ close(3000*2/67*Math.sin(f*period(2)),.01395,.00002);
+ const data=rows('F').map(x=>x.map(num));
+ const t=data.map(v=>v[0]/3601.2);
+ const angles=[data[0][1]];for(let i=1;i<data.length;i++){let a=data[i][1];a-=180*Math.round((a-angles.at(-1))/180);angles.push(a);}
+ assert.equal(t.at(-1),4);close(angles.at(-1),-39.2,1e-12);
+ const s=(angles.at(-1)-angles[0])/4;close(s,-11.3,1e-12);
+ close(angles[3]-(angles[0]+3*s),.1,1e-10);
+ const lo=-45.4/(4-2/3600),hi=-45/(4+2/3600);
+ const est=-s/Math.sin(rad(48.86)),low=-hi/Math.sin(rad(48.86)),high=-lo/Math.sin(rad(48.86));
+ assert.ok(low<deg&&deg<high);close(est,15.0045623,1e-6);
+ const g=rows('G').map(v=>v.map(num));
+ for(const i of [0,2]){const [b,p]=g[i], [bn,n]=g[i+1];close(b,-bn,1e-12);close((p+n)/2,-11.3,1e-12);close((p-n)/(2*b),20,1e-10);}
+ close(-11.3+20*.075,-9.8,1e-12);
+ for(const [name,lat,obs] of rows('H')){const phi=rad(num(lat)),v=num(obs),k=-Math.sin(phi);assert.ok(Math.abs(k*est-v)<.15,name);if(k){const a=(v-.15)/k,b=(v+.15)/k;assert.ok(Math.min(a,b)<low&&Math.max(a,b)>high,name);}}
+ close(360/(deg*Math.sin(rad(48.86))),31.78105,1e-5);
+ close(360/deg,86164/3600,1e-10);
+ const gy=-deg*Math.sin(rad(48.86))/6,gz=deg*Math.cos(rad(48.86))/6,err=1e-6*600/.5*180/Math.PI;
+ close(gy,-1.8879175,1e-6);close(gz,1.64925785,1e-6);close(err,.06875494,1e-7);
+ assert.ok(Math.abs(-1.90-gy)<.1+err&&Math.abs(1.62-gz)<.1+err);
+ // Exact rotation of initially eastward vector; checks first-order approximation.
+ const angle=O*600,vy=-Math.sin(rad(48.86))*Math.sin(angle),vz=Math.cos(rad(48.86))*Math.sin(angle),vx=Math.cos(angle);
+ assert.ok(Math.abs(Math.atan2(vy,vx)*180/Math.PI-gy)<.001);
+ assert.ok(Math.abs(Math.asin(vz)*180/Math.PI-gz)<.001);
+ console.log('PASS: episode 15 transit, rotating coordinates, length and clock calibration, unwrapping, interval, reversal, holdout latitudes and gyro rotation.');
+}

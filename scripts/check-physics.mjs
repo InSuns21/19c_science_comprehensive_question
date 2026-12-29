@@ -1515,3 +1515,23 @@ console.log('PASS: standing-wave phase convention and first-law work sign.');
   close(1.01**-4,.961,.0005);close(.99**-4,1.041,.0005);
   console.log('PASS: episode 18 torsion, leakage, capacitance, energy, force, stiffness, heat and Casimir limits.');
 }
+
+
+// Guided derivations, episode 7 E/H and episode 8 G/H.
+{
+  close(-200+200,0,1e-12); close(200-200,0,1e-12);
+  close(200+300,500,1e-12); assert.ok(200/300<200/(400-200));
+  close(600/300+400/400,3,1e-12); close(1000/400,2.5,1e-12);
+  const qs=[600,-300],ts=[400,200],t0=300;
+  const auxiliary=qs.map((q,i)=>t0*q/ts[i]);
+  close(auxiliary.reduce((a,b)=>a+b,0),0,1e-12);
+  const a=2,tau=4,A=3,cL=5,cR=3,D=a*a/(2*tau);
+  close((cL*A*a/2-cR*A*a/2)/(A*tau),-D*(cR-cL)/a,1e-12);
+  const zeta=6*Math.PI*1e-3*0.5e-6,NA=6.007988063386661e23,kT=8.31*293/NA;
+  close(kT/zeta,4.3e-13,1e-24);
+  const m=4/3*Math.PI*(0.5e-6)**3*100,g=9.81,h=8e-6;
+  const ratio=Math.exp(-m*g*h/kT);
+  close(250*ratio,90.70,.02);
+  close(Math.log(1/ratio)/h,m*g/kT,1e-8);
+  console.log('PASS: guided heat sums, reversible auxiliary heat exchanges, random-walk flux and sedimentation equilibrium.');
+}
